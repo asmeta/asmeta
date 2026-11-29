@@ -106,6 +106,8 @@ public class AsmetaMA {
 
 	public static AsmetaMA buildAsmetaMA(Path asmFile) throws Exception {
 		AsmetaMA asmetaMA = null;
+		// if there a file with the same name of the asmeta spec but with extension .forMP1
+		// only the mp1 is requested for a subset of functions
 		String forMp1FilePath = asmFile.toString();
 		forMp1FilePath = forMp1FilePath.substring(0, forMp1FilePath.length() - 4);
 		forMp1FilePath = forMp1FilePath + ".forMP1";
@@ -180,7 +182,8 @@ public class AsmetaMA {
 		asmetaSMV.mv.ctlList.clear();
 		asmetaSMV.mv.ltlList.clear();
 		asmetaSMV.mv.invariantList.clear();
-		asmetaSMV.mv.invariantOverMonitoredList.clear();
+		//maybe these do not need to be removed, they are assumptions about monitored
+		//asmetaSMV.mv.invariantOverMonitoredList.clear();
 		// add now the properties for asmetaMA
 		Set<CommentedNamedProperty> translatedAllProperties = new HashSet<>();
 		log.debug("LT Properties\n" + 

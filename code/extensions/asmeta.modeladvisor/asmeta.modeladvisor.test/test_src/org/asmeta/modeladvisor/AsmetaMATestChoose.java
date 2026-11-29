@@ -7,10 +7,14 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import org.apache.log4j.ConsoleAppender;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
+import org.apache.log4j.SimpleLayout;
 import org.asmeta.modeladvisor.AsmetaMA.ExecCheck;
 import org.asmeta.nusmv.util.AsmetaSMVOptions;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -19,16 +23,36 @@ import asmeta.transitionrules.basictransitionrules.ChooseRule;
 /* Given a choose rule like:
  *  choose $x in D with F($x,ENV) do R
  * it must be possible to execute R, so ... TODO  
+ * 
+ * There are still some errors, 
  */
-
 
 public class AsmetaMATestChoose {
 
+	@BeforeAll
+	static void setOptions() {
+		// with false all tests pass expect one, with true it does not
+		AsmetaSMVOptions.FLATTEN_CHOOSE_TOINV = false;
+		// some tests now fail because I changed the way choose is translated
+		AsmetaSMVOptions.keepNuSMVfile = true;
+		//
+		Logger.getLogger(AsmetaMA.class).setLevel(Level.ALL);
+		Logger.getRootLogger().addAppender(new ConsoleAppender(new SimpleLayout()));
+	}
+
+	@AfterAll
+	static void unsetOptions() {
+		// with alse passes, with true it does not
+		// AsmetaSMVOptions.FLATTEN_CHOOSE_TOINV = false;
+		// this now fails because I changed the way choose is translated
+		Logger.getLogger(AsmetaMA.class).setLevel(Level.ALL);
+		Logger.getRootLogger().removeAllAppenders();
+	}
+
 	@Test
 	void chooseBoolean() throws Exception {
-		Logger.getLogger(AsmetaMA.class).setLevel(Level.DEBUG);
-		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/chooseBoolean.asm");
-		asmetaMA.activateExecCheck(ExecCheck.execRuleIsReached,true);
+		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/choose/chooseBoolean.asm");
+		asmetaMA.activateExecCheck(ExecCheck.execRuleIsReached, true);
 		Map<String, Boolean> result = asmetaMA.runCheck();
 		System.out.println(result);
 		assertEquals(0, asmetaMA.ruleIsReached.neverReachedRule.size());
@@ -37,12 +61,9 @@ public class AsmetaMATestChoose {
 
 	@Test
 	void chooseAlwaysNotEmpty() throws Exception {
-		// with alse passes, with true it does not 
-		// AsmetaSMVOptions.FLATTEN_CHOOSE_TOINV = false;
-		// this now fails because I changed the way choose is translated
 		Set<String> expectedAlwaysNot = new HashSet<String>();
 		expectedAlwaysNot.add("$x");
-		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/chooseAlwaysNotEmpty.asm");
+		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/choose/chooseAlwaysNotEmpty.asm");
 		asmetaMA.activateExecCheck(ExecCheck.execChooseRuleEmpty, true);
 		asmetaMA.runCheck();
 		Set<ChooseRule> alwaysNot = asmetaMA.chooseRuleIsEmpty.chooseRuleAlwaysNotEmpty;
@@ -57,10 +78,10 @@ public class AsmetaMATestChoose {
 	}
 
 	@Test
-	void chooseAlwaysNotEmpty2() throws Exception {
+	void chooseAlwaysNotEmptyWithIfNone() throws Exception {
 		Set<String> expectedAlwaysNot = new HashSet<String>();
 		expectedAlwaysNot.add("$x");
-		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/chooseAlwaysNotEmptyIfNone.asm");
+		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/choose/chooseAlwaysNotEmptyIfNone.asm");
 		asmetaMA.activateExecCheck(ExecCheck.execChooseRuleEmpty, true);
 		asmetaMA.runCheck();
 		Set<ChooseRule> alwaysNot = asmetaMA.chooseRuleIsEmpty.chooseRuleAlwaysNotEmpty;
@@ -80,7 +101,7 @@ public class AsmetaMATestChoose {
 		Set<String> expectedNotAlways = new HashSet<String>();
 		Set<String> expectedAlways = new HashSet<String>();
 		expectedAlways.add("$x");
-		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/chooseAlwaysEmpty.asm");
+		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/choose/chooseAlwaysEmpty.asm");
 		asmetaMA.activateExecCheck(ExecCheck.execChooseRuleEmpty, true);
 		asmetaMA.runCheck();
 		Set<ChooseRule> alwaysNot = asmetaMA.chooseRuleIsEmpty.chooseRuleAlwaysNotEmpty;
@@ -115,7 +136,7 @@ public class AsmetaMATestChoose {
 		expectedAlways.add("$p");
 		Set<String> expectedNeverExecuted = new HashSet<String>();
 		expectedNeverExecuted.add("$y");
-		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/chooseEmpty.asm");
+		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/choose/chooseEmpty.asm");
 		asmetaMA.activateExecCheck(ExecCheck.execChooseRuleEmpty, true);
 		asmetaMA.runCheck();
 		Set<ChooseRule> alwaysNot = asmetaMA.chooseRuleIsEmpty.chooseRuleAlwaysNotEmpty;
@@ -144,7 +165,7 @@ public class AsmetaMATestChoose {
 	void chooseNeverExecuted() throws Exception {
 		Set<String> expectedAlwaysNot = new HashSet<String>();
 		expectedAlwaysNot.add("$x");
-		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/chooseNeverExecuted.asm");
+		AsmetaMA asmetaMA = AsmetaMA.buildAsmetaMA("examples/choose/chooseNeverExecuted.asm");
 		asmetaMA.activateExecCheck(ExecCheck.execChooseRuleEmpty, true);
 		asmetaMA.runCheck();
 		Set<ChooseRule> alwaysNot = asmetaMA.chooseRuleIsEmpty.chooseRuleAlwaysNotEmpty;

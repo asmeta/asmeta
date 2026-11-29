@@ -79,11 +79,11 @@ import asmeta.transitionrules.turbotransitionrules.TurboReturnRule;
 
 /** class used to print an ASM */
 public class AsmPrinter extends ReflectiveVisitor<Void> {
-	
+
 	protected AsmetaTermPrinter tp = AsmetaTermPrinter.getAsmetaTermPrinter(false);
-	
+
 	static final private String tabWidth = "    ";
-	
+
 	private int indentation = 0;
 	private PrintWriter out;
 	protected Asm model;
@@ -112,7 +112,6 @@ public class AsmPrinter extends ReflectiveVisitor<Void> {
 		out = new PrintWriter(writer);
 	}
 
-	
 	// make an AsmPrinter that prints to standard output
 	static public AsmPrinter makeAsmPrinterStdOut() {
 		return new AsmPrinter(new PrintWriter(System.out));
@@ -185,7 +184,10 @@ public class AsmPrinter extends ReflectiveVisitor<Void> {
 	}
 
 	private void visitINVAR(List<InvarConstraint> invarConstraints) {
-		println("// InvarConstraints if any");
+		if (invarConstraints.isEmpty())
+			println("// No INVAR Constraint declared");
+		else
+			println("// InvarConstraints:");
 		for (InvarConstraint f : invarConstraints) {
 			print("INVAR ");
 			String name = f.getName();
@@ -202,6 +204,9 @@ public class AsmPrinter extends ReflectiveVisitor<Void> {
 			if (f instanceof CompassionConstraint constraint) {
 				CompassionConstraint c = constraint;
 				println("COMPASSION (" + tp.visit(c.getP()) + "," + tp.visit(c.getQ()) + ")");
+			} else {
+				// no JUSTICE constraint is printed?
+				assert false;
 			}
 
 		}
@@ -209,19 +214,22 @@ public class AsmPrinter extends ReflectiveVisitor<Void> {
 
 	protected void visitProperties(Collection<Property> property) {
 		if (property.size() > 0) {
+			println("// temporal properties");
 			Collection<Invariant> invariants = new ArrayList<Invariant>();
 			Collection<LtlSpec> ltlSpecs = new ArrayList<LtlSpec>();
 			Collection<CtlSpec> ctlSpecs = new ArrayList<CtlSpec>();
 			for (Property p : property) {
-				switch(p) {
-					case Invariant invariant -> invariants.add(invariant);
-					case LtlSpec spec -> ltlSpecs.add(spec);
-					case null, default -> ctlSpecs.add((CtlSpec) p);
+				switch (p) {
+				case Invariant invariant -> invariants.add(invariant);
+				case LtlSpec spec -> ltlSpecs.add(spec);
+				case null, default -> ctlSpecs.add((CtlSpec) p);
 				}
 			}
 			visitInvariants(invariants);
 			visitTemporalProperties(ltlSpecs);
 			visitTemporalProperties(ctlSpecs);
+		} else {
+			println("// no temporal properties are declared");
 		}
 	}
 

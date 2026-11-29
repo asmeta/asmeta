@@ -2,6 +2,7 @@ package org.asmeta.modeladvisor.metaproperties;
 
 import static java.lang.System.out;
 
+import java.io.StringWriter;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -13,6 +14,7 @@ import org.asmeta.modeladvisor.texpr.Expression;
 import org.asmeta.modeladvisor.texpr.SometimeExpression;
 import org.asmeta.modeladvisor.texpr.TemporalExpression;
 import org.asmeta.nusmv.util.Util;
+import org.asmeta.parser.util.AsmetaTermPrinter;
 
 import asmeta.transitionrules.basictransitionrules.Rule;
 
@@ -99,8 +101,13 @@ public class RuleIsReached extends Checker {
 				noViolation = false;
 			}
 			for(Rule rule: notAlwaysReachedRule) {
-				out.println("Rule " + rule +
+				// 
+				StringWriter sw = new StringWriter();
+				org.asmeta.parser.util.AsmPrinter asmPrinter = new org.asmeta.parser.util.AsmPrinter(sw);
+				asmPrinter.visit(rule);
+				out.println("Rule " + sw.toString().replaceAll("\\r\\n", "") +
 							" has sometimes (but not always) been reached.");
+				asmPrinter.close();
 				noViolation = false;
 			}
 		}
