@@ -51,7 +51,7 @@ def read_result(path):
     return header, rows[0]
 
 
-def run_suite(work, approach, suite, output):
+def run_suite(work, approach, suite, output, run_process=subprocess.run):
     started = time.monotonic()
     output.mkdir()
     status, details, result = "RUNNER_ERROR", "", None
@@ -67,7 +67,7 @@ def run_suite(work, approach, suite, output):
         # Shell diagnostics and Java's redirected log go into the same saved log.
         with (output / "analysis.log").open("w", encoding="utf-8") as log:
             try:
-                process = subprocess.run(["bash", "run.sh", "analysis", "."],
+                process = run_process(["bash", "run.sh", "analysis", "."],
                                          cwd=str(work), env=env, stdout=log,
                                          stderr=subprocess.STDOUT)
             finally:
@@ -80,7 +80,7 @@ def run_suite(work, approach, suite, output):
         errors = 0
         with (output / "analysis.log").open(encoding="utf-8", errors="replace") as log:
             for line in log:
-                oom |= "OutOfMemoryError" in line
+                oom |= bool(re.search(r"\bOutOfMemoryError\b", line))
                 completed |= "Analysis completed." in line
                 errors += bool(re.search(r"\bERROR\b", line))
         if oom:
