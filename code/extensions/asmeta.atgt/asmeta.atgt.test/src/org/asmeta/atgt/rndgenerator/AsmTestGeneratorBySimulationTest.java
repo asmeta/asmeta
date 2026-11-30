@@ -7,10 +7,13 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.time.temporal.ChronoUnit;
 import java.util.Map;
 
 import org.asmeta.atgt.generator.AsmTestGeneratorTest;
 import org.asmeta.parser.ASMParser;
+import org.asmeta.simulator.Environment;
+import org.asmeta.simulator.Environment.TimeMngt;
 import org.asmeta.simulator.InvalidValueException;
 import org.asmeta.simulator.RuleEvaluatorObserver;
 import org.asmeta.simulator.UpdateClashException;
@@ -201,4 +204,16 @@ public class AsmTestGeneratorBySimulationTest {
 		return output.toString();
 	}
 
+	@Test
+	public void testSluiceGate() throws Exception {
+		Environment.timeMngt = TimeMngt.auto_increment;
+		Environment.currentTimeUnit = ChronoUnit.MILLIS;
+		Environment.auto_increment_delta = 1;
+		String example = AsmTestGeneratorTest.FILE_BASE + "examples/sluicegate/Timer/sluiceGateGround_Timer.asm";
+		String avalla = generateFor(example,true);
+		System.out.println(avalla);
+	}
+
+	
+	
 }

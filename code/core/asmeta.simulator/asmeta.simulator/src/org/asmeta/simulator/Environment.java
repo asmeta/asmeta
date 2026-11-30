@@ -150,7 +150,7 @@ public final class Environment {
 			if (timeMngt == TimeMngt.use_java_time) {
 				currentStateInstant = Instant.now();
 			} else if (timeMngt == TimeMngt.ask_user) {
-				// if asking to the user a differen time format 
+				// if asking to the user a different time format 
 				if (locationTimeUnit != currentTimeUnit) {
 					// not java time and location time unit != current Time unit
 					// create the location and ask to the user

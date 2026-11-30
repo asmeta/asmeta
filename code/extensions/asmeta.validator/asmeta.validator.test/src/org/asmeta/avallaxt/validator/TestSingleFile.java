@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -443,5 +444,13 @@ class TestSingleFile extends TestValidator {
 		String scenarioPath = "scenariosfortest/scenario_066.avalla";
 		test(scenarioPath, true, true, true);		
 	}
-		
+
+	@Test 
+	public void testTimerSluiceGateWithTime() throws Exception {
+		Environment.timeMngt = TimeMngt.auto_increment;
+		Environment.currentTimeUnit = ChronoUnit.MILLIS;
+		Environment.auto_increment_delta = 1;
+		String scenarioPath = "scenariosfortest/usingtime/sluicegatescenario.avalla";
+		test(scenarioPath, true, true, true);		
+	}
 }
