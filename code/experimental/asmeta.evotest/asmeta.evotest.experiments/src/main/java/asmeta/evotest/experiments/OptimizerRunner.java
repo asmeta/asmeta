@@ -17,13 +17,12 @@ import org.apache.log4j.Logger;
 import org.asmeta.atgt.testoptimizer.AvallaOptimizer;
 import org.asmeta.atgt.testoptimizer.AvallaOptimizer.Optimization;
 import org.asmeta.parser.ASMParser;
-import org.asmeta.simulator.Environment;
-import org.asmeta.simulator.Environment.TimeMngt;
 import org.asmeta.simulator.RuleEvaluator;
 import org.asmeta.simulator.main.Simulator;
 import org.asmeta.xt.validator.AsmetaV;
 
 import asmeta.evotest.experiments.utils.YamlManager;
+import asmeta.evotest.experiments.utils.ExperimentalTime;
 
 public class OptimizerRunner {
 
@@ -72,7 +71,7 @@ public class OptimizerRunner {
 				return;
 			}
 
-			Environment.timeMngt = TimeMngt.auto_increment;
+			ExperimentalTime.configure();
 
 			// Walk through the source directory and optimize each test suite
 			try (Stream<Path> paths = Files.walk(sourceDir)) {

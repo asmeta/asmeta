@@ -26,6 +26,7 @@ import org.asmeta.xt.validator.AsmetaV;
 
 import asmeta.AsmCollection;
 import asmeta.evotest.evoasmetatg.main.EvoAsmetaTgCLI;
+import asmeta.evotest.experiments.utils.ExperimentalTime;
 import atgt.coverage.AsmCoverageBuilder;
 import atgt.coverage.AsmTestSuite;
 
@@ -79,6 +80,7 @@ public class ScenarioGenerator {
 	 */
 	public static float runRandom(String asmPath, String targetDir, List<Integer> stepList, boolean shuffle)
 			throws Exception {
+		ExperimentalTime.configure();
 		// Parse the asm
 		AsmCollection asms = ASMParser.setUpReadAsm(new File(asmPath));
 		// Run random test generation
@@ -111,6 +113,7 @@ public class ScenarioGenerator {
 	 * @throws Exception if any Exception occurs
 	 */
 	public static float runATGT(String asmPath, String targetDir) throws Exception {
+		ExperimentalTime.configure();
 		// coverageTp set to false because is not supported by NuSMVAsmetaTestGenerator
 		NuSMVAsmetaTestGenerator nusmvTestGenerator = new NuSMVAsmetaTestGenerator(asmPath, false);
 		Instant start = Instant.now();
@@ -123,6 +126,7 @@ public class ScenarioGenerator {
 
 	/** Run test generation with the legacy ASMSpecification-based generator. */
 	public static float runATGTOld(String asmPath, String targetDir) throws Exception {
+		ExperimentalTime.configure();
 		NuSMVASMSpecTestGenerator nusmvTestGenerator = new NuSMVASMSpecTestGenerator(asmPath, true);
 		Instant start = Instant.now();
 		AsmTestSuite nusmvSuite = nusmvTestGenerator.generateAbstractTests(ATGT_CRITERIA, Integer.MAX_VALUE, ".*");

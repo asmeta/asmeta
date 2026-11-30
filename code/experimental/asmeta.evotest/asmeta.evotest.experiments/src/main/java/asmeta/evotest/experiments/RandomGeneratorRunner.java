@@ -17,8 +17,6 @@ import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 import org.asmeta.atgt.rndgenerator.AsmTestGeneratorBySimulation;
 import org.asmeta.parser.ASMParser;
-import org.asmeta.simulator.Environment;
-import org.asmeta.simulator.Environment.TimeMngt;
 import org.asmeta.simulator.RuleEvaluator;
 import org.asmeta.simulator.main.Simulator;
 
@@ -109,8 +107,6 @@ public class RandomGeneratorRunner {
 			LOG.error("Falied to read " + modelList + ".", e);
 			return;
 		}
-		
-		Environment.timeMngt = TimeMngt.auto_increment;
 		
 		// For each model in the list, run random generation
 		for (String line : lines) {

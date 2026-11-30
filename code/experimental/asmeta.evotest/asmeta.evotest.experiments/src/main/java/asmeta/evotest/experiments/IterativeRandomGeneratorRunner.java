@@ -22,8 +22,6 @@ import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 import org.asmeta.atgt.rndgenerator.AsmTestGeneratorBySimulation;
 import org.asmeta.parser.ASMParser;
-import org.asmeta.simulator.Environment;
-import org.asmeta.simulator.Environment.TimeMngt;
 import org.asmeta.simulator.RuleEvaluator;
 import org.asmeta.simulator.main.Simulator;
 import org.asmeta.xt.validator.AsmetaV;
@@ -36,6 +34,7 @@ import asmeta.evotest.experiments.model.ModelDataCollector;
 import asmeta.evotest.experiments.scenario.ScenarioGenerator;
 import asmeta.evotest.experiments.scenario.ScenarioValidator;
 import asmeta.evotest.experiments.scenario.ValidationDataCollector;
+import asmeta.evotest.experiments.utils.ExperimentalTime;
 import asmeta.evotest.experiments.utils.Utils;
 import asmeta.evotest.experiments.utils.YamlManager;
 
@@ -124,9 +123,7 @@ public class IterativeRandomGeneratorRunner {
 			return;
 		}
 
-		// For Asmeta models that use TimeLibrary, TimeMngt.use_java_time
-		// may results in flaky scenarios
-		Environment.timeMngt = TimeMngt.auto_increment;
+		ExperimentalTime.configure();
 
 		// Read the file with the list of models
 		List<String> lines;

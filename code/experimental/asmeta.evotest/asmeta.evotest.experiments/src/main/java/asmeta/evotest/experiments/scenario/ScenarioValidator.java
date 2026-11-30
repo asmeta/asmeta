@@ -11,9 +11,9 @@ import java.util.stream.Stream;
 
 import org.apache.log4j.Logger;
 import org.asmeta.xt.validator.AsmetaV;
-import org.asmeta.xt.validator.AsmetaV.CoverageRequest;
 
 import asmeta.evotest.experiments.utils.CsvManager;
+import asmeta.evotest.experiments.utils.ExperimentalTime;
 
 public class ScenarioValidator {
 
@@ -34,6 +34,7 @@ public class ScenarioValidator {
 	 * @throws Exception 
 	 */
 	public static int computeCoverageFromAvalla(String scenarioPath, String csvPath, boolean shuffle) throws Exception {
+		ExperimentalTime.configure();
 		// To avoid to count a scenario twice if the following one is empty, keep
 		// track of the previous execution id. For the first scenario, the check is done
 		// using the column name

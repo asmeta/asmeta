@@ -14,8 +14,6 @@ import java.util.Set;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 import org.asmeta.parser.ASMParser;
-import org.asmeta.simulator.Environment;
-import org.asmeta.simulator.Environment.TimeMngt;
 import org.asmeta.simulator.RuleEvaluator;
 import org.asmeta.simulator.main.Simulator;
 import org.asmeta.xt.validator.AsmetaV;
@@ -30,6 +28,7 @@ import asmeta.evotest.experiments.scenario.ScenarioValidator;
 import asmeta.evotest.experiments.scenario.ValidationDataCollector;
 import asmeta.evotest.experiments.utils.CsvManager;
 import asmeta.evotest.experiments.utils.CsvManager.STATUS;
+import asmeta.evotest.experiments.utils.ExperimentalTime;
 import asmeta.evotest.experiments.utils.YamlManager;
 
 public class AnalysisRunner {
@@ -96,7 +95,7 @@ public class AnalysisRunner {
 			return;
 		}
 		
-		Environment.timeMngt = TimeMngt.auto_increment;
+		ExperimentalTime.configure();
 
 		// Iterate over approach directories
 		File[] approachDirs = new File(baseDir).listFiles();
