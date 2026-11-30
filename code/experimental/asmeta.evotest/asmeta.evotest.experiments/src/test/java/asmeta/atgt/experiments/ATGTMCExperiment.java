@@ -1,0 +1,45 @@
+package asmeta.atgt.experiments;
+
+import java.io.File;
+import java.util.List;
+
+import org.asmeta.atgt.generator.NuSMVAsmetaTestGenerator;
+import org.asmeta.parser.ASMParser;
+import org.asmeta.xt.validator.AsmetaV;
+import org.asmeta.xt.validator.RuleEvalWCov;
+import org.junit.jupiter.api.Test;
+
+import asmeta.AsmCollection;
+import atgt.coverage.AsmTestSequence;
+import atgt.coverage.AsmTestSuite;
+import atgt.testseqexport.toAvalla;
+
+// this is generate by sing the model checker
+public class ATGTMCExperiment {
+
+	@Test
+	public void testATGT() throws Exception {
+		// String asmPath
+		// ="../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechoose.asm";
+		String asmPath = "../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechooseBiGDomain.asm";
+		// get the ASMETA spec
+		AsmCollection asm = ASMParser.setUpReadAsm(new File(asmPath));
+		// generate the test
+		NuSMVAsmetaTestGenerator testGenerator = new NuSMVAsmetaTestGenerator(asmPath, false);
+		AsmTestSuite tests = testGenerator.generateAbstractTests(1, ".*");
+		// 
+		int i = 1;
+		for (AsmTestSequence test : tests) {			
+			// save avalla
+			String scenarioName = "scenarios/scenario_nusmv_" + asm.getMain().getName() + (++i) + ".avalla";
+			toAvalla exporter = new toAvalla(new File(scenarioName), test, new File(asmPath).toString());
+			exporter.saveToStream();
+			// call the validator
+			List<String> results = AsmetaV.execValidation(scenarioName, AsmetaV.computeCoverage, true);
+			System.out.println("results: " + results);
+			RuleEvalWCov.reset();
+
+		}
+	}
+
+}

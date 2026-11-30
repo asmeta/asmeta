@@ -1,0 +1,15 @@
+scenario scenario_nusmv_simplechooseBiGDomain2
+
+load ./..\..\..\extensions\asmeta.atgt\asmeta.atgt.test\examples\simplechooseBiGDomain.asm
+
+//// test name test@T1
+//// generated for (test goal): T1: varforchoose__X_i_0 = CC
+check myLetter = undef;
+pick $i in r_Main := AA;
+step
+check myLetter = AA;
+pick $i in r_Main := CC;
+step
+check myLetter = CC;
+pick $i in r_Main := AA;
+step

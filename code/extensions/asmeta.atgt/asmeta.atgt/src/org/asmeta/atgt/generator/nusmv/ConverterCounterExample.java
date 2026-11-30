@@ -1,11 +1,14 @@
 package org.asmeta.atgt.generator.nusmv;
 
 import java.util.Collections;
+import java.util.AbstractMap.SimpleEntry;
 
 import javax.management.RuntimeErrorException;
 
 import org.apache.log4j.Logger;
+import org.asmeta.flattener.rule.ChooseRuleINVARFlattener;
 
+import asmeta.definitions.RuleDeclaration;
 import atgt.coverage.AsmTestCondition;
 import atgt.coverage.AsmTestSeqContent;
 import atgt.coverage.AsmTestSequence;
@@ -108,10 +111,13 @@ public class ConverterCounterExample {
 				}
 				// skip choose variables
 				if (var.contains("$")) {
-					System.err.println("skipping variable " + var);
+					System.err.println("skipping variable - created for choose " + var);
 					continue;
 				}
+				
 				System.err.println("variable " + var + " assigned to " + val + " not found");
+				System.err.println(spec.getVariable(locationName));
+				System.err.println(ChooseRuleINVARFlattener.lastChooseVars.get(locationName));
 				throw new RuntimeException();
 			}
 		}

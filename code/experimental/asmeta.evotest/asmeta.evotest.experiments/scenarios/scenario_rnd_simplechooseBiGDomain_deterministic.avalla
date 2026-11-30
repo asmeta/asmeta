@@ -1,4 +1,4 @@
-scenario scenario_simplechoose
+scenario scenario_rnd_simplechooseBiGDomain_deterministic
 
 load ./..\..\..\extensions\asmeta.atgt\asmeta.atgt.test\examples\simplechooseBiGDomain.asm
 

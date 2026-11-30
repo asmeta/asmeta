@@ -20,8 +20,7 @@ import atgt.testseqexport.toAvalla;
 
 // vorrei scrivere un test che generi un test random e lo salvi in avalla, poi lo validi con asmetaV
 public class ATGTRandomExperiments {
-	
-	
+		
 		@ParameterizedTest
 		@ValueSource(booleans = {true,false})
 		public void testRandom(boolean shuffle) throws Exception {
@@ -29,14 +28,14 @@ public class ATGTRandomExperiments {
 			String asmPath ="../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechooseBiGDomain.asm";
 			// get the ASMETA spec
 			AsmCollection asm = ASMParser.setUpReadAsm(new File(asmPath));
-			// generate the test
+			// generate the test - only 1 test
 			AsmTestGeneratorBySimulation randomTestGenerator = new AsmTestGeneratorBySimulation(asm, 5, 1);
 			AsmTestSuite tests = randomTestGenerator.getTestSuite(shuffle);
 			//
 			for (AsmTestSequence test: tests) {
 				// save to avalla
 				// save avalla
-				String scenarioName = "scenarios/scenario_simplechoose"+ (shuffle ? "shuffle" : "deterministic") +".avalla";
+				String scenarioName = "scenarios/scenario_rnd_"+ asm.getMain().getName() + "_" +(shuffle ? "shuffle" : "deterministic") +".avalla";
 				toAvalla exporter = new toAvalla(new File(scenarioName), test, new File(asmPath).toString());
 				exporter.saveToStream();
 				// call the validator
@@ -45,7 +44,6 @@ public class ATGTRandomExperiments {
 				RuleEvalWCov.reset();
 				
 			}
-			
 		}
 	
 	
