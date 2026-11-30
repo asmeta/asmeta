@@ -190,7 +190,7 @@ public class IterativeRandomGeneratorRunner {
 		HashMap<String, List<AsmCollection>> allMutantions;
 		try {
 			LOG.info("Generating mutants...");
-			mutationExecutor = MutationScoreExecutor.createTempExecutor();
+			mutationExecutor = AnalysisRunner.createMutationExecutor();
 			allMutantions = mutationExecutor.generateMutants(asm);
 		} catch (Throwable t) {
 			LOG.error("Error while generating mutants " + asmName + ".\n" + t.getClass().getSimpleName() + ": "

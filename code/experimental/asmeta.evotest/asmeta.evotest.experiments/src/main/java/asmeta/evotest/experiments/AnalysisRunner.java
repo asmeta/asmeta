@@ -36,11 +36,13 @@ public class AnalysisRunner {
 	private static final String DATA_CSV = "data.csv";
 
 	private static final Logger LOG = Logger.getLogger(AnalysisRunner.class);
+	
+	// This makes choose rule mutation score reproducible
+	private static final int RANDOM_SEED = 42;
 
 	/**
 	 * Entry point for aggregating scenario-generation and validation results into a
-	 * CSV. Given a base directory (containing subfolders {@code randomtests/},
-	 * {@code atgttests/}, {@code evoavallatests/}), walks each directory, then each
+	 * CSV. Given a base directory (containing some subfolders with tests), walks each directory, then each
 	 * generated scenario suite directory, and for each suite run validation and
 	 * write model, scenarios, and validation data to csv.
 	 *
@@ -96,7 +98,7 @@ public class AnalysisRunner {
 		
 		Environment.timeMngt = TimeMngt.auto_increment;
 
-		// Iterate over approach directories (randomtests/, atgttests/, evoavallatests/)
+		// Iterate over approach directories
 		File[] approachDirs = new File(baseDir).listFiles();
 		for (File approachDir : approachDirs) {
 			if (approachDir.isDirectory() && approachDir.listFiles().length > 0) {
@@ -186,7 +188,7 @@ public class AnalysisRunner {
 							// Validate and rename only the .avalla files generated during this iteration
 							if (f.isFile() && name.endsWith(AsmetaV.SCENARIO_EXTENSION)) {
 								try {
-									List<String> failingScenarios = AsmetaV.execValidation(f.toString(), AsmetaV.computeCoverage, false);
+									List<String> failingScenarios = AsmetaV.execValidation(f.toString(), AsmetaV.doNotcomputeCoverage, false);
 									if (failingScenarios.size() > 0) {
 										LOG.info("removing " + name + ": validation failed.");
 										failing++;
@@ -197,6 +199,9 @@ public class AnalysisRunner {
 											+ e.getClass().getSimpleName() + ": " + e.getMessage());
 									valErrors++;
 									f.delete();
+								} finally {
+									// To avoid coverage to leak to the next phase (should not be necessary as we are not computing coverage)
+									RuleEvalWCov.reset();
 								}
 							}
 						}
@@ -274,7 +279,7 @@ public class AnalysisRunner {
 						// Run mutation
 						try {
 							LOG.info("Running mutation...");
-							MutationScoreExecutor mutationExecutor = MutationScoreExecutor.createTempExecutor();
+							MutationScoreExecutor mutationExecutor = createMutationExecutor();
 							HashMap<String, List<AsmCollection>> allMutantions = mutationExecutor.generateMutants(asm);
 							// Record counts for all operators before evaluating the mutants.
 							for (Entry<String, List<AsmCollection>> mutation : allMutantions.entrySet()) {
@@ -310,6 +315,10 @@ public class AnalysisRunner {
 			}
 		}
 		LOG.info("\n\nAnalysis completed.");
+	}
+
+	static MutationScoreExecutor createMutationExecutor() {
+		return MutationScoreExecutor.createTempExecutor(RANDOM_SEED);
 	}
 
 	protected static void cleanTempCsv(CsvManager csvManager) {

@@ -6,6 +6,7 @@ import java.io.OutputStream;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
@@ -13,6 +14,7 @@ import java.util.stream.Collectors;
 import org.asmeta.simulator.Environment;
 import org.asmeta.simulator.RuleVisitor;
 import org.asmeta.simulator.State;
+import org.asmeta.simulator.TermEvaluator;
 import org.asmeta.simulator.readers.RandomMFReader;
 import org.asmeta.simulator.value.Value;
 import org.eclipse.emf.common.util.EList;
@@ -20,8 +22,10 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import asmeta.definitions.Function;
 import asmeta.definitions.domains.AbstractTd;
+import asmeta.definitions.domains.ConcreteDomain;
 import asmeta.definitions.domains.Domain;
 import asmeta.structure.Asm;
+import asmeta.terms.basicterms.ConstantTerm;
 import asmeta.terms.basicterms.FunctionTerm;
 import asmeta.terms.basicterms.SetTerm;
 import asmeta.terms.basicterms.Term;
@@ -56,6 +60,14 @@ public class ChooseRuleMutator extends RuleBasedMutator {
 		this.asm = asm;
 	}
 
+	/** Reset both random generators for reproducible mutations. */
+	public ChooseRuleMutator(Asm asm, long seed) {
+		super(new RuleVisitorAdapter(new ChoseRuleToLet(true)));
+		this.asm = asm;
+		random = new Random(seed);
+		RandomMFReaderSeed.setSeed(seed);
+	}
+
 	// changes a choose rule to a let rule
 	static public class ChoseRuleToLet extends RuleVisitor<List<Rule>> {
 		
@@ -64,6 +76,15 @@ public class ChooseRuleMutator extends RuleBasedMutator {
 		static RandomMFReader rndReader = new RandomMFReader(new State(null, new Environment(null)), nullPrintStream);
 		
 		static ValueToTerm valtoterm = new ValueToTerm();
+		private final boolean seeded; // Sort candidates only when a seed is supplied.
+
+		public ChoseRuleToLet() {
+			this(false);
+		}
+
+		private ChoseRuleToLet(boolean seeded) {
+			this.seeded = seeded;
+		}
 
 		@Override
 		public List<Rule> visit(SkipRule rule) {
@@ -118,13 +139,14 @@ public class ChooseRuleMutator extends RuleBasedMutator {
 				Term range = chooseRanges.get(i);
 				Term randomTerm;
 				if (range instanceof SetTerm st) {
-					randomTerm = rndReader.visit(st);
+					randomTerm = seeded ? RandomMFReaderSeed.sortedTerm(st) : rndReader.visit(st);
 				} else {
 					Domain d = chooseVariables.get(i).getDomain();
 					if (d instanceof AbstractTd ad) {
 						randomTerm = extractRandomAbstractFunction(asm, ad);
 					} else {
-						Value randomValue = rndReader.visit(d);
+						Value randomValue = seeded && d instanceof ConcreteDomain cd
+								? RandomMFReaderSeed.sortedValue(cd) : rndReader.visit(d);
 						randomTerm = valtoterm.visit(randomValue);
 					}	
 				}
@@ -170,6 +192,27 @@ public class ChooseRuleMutator extends RuleBasedMutator {
 		}
 
 	}
+
+	// Sort sets to keep reproducibility of seeded choices.
+	private static class RandomMFReaderSeed extends RandomMFReader {
+		private static void setSeed(long seed) {
+			random.setSeed(seed);
+		}
+
+		private static Term sortedTerm(SetTerm set) {
+			List<Term> values = new ArrayList<>(set.getTerm());
+			values.sort(Comparator.comparing(term -> ((ConstantTerm) term).getSymbol()));
+			return values.isEmpty() ? null : values.get(random.nextInt(values.size()));
+		}
+
+		private static Value sortedValue(ConcreteDomain domain) {
+			TermEvaluator evaluator = new TermEvaluator(new State(null, new Environment(null)), null, null);
+			List<Value> values = new ArrayList<>(evaluator.getValues(domain).getValue());
+			values.sort(Comparator.comparing(Value::toString));
+			return values.isEmpty() ? null : values.get(random.nextInt(values.size()));
+		}
+	}
+
 	static private class NullPrintStream extends PrintStream {
 
 		private NullPrintStream() {

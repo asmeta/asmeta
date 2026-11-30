@@ -52,9 +52,16 @@ public class MutationScoreExecutor {
 	private static final boolean suppressLog = true;
 
 	private Path tempDirectory;
+	private Long randomSeed;
 
 	public static MutationScoreExecutor createTempExecutor() {
 		return new MutationScoreExecutor();
+	}
+
+	public static MutationScoreExecutor createTempExecutor(long seed) {
+		MutationScoreExecutor executor = createTempExecutor();
+		executor.randomSeed = seed;
+		return executor;
 	}
 
 	private MutationScoreExecutor() {
@@ -261,7 +268,7 @@ public class MutationScoreExecutor {
 
 	    // Original mutation operators
 	    operators.add(new CaseMutator());
-	    operators.add(new ChooseRuleMutator(asm));
+	    operators.add(randomSeed == null ? new ChooseRuleMutator(asm) : new ChooseRuleMutator(asm, randomSeed));
 	    operators.add(new CondNegator());
 	    operators.add(new CondRemover());
 	    operators.add(new ForAllMutator(asm));
