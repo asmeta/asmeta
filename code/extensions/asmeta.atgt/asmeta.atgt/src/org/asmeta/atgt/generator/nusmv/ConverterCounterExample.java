@@ -110,14 +110,15 @@ public class ConverterCounterExample {
 					continue;
 				}
 				// skip choose variables
+				// these are still create with this name if flattener is not applied
 				if (var.contains("$")) {
 					System.err.println("skipping variable - created for choose " + var);
 					continue;
 				}
 				
 				System.err.println("variable " + var + " assigned to " + val + " not found");
-				System.err.println(spec.getVariable(locationName));
-				System.err.println(ChooseRuleINVARFlattener.lastChooseVars.get(locationName));
+				System.err.println(spec.getVariables());
+				System.err.println(ChooseRuleINVARFlattener.lastChooseVars);
 				throw new RuntimeException();
 			}
 		}

@@ -26,7 +26,10 @@ public class ATGTMCExperiment {
 		AsmCollection asm = ASMParser.setUpReadAsm(new File(asmPath));
 		// generate the test
 		NuSMVAsmetaTestGenerator testGenerator = new NuSMVAsmetaTestGenerator(asmPath, false);
-		AsmTestSuite tests = testGenerator.generateAbstractTests(1, ".*");
+		// with 1 works
+		//AsmTestSuite tests = testGenerator.generateAbstractTests(1, ".*");
+		// with 5 it does not 
+		AsmTestSuite tests = testGenerator.generateAbstractTests(5, ".*");
 		// 
 		int i = 1;
 		for (AsmTestSequence test : tests) {			
