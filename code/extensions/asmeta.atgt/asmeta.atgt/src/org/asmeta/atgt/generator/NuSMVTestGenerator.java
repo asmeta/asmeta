@@ -25,26 +25,25 @@ import atgt.specification.ASMSpecification;
 import tgtlib.specification.ParseException;
 import tgtlib.specification.Specification;
 
-/** generate test generator based on NuSMV for a given ASM specification. It uses the class TestGenerationWithNuSMV to generate tests for each test purpose.
+/**
+ * generate test generator based on NuSMV for a given ASM specification. It uses
+ * the class TestGenerationWithNuSMV to generate tests for each test purpose.
  * 
  * @author Angelo Gargantini
  *
  * @param <S>
  */
-public abstract class NuSMVTestGenerator<S extends Specification> extends AsmTestGenerator<S>{
-	
+public abstract class NuSMVTestGenerator<S extends Specification> extends AsmTestGenerator<S> {
+
 	private static Logger logger = Logger.getLogger(NuSMVTestGenerator.class);
 
-	
 	static boolean removeUnChangedControlled = true;
 	static boolean removeUnaskedChanges = true;
-	private String tp="";
-	private String genTests="";
+	private String tp = "";
+	private String genTests = "";
 
-	
 	private TestGenerationWithNuSMV generator;
 	private AsmCollection asmCollection;
-
 
 	NuSMVTestGenerator(String asmFilePath, boolean coverageTp, SpecificationReader<S> specReader) throws Exception {
 		super(asmFilePath, coverageTp, specReader);
@@ -53,42 +52,45 @@ public abstract class NuSMVTestGenerator<S extends Specification> extends AsmTes
 		asmCollection = ASMParser.setUpReadAsm(new File(asmFilePath));
 		generator = new TestGenerationWithNuSMV(asmFilePath, isSimplifyChoose());
 	}
-	
+
 	protected abstract boolean isSimplifyChoose();
 
 	@Override
-	protected AsmTestSuite generateTestforASM() throws Exception{
+	protected AsmTestSuite generateTestforASM() throws Exception {
 		return generateTestforASM(null);
 	}
 
 	protected AsmTestSuite generateTestforASM(FileWriter fw) throws Exception {
 		// specific to NUSMV
 		AsmTestSuite asmTestSuite = new AsmTestSuite();
-		logger.info("generating tests for tps (" + ct.getNumberofTPs()+")");
+		logger.info("generating tests for tps (" + ct.getNumberofTPs() + ")");
 		for (AsmTestCondition tp : ct.allTPs()) {
-			logger.info("generation for TP " + tp.getName() + " -" + tp.getCondition() + " " + tp.getStatusDescription());
+			logger.info(
+					"generation for TP " + tp.getName() + " -" + tp.getCondition() + " " + tp.getStatusDescription());
 			if (tp.getStatus() == TestConditionState.Queued) {
 				//
 				Counterexample test = generator.checkTpWithModelChecker(tp.getName(), tp.getCondition());
 				if (test == null) {
-					String msg="test generation failed - show never happen";
+					String msg = "test generation failed - show never happen";
 					logger.error(msg);
-					if (fw!=null) {
-						println(msg,fw);
+					if (fw != null) {
+						println(msg, fw);
 					}
 					continue;
 				}
 				if (test == Counterexample.EMPTY) {
-					String msg= "test generation failed - model checker error " + tp.getName() + " -" + tp.getCondition();
-					if (fw!=null) {
-						println(msg,fw);
+					String msg = "test generation failed - model checker error " + tp.getName() + " -"
+							+ tp.getCondition();
+					if (fw != null) {
+						println(msg, fw);
 					}
 					logger.warn(msg);
 				}
 				if (test == Counterexample.INFEASIBLE) {
-					String msg = "test generation impossible since it is infeasible " + tp.getName() + " -" + tp.getCondition();
-					if (fw!=null) {
-						println(msg,fw);
+					String msg = "test generation impossible since it is infeasible " + tp.getName() + " -"
+							+ tp.getCondition();
+					if (fw != null) {
+						println(msg, fw);
 					}
 					logger.warn(msg);
 				}
@@ -102,11 +104,12 @@ public abstract class NuSMVTestGenerator<S extends Specification> extends AsmTes
 				// To avoid errors while translating in C to compute coverage:
 				// TODO to fix ATGT and build a new JAR, or reference ATGT projects.
 				// attenzione che questo modifica il test che � passato, meglio fare una copia
-				if(coverageTp) {
+				if (coverageTp) {
 					if (spec instanceof ASMSpecification asmspec) {
 						computeCoverage(ct, asmTest, asmspec);
 					} else {
-						System.err.println("Warning in NuSMVTestGenerator: the specification is not an ASMSpecification, coverage cannot be computed");
+						System.err.println(
+								"Warning in NuSMVTestGenerator: the specification is not an ASMSpecification, coverage cannot be computed");
 					}
 				}
 				// clean up the test
@@ -116,21 +119,20 @@ public abstract class NuSMVTestGenerator<S extends Specification> extends AsmTes
 				}
 				// removing useless monitored
 				if (removeUnaskedChanges) {
-					UnecessaryChangesRemover eucr  = new UnecessaryChangesRemover(asmCollection);
+					UnecessaryChangesRemover eucr = new UnecessaryChangesRemover(asmCollection);
 					eucr.optimize(asmTest);
 				}
 				//
 				/*
-				 * for(AsmTestCondition tc: ct.allTPs()){
-				 * System.out.print(tc.getUniqueID()+ " ");
-				 * System.out.println(tc.getStatusDescription()); }
+				 * for(AsmTestCondition tc: ct.allTPs()){ System.out.print(tc.getUniqueID()+
+				 * " "); System.out.println(tc.getStatusDescription()); }
 				 */
 			}
 		}
-		tp="# tps " + ct.getNumberofTPs();
-		//System.out.println(termTran);
-		genTests="# generated tests " + asmTestSuite.size();
-		//System.out.println(genTests);
+		tp = "# tps " + ct.getNumberofTPs();
+		// System.out.println(termTran);
+		genTests = "# generated tests " + asmTestSuite.size();
+		// System.out.println(genTests);
 		return asmTestSuite;
 	}
 
@@ -141,7 +143,8 @@ public abstract class NuSMVTestGenerator<S extends Specification> extends AsmTes
 	 */
 	static void computeCoverage(AsmCoverage ct, AsmTestSequence asmTest, ASMSpecification spec) {
 		// avoid the use of C code
-		//AsmCoverageEvaluatorC coverageEval = new AsmCoverageEvaluatorC(getSpec(), ct);
+		// AsmCoverageEvaluatorC coverageEval = new AsmCoverageEvaluatorC(getSpec(),
+		// ct);
 		//
 		AsmCoverageEvaluator coverageEval = new AsmCoverageEvaluator(ct);
 		NavigableAsmInputs inputs = new NavigableAsmInputs(asmTest, spec);
@@ -156,12 +159,13 @@ public abstract class NuSMVTestGenerator<S extends Specification> extends AsmTes
 	public String getTp() {
 		return tp;
 	}
+
 	public String getGenTests() {
 		return genTests;
 	}
 
 	private void println(String s, FileWriter fw) throws IOException {
-		fw.append(s+ "\n");
+		fw.append(s + "\n");
 		fw.flush();
 		System.out.println(s);
 	}
@@ -172,6 +176,4 @@ public abstract class NuSMVTestGenerator<S extends Specification> extends AsmTes
 		}
 	}
 
-	
-	
 }

@@ -116,9 +116,9 @@ public class ConverterCounterExample {
 					continue;
 				}
 				
-				System.err.println("variable " + var + " assigned to " + val + " not found");
-				System.err.println(spec.getVariables());
-				System.err.println(ChooseRuleINVARFlattener.lastChooseVars);
+				LOG.error("variable " + var + " assigned to " + val + " not found");
+				LOG.error(spec.getVariables());
+				LOG.error(ChooseRuleINVARFlattener.lastChooseVars);
 				throw new RuntimeException();
 			}
 		}

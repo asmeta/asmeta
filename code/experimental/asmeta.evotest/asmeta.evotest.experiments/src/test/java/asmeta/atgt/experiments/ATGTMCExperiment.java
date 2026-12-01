@@ -3,7 +3,12 @@ package asmeta.atgt.experiments;
 import java.io.File;
 import java.util.List;
 
+import org.apache.log4j.Level;
+import org.apache.log4j.Logger;
+import org.asmeta.atgt.coverage.AsmetaAsSpec;
 import org.asmeta.atgt.generator.NuSMVAsmetaTestGenerator;
+import org.asmeta.atgt.generator.NuSMVTestGenerator;
+import org.asmeta.flattener.rule.ChooseRuleINVARFlattener;
 import org.asmeta.parser.ASMParser;
 import org.asmeta.xt.validator.AsmetaV;
 import org.asmeta.xt.validator.RuleEvalWCov;
@@ -19,6 +24,10 @@ public class ATGTMCExperiment {
 
 	@Test
 	public void testATGT() throws Exception {
+		Logger.getLogger(NuSMVTestGenerator.class).setLevel(Level.DEBUG);
+		Logger.getLogger(ChooseRuleINVARFlattener.class).setLevel(Level.DEBUG);
+		Logger.getLogger("org.asmeta.parser").setLevel(Level.OFF);
+		Logger.getLogger(AsmetaAsSpec.class).setLevel(Level.DEBUG);
 		// String asmPath
 		// ="../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechoose.asm";
 		//String asmPath = "../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechooseBiGDomain.asm";
@@ -27,13 +36,14 @@ public class ATGTMCExperiment {
 		AsmCollection asm = ASMParser.setUpReadAsm(new File(asmPath));
 		// generate the test
 		NuSMVAsmetaTestGenerator testGenerator = new NuSMVAsmetaTestGenerator(asmPath, false);
-		// with 1 works
-		//AsmTestSuite tests = testGenerator.generateAbstractTests(5, ".*");
-		// with 5 it does not 
-		AsmTestSuite tests = testGenerator.generateAbstractTests(1, "T2");
+		// with 5 fails
+		// perchè la second aovlta opera su una asmeta già flattened e va a cercar ele veraibili che non ci sono più
+		AsmTestSuite tests = testGenerator.generateAbstractTests(5, ".*");
+		// with 1 it does not 
+		//AsmTestSuite tests = testGenerator.generateAbstractTests(5, "T2");
 		// 
 		for (AsmTestSequence test : tests) {
-			String tpname = test.getGeneratedFor().toString().substring(0,2);
+			String tpname = test.getGeneratedFor().toString().replaceAll("[^a-zA-Z0-9]", "_");
 			// save avalla
 			String scenarioName = "scenarios/scenario_nusmv_" + asm.getMain().getName() + "_" + tpname + ".avalla";
 			toAvalla exporter = new toAvalla(new File(scenarioName), test, new File(asmPath).toString());
@@ -42,7 +52,6 @@ public class ATGTMCExperiment {
 			List<String> results = AsmetaV.execValidation(scenarioName, AsmetaV.computeCoverage, true);
 			System.out.println("results: " + results);
 			RuleEvalWCov.reset();
-
 		}
 	}
 

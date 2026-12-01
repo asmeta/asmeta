@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import org.apache.log4j.Logger;
+import org.asmeta.atgt.generator.NuSMVTestGenerator;
 import org.asmeta.flattener.AsmetaMultipleFlattener;
 import org.asmeta.flattener.RemoveArgumentsFlattener;
 import org.asmeta.flattener.nesting.RemoveNestingFlattener;
@@ -44,6 +46,8 @@ import tgtlib.specification.location.PickedVariable;
  *
  */
 public class AsmetaAsSpec extends AsmGeneralSpecification {
+	
+	private static Logger logger = Logger.getLogger(AsmetaAsSpec.class);
 
 	public static Class<? extends AsmetaFlattener>[] flattersforATGTAsmeta = new Class[] {
 			// SMV flatternes
@@ -96,7 +100,7 @@ public class AsmetaAsSpec extends AsmGeneralSpecification {
 			SimpleEntry<String, RuleDeclaration> simpleEntry = ChooseRuleINVARFlattener.lastChooseVars.get(locationName);
 			if (simpleEntry!= null) {
 				RuleDeclaration chooseRule = simpleEntry.getValue();
-				System.err.println(chooseRule + simpleEntry.getKey());
+				logger.debug(chooseRule.getName() + " found :" + simpleEntry.getKey());
 				return new PickedVariable(simpleEntry.getKey(), chooseRule.getName());
 			}			
 		}

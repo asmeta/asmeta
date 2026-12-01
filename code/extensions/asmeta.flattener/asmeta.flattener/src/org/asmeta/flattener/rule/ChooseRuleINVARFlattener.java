@@ -42,10 +42,12 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 	
 	public ChooseRuleINVARFlattener(Asm asm) {
 		super(asm);
+		logger.debug("flattener ChooseRuleINVARFlattener created for ASM " + asm.getName());
 	}
 	
 	@Override
 	public Asm flattenASM() {
+		logger.debug("flattening ChooseRuleINVARFlattener ASM " + asm.getName());
 		Asm result = super.flattenASM();
 		// copy 
 		lastChooseVars = Collections.unmodifiableMap(varsConvertedToMon);
@@ -55,6 +57,7 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 
 	@Override
 	public Rule visit(ChooseRule chooseRule) {
+		logger.debug("chooseRule  is being flattened");
 		// Statistics.getInstance().increaseValue(this.getClass().getName());
 		Statistics.getInstance().increaseValue(this.getCode());
 		//
