@@ -21,20 +21,21 @@ public class ATGTMCExperiment {
 	public void testATGT() throws Exception {
 		// String asmPath
 		// ="../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechoose.asm";
-		String asmPath = "../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechooseBiGDomain.asm";
+		//String asmPath = "../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechooseBiGDomain.asm";
+		String asmPath = "../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechooseInt.asm";
 		// get the ASMETA spec
 		AsmCollection asm = ASMParser.setUpReadAsm(new File(asmPath));
 		// generate the test
 		NuSMVAsmetaTestGenerator testGenerator = new NuSMVAsmetaTestGenerator(asmPath, false);
 		// with 1 works
-		//AsmTestSuite tests = testGenerator.generateAbstractTests(1, ".*");
+		//AsmTestSuite tests = testGenerator.generateAbstractTests(5, ".*");
 		// with 5 it does not 
-		AsmTestSuite tests = testGenerator.generateAbstractTests(5, ".*");
+		AsmTestSuite tests = testGenerator.generateAbstractTests(1, "T2");
 		// 
-		int i = 1;
-		for (AsmTestSequence test : tests) {			
+		for (AsmTestSequence test : tests) {
+			String tpname = test.getGeneratedFor().toString().substring(0,2);
 			// save avalla
-			String scenarioName = "scenarios/scenario_nusmv_" + asm.getMain().getName() + (++i) + ".avalla";
+			String scenarioName = "scenarios/scenario_nusmv_" + asm.getMain().getName() + "_" + tpname + ".avalla";
 			toAvalla exporter = new toAvalla(new File(scenarioName), test, new File(asmPath).toString());
 			exporter.saveToStream();
 			// call the validator

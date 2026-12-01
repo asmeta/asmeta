@@ -1,0 +1,22 @@
+scenario scenario_rnd_simplechooseInt_shuffle
+
+load ./..\..\..\extensions\asmeta.atgt\asmeta.atgt.test\examples\simplechooseInt.asm
+
+//// test name test@test0
+//// generated for (test goal): test0: NULL
+pick $i in r_Main := 19;
+step
+check response = LOW;
+pick $i in r_Main := 38;
+step
+check response = LOW;
+pick $i in r_Main := 75;
+step
+check response = HIGH;
+pick $i in r_Main := 70;
+step
+check response = HIGH;
+pick $i in r_Main := 72;
+step
+check response = HIGH;
+step
