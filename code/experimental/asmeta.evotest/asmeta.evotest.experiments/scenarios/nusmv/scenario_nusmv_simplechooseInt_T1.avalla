@@ -3,10 +3,13 @@ scenario scenario_nusmv_simplechooseInt_T1
 load ./..\..\..\extensions\asmeta.atgt\asmeta.atgt.test\examples\simplechooseInt.asm
 
 //// test name test@T1
-//// generated for (test goal): T1: not(varforchoose__X_i_0 = 42) and (varforchoose__X_i_0 < 42)
+//// generated for (test goal): T1: varforchoose__X_i_0 = 42
 check response = undef;
 pick $i in r_Main := 1;
 step
 check response = LOW;
+pick $i in r_Main := 42;
+step
+check response = RIGHT;
 pick $i in r_Main := 1;
 step

@@ -4,7 +4,9 @@ import java.io.File;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.log4j.Logger;
 import org.asmeta.atgt.generator.NuSMVTestGenerator;
@@ -68,9 +70,13 @@ public class AsmetaAsSpec extends AsmGeneralSpecification {
 	// TODO push up some methods to the AsmGeneralSpecification class and avoid composition
 	private ASMSpecification asmspec;
 
+	private Map<String, SimpleEntry<String, RuleDeclaration>> varsInChoose;
+
 	public AsmetaAsSpec(AsmCollection asm) throws Exception {
 		// flatten the spec
 		this.asm = AsmetaMultipleFlattener.flattenWithExtra(asm.getMain(), flattersforATGTAsmeta);
+		// take the variables that 		
+		varsInChoose = Collections.unmodifiableMap(ChooseRuleINVARFlattener.lastChooseVars);	
 	}
 
 	public void setAsmspec(ASMSpecification asmspec) {
@@ -97,7 +103,7 @@ public class AsmetaAsSpec extends AsmGeneralSpecification {
 	public AsmVariable getVariable(String locationName) {
 		AsmVariable var = asmspec.getVariable(locationName);
 		if (var == null) {
-			SimpleEntry<String, RuleDeclaration> simpleEntry = ChooseRuleINVARFlattener.lastChooseVars.get(locationName);
+			SimpleEntry<String, RuleDeclaration> simpleEntry = varsInChoose.get(locationName);
 			if (simpleEntry!= null) {
 				RuleDeclaration chooseRule = simpleEntry.getValue();
 				logger.debug(chooseRule.getName() + " found :" + simpleEntry.getKey());

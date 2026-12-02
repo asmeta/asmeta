@@ -36,23 +36,24 @@ public class ATGTMCExperiment {
 		AsmCollection asm = ASMParser.setUpReadAsm(new File(asmPath));
 		// generate the test
 		NuSMVAsmetaTestGenerator testGenerator = new NuSMVAsmetaTestGenerator(asmPath, false);
-		// with 5 fails
-		// perchè la second aovlta opera su una asmeta già flattened e va a cercar ele veraibili che non ci sono più
+		// of now it works
 		AsmTestSuite tests = testGenerator.generateAbstractTests(5, ".*");
 		// with 1 it does not 
 		//AsmTestSuite tests = testGenerator.generateAbstractTests(5, "T2");
 		// 
 		for (AsmTestSequence test : tests) {
-			String tpname = test.getGeneratedFor().toString().replaceAll("[^a-zA-Z0-9]", "_");
+			String tpname = test.getGeneratedFor().getName().replaceAll("[^a-zA-Z0-9]", "_");
 			// save avalla
-			String scenarioName = "scenarios/scenario_nusmv_" + asm.getMain().getName() + "_" + tpname + ".avalla";
+			String scenarioName = "scenarios/nusmv/scenario_nusmv_" + asm.getMain().getName() + "_" + tpname + ".avalla";
 			toAvalla exporter = new toAvalla(new File(scenarioName), test, new File(asmPath).toString());
 			exporter.saveToStream();
-			// call the validator
 			List<String> results = AsmetaV.execValidation(scenarioName, AsmetaV.computeCoverage, true);
 			System.out.println("results: " + results);
 			RuleEvalWCov.reset();
 		}
+		// call the validator for all the scenario
+		List<String> results = AsmetaV.execValidation( "scenarios/nusmv/", AsmetaV.computeCoverage, true);
+		System.out.println("results: " + results);
 	}
 
 }
