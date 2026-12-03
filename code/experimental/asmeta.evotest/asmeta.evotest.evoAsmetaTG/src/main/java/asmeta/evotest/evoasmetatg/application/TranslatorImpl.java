@@ -455,8 +455,11 @@ public class TranslatorImpl implements Translator {
 		logger.info("List of Evosuite options: {}", commands);
 
 		ProcessBuilder pb = new ProcessBuilder(commands);
-		// show the output on the console
 		pb.inheritIO();
+		if (Boolean.getBoolean("asmeta.evotest.evosuite.quiet")) {
+			pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
+			pb.redirectError(ProcessBuilder.Redirect.DISCARD);
+		}
 		/*
 		 * remove JAVA_HOME environment variable from local process because Evosuite by
 		 * default will run the Java version specified in JAVA_HOME environment

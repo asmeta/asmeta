@@ -85,8 +85,9 @@ class ScenarioRndGeneratorTest {
 				try {
 					String asmPath = Paths.get(source).resolve(line).toString().replace('\\', '/');
 					// check if the model contains choose rule
-					AsmCollection asms = ASMParser.setUpReadAsm(new File(asmPath));
-					if (asmeta.evotest.experiments.dataprep.ChooseRuleCounter.containsInternalNonDeterminism(asms)) {
+					File asmFile = new File(asmPath);
+					AsmCollection asms = ASMParser.setUpReadAsm(asmFile);
+					if (asmeta.evotest.experiments.dataprep.ChooseRuleCounter.containsInternalNonDeterminism(asmFile)) {
 						writer.write(specCounter + "\t" + asmPath);
 						// generate
 						AsmTestGeneratorBySimulation rndgen = new AsmTestGeneratorBySimulation(asms, 4, 1);

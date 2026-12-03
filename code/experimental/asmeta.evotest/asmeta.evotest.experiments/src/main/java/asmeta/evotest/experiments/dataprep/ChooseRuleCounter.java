@@ -13,10 +13,12 @@ import java.util.List;
 import org.asmeta.avallaxt.validation.RuleExtractorFromMacroDecl;
 import org.asmeta.parser.ASMParser;
 import org.asmeta.parser.util.AsmPrinter;
+import org.asmeta.parser.util.ImportFlattener;
 import org.eclipse.emf.common.util.EList;
 
 import asmeta.AsmCollection;
 import asmeta.definitions.RuleDeclaration;
+import asmeta.structure.Asm;
 import asmeta.transitionrules.basictransitionrules.ChooseRule;
 import asmeta.transitionrules.basictransitionrules.MacroDeclaration;
 import asmeta.transitionrules.basictransitionrules.Rule;
@@ -61,8 +63,7 @@ public class ChooseRuleCounter {
 			// Parse asm and check for rule
 			boolean ruleFound = false;
 			try {
-				AsmCollection asms = ASMParser.setUpReadAsm(asmFile);
-				ruleFound = containsInternalNonDeterminism(asms);
+				ruleFound = containsInternalNonDeterminism(asmFile);
 				if (ruleFound)
 					searchByStringLines.add(line);
 			} catch (Exception e) {
@@ -106,9 +107,11 @@ public class ChooseRuleCounter {
 	private static final Class<? extends Rule> CHOOSE_RULE_CLASS = ChooseRule.class;
 	private static final String CHOOSEONE_STRING = "chooseone";
 	
-	public static boolean containsInternalNonDeterminism(AsmCollection asms)
+	public static boolean containsInternalNonDeterminism(File asmFile)
 			throws Exception {
-		EList<RuleDeclaration> ruleDeclarations = asms.getMain().getBodySection().getRuleDeclaration();
+		AsmCollection asms = ASMParser.setUpReadAsm(asmFile);
+		Asm flattened = ImportFlattener.flatten(asms, asmFile.getAbsoluteFile().getParent());
+		EList<RuleDeclaration> ruleDeclarations = flattened.getBodySection().getRuleDeclaration();
 		for (RuleDeclaration ruleDecl : ruleDeclarations) {
 			List<Rule> a = RuleExtractorFromMacroDecl.getAllContainedRules((MacroDeclaration) ruleDecl);
 			if (a.stream().anyMatch(rule -> CHOOSE_RULE_CLASS.isInstance(rule))) {
@@ -119,7 +122,7 @@ public class ChooseRuleCounter {
 			StringWriter out = new StringWriter();
 			PrintWriter st = new PrintWriter(out);
 			AsmPrinter asmPrint = new AsmPrinter(st);
-			asmPrint.visit(asms.getMain());
+			asmPrint.visit(flattened);
 			// Remove all comments
 			String content = out.toString();
 			content = content.replaceAll("(?s)/\\*.*?\\*/", "");

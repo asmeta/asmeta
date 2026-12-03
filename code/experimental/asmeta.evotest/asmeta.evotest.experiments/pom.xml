@@ -22,8 +22,10 @@
 						</goals>
 						<configuration>
 							<target>
-								<delete file="${project.basedir}/data/fm-short-26-exp/fm-experiments-runner.jar" />
-								<delete file="${project.basedir}/data/experiments-runner.jar" />
+								<delete
+									file="${project.basedir}/data/fm-short-26-exp/fm-experiments-runner.jar" />
+								<delete
+									file="${project.basedir}/data/experiments-runner.jar" />
 							</target>
 						</configuration>
 					</execution>
@@ -66,11 +68,17 @@
 					</execution>
 					<!-- ICST and NFM Experiments jar  -->
 					<!-- use: 
-					java -cp experiments-runner.jar asmeta.evotest.experiments.ScenarioGeneratorRunner
-					java -cp experiments-runner.jar	asmeta.evotest.experiments.RandomGeneratorRunner [arguments]
-					java -cp experiments-runner.jar	asmeta.evotest.experiments.IterativeRandomGeneratorRunner [arguments]
-					java -cp experiments-runner.jar asmeta.evotest.experiments.AnalysisRunner [arguments]
-					java -cp experiments-runner.jar asmeta.evotest.experiments.OptimizerRunner [arguments]
+					java -cp experiments-runner.jar
+					asmeta.evotest.experiments.ScenarioGeneratorRunner
+					java -cp experiments-runner.jar
+					asmeta.evotest.experiments.RandomGeneratorRunner [arguments]
+					java -cp experiments-runner.jar
+					asmeta.evotest.experiments.IterativeRandomGeneratorRunner
+					[arguments]
+					java -cp experiments-runner.jar asmeta.evotest.experiments.AnalysisRunner
+					[arguments]
+					java -cp experiments-runner.jar asmeta.evotest.experiments.OptimizerRunner
+					[arguments]
 					-->
 					<execution>
 						<id>test-generator-jar</id>
@@ -82,7 +90,8 @@
 							<finalName>experiments-runner</finalName>
 							<appendAssemblyId>false</appendAssemblyId>
 							<outputDirectory>data</outputDirectory>
-							<!-- when using java -jar icst-experiments-runner.jar, run scenario generation -->
+							<!-- when using java -jar
+							icst-experiments-runner.jar, run scenario generation -->
 							<archive>
 								<manifest>
 									<mainClass>
@@ -96,6 +105,14 @@
 						</configuration>
 					</execution>
 				</executions>
+			</plugin>
+			<plugin>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.4</version>
+				<configuration>
+					<skipAfterFailureCount>1</skipAfterFailureCount>
+					<excludedGroups>TestToMavenSkip</excludedGroups>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
