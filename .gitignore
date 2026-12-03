@@ -72,3 +72,6 @@ jacoco.exec
 
 # files created by AG do depclean
 pom_backup_depclean.xml
+
+# the jars in dist msut be kept in github
+!**/dist/*.jar
