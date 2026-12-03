@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -37,13 +38,13 @@ class TestGenerationWithNonDetExperiments {
 	@Test
 	@Tag("TestToMavenSkip")
 	void testATGT() throws IOException {
-		runGeneration("atgt", List.of(Map.entry("", true)), null, false);
+		runGeneration("ATGT", List.of(Map.entry("", true)), null, false);
 	}
 
 	@Test
 	@Tag("TestToMavenSkip")
 	void testRandom() throws IOException {
-		runGeneration("random", List.of(Map.entry("shuffle", true), Map.entry("noShuffle", true), Map.entry("noShuffle", false)), null, false);
+		runGeneration("Random", List.of(Map.entry("shuffle", true), Map.entry("noShuffle", true), Map.entry("noShuffle", false)), null, false);
 	}
 
 	private static final String JDK_PATH = "C:/Program Files/Java/jdk-9.0.4";
@@ -51,7 +52,7 @@ class TestGenerationWithNonDetExperiments {
 	@Test
 	@Tag("TestToMavenSkip")
 	void testEvoAvalla() throws IOException {
-		runGeneration("evoavalla", List.of(Map.entry("pick", true), Map.entry("noShuffle", false), Map.entry("flaky", true)), null, false);
+		runGeneration("EvoAvalla", List.of(Map.entry("pick", true), Map.entry("noShuffle", false), Map.entry("flaky", true)), null, false);
 	}
 
 //	@Test
@@ -86,6 +87,7 @@ class TestGenerationWithNonDetExperiments {
 	 */
 	private void runGeneration(String generator, List<Map.Entry<String, Boolean>> runs, Path singleModel,
 			boolean saveScenarios) throws IOException {
+		generator = generator.toLowerCase(Locale.ROOT);
 		// Get the model list or the single model
 		List<String> models;
 		if (singleModel == null) {
@@ -114,7 +116,7 @@ class TestGenerationWithNonDetExperiments {
 			Logger.getLogger("org.asmeta.atgt").setLevel(Level.OFF);
 			Logger.getLogger("org.asmeta.nusmv").setLevel(Level.OFF);
 			Logger.getLogger("atgt").setLevel(Level.OFF);
-			if (generator.equals("EvoAvalla")) {
+			if (generator.equals("evoavalla")) {
 				Configurator.setLevel("asmeta.evotest.evoasmetatg", org.apache.logging.log4j.Level.OFF);
 				Configurator.setLevel("asmeta.asmetal2java", org.apache.logging.log4j.Level.OFF);
 				Configurator.setLevel("asmeta.evotest.junit2avalla", org.apache.logging.log4j.Level.OFF);
@@ -122,7 +124,7 @@ class TestGenerationWithNonDetExperiments {
 			}
 			System.setOut(silent);
 			System.setErr(silent);
-			boolean random = generator.equals("Random");
+			boolean random = generator.equals("random");
 			if (random)
 				AsmTestGeneratorBySimulation.THROW_EXCEPTION_WHEN_ERROR_FOUND = false;
 			reportOut.println("Report: " + reportPath);
@@ -160,9 +162,10 @@ class TestGenerationWithNonDetExperiments {
 						generationStarted = true;
 						String asmPath = asm.toString();
 						switch (generator) {
-							case "ATGT" -> ScenarioGenerator.runATGT(asmPath, target);
-							case "Random" -> ScenarioGenerator.runRandom(asmPath, target, 10, 10, mode.equals("shuffle"));
-							case "EvoAvalla" -> ScenarioGenerator.runEvoAvalla(asmPath, target, JDK_PATH, 2, "1.2.0", mode, "MONOTONIC_GA");
+							case "atgt" -> ScenarioGenerator.runATGT(asmPath, target);
+							case "random" -> ScenarioGenerator.runRandom(asmPath, target, 10, 10, mode.equals("shuffle"));
+							case "evoavalla" -> ScenarioGenerator.runEvoAvalla(asmPath, target, JDK_PATH, 2, "1.2.0", mode, "MONOTONIC_GA");
+							default -> throw new IllegalArgumentException("Unknown generator: " + generator);
 						}
 						completed = true;
 					} catch (Throwable failure) {
