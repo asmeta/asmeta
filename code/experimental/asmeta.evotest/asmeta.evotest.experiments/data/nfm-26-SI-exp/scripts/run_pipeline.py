@@ -34,9 +34,15 @@ ROOT = HERE / "pipeline_run"
 ORIGINAL = ROOT / "scenarios"
 ANALYZED = ROOT / "analyzed_scenarios"
 BASE_APPROACHES = ("random", "evoavalla", "atgt")
+USABLE_ANALYSIS_STATUSES = ("OK", "MUTATION_ERR")
 VARIANTS = ("opt_", "check_opt_", "random_check_opt_", "all_check_opt_")
 GIB = 1024 ** 3 # 1 GiB in bytes
 HEAP_GIB = 32 # Maximum heap size per JVM
+GENERATION_HEAPS = {
+    "random": (32, 64, 128),
+    "evoavalla": (32, 48, 64),  # Up to three JVMs share the available memory.
+    "atgt": (128,),
+}
 MAX_ANALYSES = 4 # Maximum concurrent analyses
 RESERVE = 8 * GIB # Reserve at least 8 GiB for native memory, including NuSMV and the OS, to avoid OOM kills.
 LOG_LOCK = threading.Lock()
@@ -109,7 +115,6 @@ def stop_process(process):
 
 
 class MemoryBudget:
-    """Reserve worst-case heaps before launching, rather than counting JVMs alone."""
 
     def __init__(self):
         """Set the initial memory budget and coordinate concurrent workers."""
@@ -118,11 +123,10 @@ class MemoryBudget:
         self.condition = threading.Condition()
         self.stopping = threading.Event()
 
-    def run(self, command, *, cwd, env, stdout, stderr, jvms=1):
+    def run(self, command, *, cwd, env, stdout, stderr, jvms=1, heap=HEAP_GIB):
         """Reserve memory, run an isolated process group, and release the reservation."""
         # EvoAvalla has a runner, an EvoSuite master, and an EvoSuite client.
         # Leave another 4 GiB per job for native memory (including NuSMV).
-        heap = HEAP_GIB
         cost = (jvms * heap + 4) * GIB
         if cost > self.capacity:
             raise RuntimeError("Insufficient RAM for this stage; free memory and rerun the script")
@@ -135,15 +139,17 @@ class MemoryBudget:
                 raise RuntimeError("Pipeline interrupted")
             self.reserved += cost
         process = None
+        java_temp = None
         try:
             env = env.copy()
             for name in ("JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS"):
                 env.pop(name, None)
-            java_temp = Path(cwd) / ".java_tmp"
-            java_temp.mkdir(exist_ok=True)
+            # AnalysisRunner scans the working directory for approach/suite folders.
+            # Keep Java scratch files beside it so they cannot become extra CSV rows.
+            java_temp = tempfile.TemporaryDirectory(prefix=".java_tmp_", dir=Path(cwd).parent)
             # _JAVA_OPTIONS also overrides explicit -Xmx arguments of child JVMs.
             env["_JAVA_OPTIONS"] = (f'-Xmx{heap}g -XX:+ExitOnOutOfMemoryError '
-                                    f'-Djava.io.tmpdir="{java_temp.as_posix()}"')
+                                    f'-Djava.io.tmpdir="{Path(java_temp.name).as_posix()}"')
             if jvms == 3:
                 # EvoAvalla uses Log4j 2; its default stdout is silenced by the runner.
                 config = Path(cwd) / "log4j2.xml"
@@ -163,11 +169,15 @@ class MemoryBudget:
                 time.sleep(0.5)
             return subprocess.CompletedProcess(command, process.returncode)
         finally:
-            if process is not None:
-                stop_process(process)
-            with self.condition:
-                self.reserved -= cost
-                self.condition.notify_all()
+            try:
+                if process is not None:
+                    stop_process(process)
+                if java_temp is not None:
+                    java_temp.cleanup()
+            finally:
+                with self.condition:
+                    self.reserved -= cost
+                    self.condition.notify_all()
 
 
 def save_json(path, value):
@@ -216,14 +226,18 @@ def normalize_paths(suite, model):
         path.write_text(re.sub(r"(?m)^[ \t]*load[ \t]+[^\r\n]+", lambda m: "load " + asm_path, text), encoding="utf-8")
 
 
-def run_shell(memory, work, attempt, arguments, marker=None, jvms=1):
+class GenerationOutOfMemory(RuntimeError):
+    """A process reported an OOM and its isolated attempt can be retried."""
+
+
+def run_shell(memory, work, attempt, arguments, marker=None, jvms=1, heap=HEAP_GIB):
     """Run an existing shell command and retain its logs for this attempt."""
     try:
         with (attempt / "process.log").open("w", encoding="utf-8") as log:
             log.write("run.sh " + " ".join(arguments) + "\n")
             log.flush()
             result = memory.run(["bash", "run.sh"] + arguments, cwd=str(work), env=os.environ.copy(),
-                                stdout=log, stderr=subprocess.STDOUT, jvms=jvms)
+                                stdout=log, stderr=subprocess.STDOUT, jvms=jvms, heap=heap)
     finally:
         for path in work.glob("*.log"):
             shutil.copy2(path, attempt / path.name)
@@ -234,7 +248,9 @@ def run_shell(memory, work, attempt, arguments, marker=None, jvms=1):
                 oom |= bool(re.search(r"\bOutOfMemoryError\b|Cannot allocate memory|insufficient memory|Could not reserve enough|"
                                       r"(?i:out of memory|memory allocation fail|memory exhausted|std::bad_alloc)", line))
                 completed |= marker is not None and marker in line
-    if result.returncode or oom:
+    if oom:
+        raise GenerationOutOfMemory(f"Out of memory (exit {result.returncode}, heap {heap} GiB); see {attempt}")
+    if result.returncode:
         raise RuntimeError(f"Process failed (exit {result.returncode}); see {attempt}")
     if not completed:
         raise RuntimeError(f"Completion marker missing; see {attempt}")
@@ -269,6 +285,27 @@ algorithms:
     (work / "generation_config.yaml").write_text(config, encoding="utf-8")
 
 
+def save_empty_generation(approach, suite_name, model):
+    """Publish an empty suite after the last generation attempt runs out of memory."""
+    destination = ORIGINAL / approach / suite_name
+    checkpoint = ROOT / "state" / "generation" / approach / (suite_name + ".json")
+    with tempfile.TemporaryDirectory(prefix=".output_", dir=str(ROOT)) as temporary:
+        suite = Path(temporary) / suite_name
+        suite.mkdir()
+        # Match the runner's failure metadata so analysis records NO_VALID_SCENARIOS.
+        (suite / "metadata.yaml").write_text(
+            f"asm_name: {json.dumps(Path(model).stem, ensure_ascii=False)}\n"
+            f"asm_path: {json.dumps((ASM_EXAMPLES / model).as_posix(), ensure_ascii=False)}\n"
+            "exec_time_ms: NaN\n"
+            f"generated_at: {json.dumps(datetime.now().isoformat())}\n",
+            encoding="utf-8",
+        )
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        remove_work(destination)
+        suite.rename(destination)
+    save_json(checkpoint, {"output": str(destination.relative_to(ROOT)), "status": "OUT_OF_MEMORY"})
+
+
 def job(memory, info, phase, approach, index, model):
     """Run or resume one model and phase, publishing only complete results.
 
@@ -281,26 +318,78 @@ def job(memory, info, phase, approach, index, model):
     """
     suite_name = f"{index:03d}_{Path(model).stem}"
     suite_logs = ROOT / "logs" / phase / approach / suite_name
-    previous = set(suite_logs.glob("attempt_*")) if suite_logs.exists() else set()
     label = f"{phase} {approach}/{suite_name}"
     number = step_number(phase, approach)
-    try:
-        run_job(memory, info, phase, approach, index, model)
-    except BaseException as error:
-        outcome = f"FAILED {label}: {type(error).__name__}: {error}"
-        raise
-    else:
-        outcome = f"COMPLETED {label}" if set(suite_logs.glob("attempt_*")) - previous else f"SKIPPED {label} (checkpoint)"
-    finally:
-        attempts = set(suite_logs.glob("attempt_*")) - previous if suite_logs.exists() else set()
-        if attempts:
-            for attempt in sorted(attempts):
-                step_log(number, outcome, attempt)
+    heaps = GENERATION_HEAPS[approach] if phase == "generation" else (HEAP_GIB,)
+    for position, heap in enumerate(heaps):
+        previous = set(suite_logs.glob("attempt_*")) if suite_logs.exists() else set()
+        try:
+            run_job(memory, info, phase, approach, index, model, heap)
+        except GenerationOutOfMemory as error:
+            outcome = f"FAILED {label}: {error}"
+            if phase != "generation" or memory.stopping.is_set():
+                raise
+            if position + 1 == len(heaps):
+                save_empty_generation(approach, suite_name, model)
+                outcome += "; saved an empty suite and continuing"
+                print(outcome, flush=True)
+                return
+            print(f"{label}: OOM with {heap} GiB; retrying with {heaps[position + 1]} GiB", flush=True)
+        except BaseException as error:
+            outcome = f"FAILED {label}: {type(error).__name__}: {error}"
+            raise
         else:
-            step_log(number, outcome)
+            outcome = f"COMPLETED {label}" if set(suite_logs.glob("attempt_*")) - previous else f"SKIPPED {label} (checkpoint)"
+            return
+        finally:
+            attempts = set(suite_logs.glob("attempt_*")) - previous if suite_logs.exists() else set()
+            if attempts:
+                for attempt in sorted(attempts):
+                    step_log(number, outcome, attempt)
+            else:
+                step_log(number, outcome)
 
 
-def run_job(memory, info, phase, approach, index, model):
+def write_empty_suite(source, destination):
+    """Keep the source metadata and mark that no usable scenarios are available."""
+    destination.mkdir(parents=True, exist_ok=True)
+    text = (source / "metadata.yaml").read_text(encoding="utf-8")
+    (destination / "metadata.yaml").write_text(
+        re.sub(r"(?m)^exec_time_ms:.*$", "exec_time_ms: NaN", text), encoding="utf-8")
+
+
+def derive_suite(memory, work, output, attempt, source, produced, approach, prefix, base, index, suite_name):
+    """Produce one derived suite in the temporary output directory."""
+    produced.mkdir(parents=True)
+    asm = ASM_EXAMPLES.as_posix()
+    if approach == "random4atgt":
+        shutil.copytree(source, work / "atgt" / suite_name)
+        run_shell(memory, work, attempt, ["rnd-generation", ".", asm, "model.txt", "--folders", "atgt"])
+        shutil.copytree(work / "random4atgt" / suite_name, produced, dirs_exist_ok=True)
+        if not math.isfinite(metadata_time(produced)):
+            raise RuntimeError("Random copy failed; see " + str(attempt))
+    elif prefix in ("opt_", "check_opt_"):
+        shutil.copytree(source, work / approach / suite_name)
+        run_shell(memory, work, attempt,
+                  ["optimizer", (work / approach).as_posix(), (output / approach).as_posix(),
+                   asm, "both" if prefix == "opt_" else "check"], "Optimization completed.")
+        expected = {p.stem + "_optimized.avalla" for p in source.glob("*.avalla")}
+        if expected != {p.name for p in produced.glob("*.avalla")} or not math.isfinite(metadata_time(produced)):
+            raise RuntimeError("Incomplete optimization; see " + str(attempt))
+    else:
+        optimized = ORIGINAL / ("check_opt_" + base) / suite_name if prefix == "random_check_opt_" else None
+        plan = checks.plan_suite(source, optimized)
+        shutil.copytree(source, produced, dirs_exist_ok=True)
+        rng = random.Random(42 + index * 3 + BASE_APPROACHES.index(base))
+        with (attempt / "check_removal.log").open("w", encoding="utf-8") as log:
+            for relative, text, indices, remaining in plan:
+                reduced = checks.remove_checks(text, indices, len(indices) - remaining, rng)
+                with (produced / relative).open("w", encoding="utf-8", newline="") as handle:
+                    handle.write(reduced)
+                log.write(f"{relative}: {len(indices)} -> {remaining} checks\n")
+
+
+def run_job(memory, info, phase, approach, index, model, heap=HEAP_GIB):
     """Run one suite in an isolated workspace and save its checkpoint."""
     suite_name = f"{index:03d}_{Path(model).stem}"
     checkpoint = ROOT / "state" / phase / approach / (suite_name + ".json")
@@ -309,7 +398,9 @@ def run_job(memory, info, phase, approach, index, model):
         if not (destination / "metadata.yaml").is_file():
             raise RuntimeError(f"Completed output is missing: {destination}")
         if phase == "analysis":
-            analysis.read_result(ROOT / "logs" / phase / approach / suite_name / "data.csv")
+            state = json.loads(checkpoint.read_text(encoding="utf-8"))
+            if state["has_csv"]:
+                analysis.read_result(ROOT / "logs" / phase / approach / suite_name / "data.csv")
         return
     if memory.stopping.is_set():
         raise RuntimeError("Pipeline interrupted")
@@ -327,17 +418,17 @@ def run_job(memory, info, phase, approach, index, model):
                         os.link(path, work / path.name)
                 (work / "model.txt").write_text(model + "\n", encoding="utf-8")
                 asm = ASM_EXAMPLES.as_posix()
-                result = None
+                state = {"output": str(destination.relative_to(ROOT))}
                 if phase == "generation":
                     if approach == "random":
                         run_shell(memory, work, attempt,
-                                  ["iterative-rnd-generation", "generated", asm, "model.txt", "100"], "Generation completed.")
+                                  ["iterative-rnd-generation", "generated", asm, "model.txt", "100"], "Generation completed.", heap=heap)
                         generated = work / "generated" / "iterativerandomtests"
                     else:
                         generation_config(work, model, approach, info["evosuite_jdk"])
                         shutil.copy2(work / "generation_config.yaml", attempt / "generation_config.yaml")
                         run_shell(memory, work, attempt, ["generation", "1.2.0", "MONOTONIC_GA"],
-                                  "Test generation completed", jvms=3 if approach == "evoavalla" else 1)
+                                  "Test generation completed", jvms=3 if approach == "evoavalla" else 1, heap=heap)
                         generated = work / "generated" / ("atgttests" if approach == "atgt" else "evoavallatests")
                     suites = list(generated.iterdir())
                     if len(suites) != 1:
@@ -345,69 +436,70 @@ def run_job(memory, info, phase, approach, index, model):
                     produced = suites[0]
                 elif phase == "analysis":
                     (logs / "data.csv").unlink(missing_ok=True)
-                    outcome = analysis.run_suite(work, approach, ORIGINAL / approach / suite_name,
+                    source = ORIGINAL / approach / suite_name
+                    outcome = analysis.run_suite(work, approach, source,
                                                  attempt / "analysis", run_process=memory.run)
-                    status, details, elapsed, result = outcome
+                    status, details, _, result = outcome
+                    if memory.stopping.is_set():
+                        raise RuntimeError(f"Analysis interrupted: {details}; see {attempt}")
                     if result is not None:
                         header, row = result
-                        if row[header.index("approach")] != approach or row[header.index("asm_name")] != Path(model).stem:
-                            raise ValueError("Analysis row does not match the requested approach/model")
-                        # Publish complete rows; never merge an incomplete or OOM result.
+                        fields = dict(zip(header, row))
+                        if fields.get("approach") != approach or fields.get("asm_name") != Path(model).stem:
+                            status, details = "RUNNER_ERROR", "CSV row does not match the requested approach/model"
+                            result = None
+                    produced = work / approach / suite_name
+                    state["has_csv"] = result is not None
+                    state["usable"] = status in USABLE_ANALYSIS_STATUSES
+                    if result is not None:
+                        # Preserve the Analyzer's row, including its original status.
                         temporary_csv = logs / "data.tmp"
                         shutil.copy2(attempt / "analysis" / "data.csv", temporary_csv)
                         temporary_csv.replace(logs / "data.csv")
-                    # Mutation runs after filtering/coverage: its error is a recorded
-                    # experimental result, and the validated suite is still usable.
-                    if status not in ("OK", "NO_VALID_SCENARIOS", "MUTATION_ERROR", "MUTATION_ERR"):
-                        raise RuntimeError(f"Analysis {status}: {details}; see {attempt}")
-                    produced = work / approach / suite_name
+                        state["status"] = fields["status"]
+                    if status not in (*USABLE_ANALYSIS_STATUSES, "NO_VALID_SCENARIOS"):
+                        produced = output / approach / suite_name
+                        write_empty_suite(source, produced)
+                        (attempt / "failure.log").write_text(f"Analysis {status}: {details}\n", encoding="utf-8")
                 else:
                     prefix = next((p for p in VARIANTS if approach.startswith(p)), "")
                     base = "atgt" if approach == "random4atgt" else approach[len(prefix):]
                     source = ANALYZED / base / suite_name
                     analyzed = json.loads((ROOT / "state" / "analysis" / base / (suite_name + ".json")).read_text())
                     produced = output / approach / suite_name
-                    produced.mkdir(parents=True)
-                    if analyzed["status"] == "NO_VALID_SCENARIOS":
-                        # Preserve a row for each model, without making valid derivatives of a failed input.
-                        text = (source / "metadata.yaml").read_text(encoding="utf-8")
-                        (produced / "metadata.yaml").write_text(
-                            re.sub(r"(?m)^exec_time_ms:.*$", "exec_time_ms: NaN", text), encoding="utf-8")
-                        (attempt / "skipped.log").write_text("Source analysis: NO_VALID_SCENARIOS; no usable input suite.\n")
-                    elif approach == "random4atgt":
-                        shutil.copytree(source, work / "atgt" / suite_name)
-                        run_shell(memory, work, attempt, ["rnd-generation", ".", asm, "model.txt", "--folders", "atgt"])
-                        shutil.copytree(work / "random4atgt" / suite_name, produced, dirs_exist_ok=True)
-                        if not math.isfinite(metadata_time(produced)):
-                            raise RuntimeError("Random copy failed; see " + str(attempt))
-                    elif prefix in ("opt_", "check_opt_"):
-                        shutil.copytree(source, work / approach / suite_name)
-                        run_shell(memory, work, attempt,
-                                  ["optimizer", (work / approach).as_posix(), (output / approach).as_posix(),
-                                   asm, "both" if prefix == "opt_" else "check"], "Optimization completed.")
-                        expected = {p.stem + "_optimized.avalla" for p in source.glob("*.avalla")}
-                        if expected != {p.name for p in produced.glob("*.avalla")} or not math.isfinite(metadata_time(produced)):
-                            raise RuntimeError("Incomplete optimization; see " + str(attempt))
+                    usable = analyzed["usable"]
+                    if usable and prefix == "random_check_opt_":
+                        # Random removal needs the check counts from a successful optimization.
+                        optimized_checkpoint = ROOT / "state" / "derivation" / ("check_opt_" + base) / (suite_name + ".json")
+                        if optimized_checkpoint.is_file():
+                            optimized = json.loads(optimized_checkpoint.read_text(encoding="utf-8"))
+                            usable = optimized["usable"]
+                        else:
+                            usable = False
+                    if not usable:
+                        write_empty_suite(source, produced)
+                        (attempt / "skipped.log").write_text(
+                            "Source analysis or check optimization did not provide a usable suite.\n", encoding="utf-8")
                     else:
-                        optimized = ORIGINAL / ("check_opt_" + base) / suite_name if prefix == "random_check_opt_" else None
-                        plan = checks.plan_suite(source, optimized)
-                        shutil.copytree(source, produced, dirs_exist_ok=True)
-                        rng = random.Random(42 + index * 3 + BASE_APPROACHES.index(base))
-                        with (attempt / "check_removal.log").open("w", encoding="utf-8") as log:
-                            for relative, text, indices, remaining in plan:
-                                reduced = checks.remove_checks(text, indices, len(indices) - remaining, rng)
-                                with (produced / relative).open("w", encoding="utf-8", newline="") as handle:
-                                    handle.write(reduced)
-                                log.write(f"{relative}: {len(indices)} -> {remaining} checks\n")
+                        try:
+                            derive_suite(memory, work, output, attempt, source, produced,
+                                         approach, prefix, base, index, suite_name)
+                            metadata_time(produced)
+                        except Exception as error:
+                            if memory.stopping.is_set():
+                                raise
+                            (attempt / "failure.log").write_text(
+                                f"Derivation failed: {type(error).__name__}: {error}\n", encoding="utf-8")
+                            # Keep partial scenarios in the disposable workspace.
+                            produced = output / ".failed_suite"
+                            write_empty_suite(source, produced)
+                            usable = False
+                    state["usable"] = usable
                 metadata_time(produced)  # Missing or malformed metadata must never be checkpointed.
                 normalize_paths(produced, model)
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 remove_work(destination)  # An interrupted publication may have left an uncommitted output.
                 shutil.move(str(produced), str(destination))
-                state = {"output": str(destination.relative_to(ROOT))}
-                if result is not None:
-                    header, row = result
-                    state["status"] = row[header.index("status")]
                 save_json(checkpoint, state)  # Publish output first, checkpoint last.
             except BaseException as error:
                 (attempt / "failure.log").write_text(f"{type(error).__name__}: {error}\n", encoding="utf-8")

@@ -82,7 +82,8 @@ def run_suite(work, approach, suite, output, run_process=subprocess.run):
             for line in log:
                 oom |= bool(re.search(r"\bOutOfMemoryError\b", line))
                 completed |= "Analysis completed." in line
-                errors += bool(re.search(r"\bERROR\b", line))
+                # Count the logger's severity field, not ERROR in a handled exception's message.
+                errors += bool(re.match(r"^\s*\d+\s+\[[^\]]+\]\s+ERROR\b", line))
         if oom:
             status, details = "OUT_OF_MEMORY", "OutOfMemoryError found in log"
         elif process.returncode != 0:
