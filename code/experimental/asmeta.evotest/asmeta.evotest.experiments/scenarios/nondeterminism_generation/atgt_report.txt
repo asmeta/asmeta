@@ -208,11 +208,11 @@ examples\simple_example\Invariants.asm: generated=0, passed=0, failed=0, generat
 
 [atgt (validation shuffle=true)] Processing 52/105 stereoacuity\certifierRaff4_noundef.asm
 stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.nusmv.TermVisitorToSMV@455bb59f visit(interface asmeta.terms.furtherterms.SetCt)
+  Generation failed: RuntimeException: Unknown function org.asmeta.nusmv.TermVisitorToSMV@124578c visit(interface asmeta.terms.furtherterms.SetCt)
 
 [atgt (validation shuffle=true)] Processing 53/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm
 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_0 + 1) in idiv
+  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_1 + 1) in idiv
 
 [atgt (validation shuffle=true)] Processing 54/105 examples\simple_example\IncosistentUpdate.asm
 examples\simple_example\IncosistentUpdate.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -220,7 +220,7 @@ examples\simple_example\IncosistentUpdate.asm: generated=0, passed=0, failed=0, 
 
 [atgt (validation shuffle=true)] Processing 55/105 SystemCUMLProfile_metahooking\system_cuml_main.asm
 SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@305a4816 visit(interface asmeta.terms.basicterms.RuleAsTerm)
+  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@215f1e17 visit(interface asmeta.terms.basicterms.RuleAsTerm)
 
 [atgt (validation shuffle=true)] Processing 56/105 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=false
@@ -260,11 +260,11 @@ examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, fai
 
 [atgt (validation shuffle=true)] Processing 65/105 examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm
 examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_0 + 1) in idiv
+  Generation failed: AssertionError: function term argument not supported varforchoose__X_cut_0 - 1 in idiv
 
 [atgt (validation shuffle=true)] Processing 66/105 examples\fsmsemantics\meta_hooking\FSM_spec.asm
 examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: class tgtlib.definitions.expression.FunctionTerm cannot be cast to class tgtlib.definitions.expression.IdExpression (tgtlib.definitions.expression.FunctionTerm and tgtlib.definitions.expression.IdExpression are in unnamed module of loader 'app')
+  Generation failed: RuntimeException: 
 
 [atgt (validation shuffle=true)] Processing 67/105 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=false
@@ -296,7 +296,7 @@ examples\philosophers\philosophers1.asm: generated=0, passed=0, failed=0, genera
 
 [atgt (validation shuffle=true)] Processing 74/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm
 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_0 + 1) in idiv
+  Generation failed: AssertionError: function term argument not supported varforchoose__X_cut_0 - 1 in idiv
 
 [atgt (validation shuffle=true)] Processing 75/105 examples\fsmsemantics\Sle\ASM_even.asm
 examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=false
@@ -316,7 +316,7 @@ examples\philosophers\philosophers3.asm: generated=0, passed=0, failed=0, genera
 
 [atgt (validation shuffle=true)] Processing 79/105 examples\models\ordersystem_april2010.asm
 examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@4251df2f visit(interface asmeta.terms.furtherterms.SetCt)
+  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@5c73fc09 visit(interface asmeta.terms.furtherterms.SetCt)
 
 [atgt (validation shuffle=true)] Processing 80/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm: generated=0, passed=0, failed=0, generation completed=false
@@ -332,7 +332,7 @@ examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm:
 
 [atgt (validation shuffle=true)] Processing 83/105 stereoacuity\certifierRaff4.asm
 stereoacuity\certifierRaff4.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: > NuSMV -dynamic -quiet certifierRaff4.smv
+  Generation failed: RuntimeException: 
 
 [atgt (validation shuffle=true)] Processing 84/105 examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm
 examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=0, passed=0, failed=0, generation completed=false
@@ -340,11 +340,11 @@ examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=0, pas
 
 [atgt (validation shuffle=true)] Processing 85/105 examples\fsmsemantics\meta_hooking\FSM_spec0.asm
 examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: class tgtlib.definitions.expression.FunctionTerm cannot be cast to class tgtlib.definitions.expression.IdExpression (tgtlib.definitions.expression.FunctionTerm and tgtlib.definitions.expression.IdExpression are in unnamed module of loader 'app')
+  Generation failed: RuntimeException: 
 
 [atgt (validation shuffle=true)] Processing 86/105 systemc\clock\clock_main.asm
 systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@6f2660ab visit(interface asmeta.terms.basicterms.RuleAsTerm)
+  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@7c7083ca visit(interface asmeta.terms.basicterms.RuleAsTerm)
 
 [atgt (validation shuffle=true)] Processing 87/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -372,7 +372,7 @@ examples\RushHour\RushHourForAsmetaSMV.asm: generated=0, passed=0, failed=0, gen
 
 [atgt (validation shuffle=true)] Processing 93/105 examples\models\ordersystem.asm
 examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@5d2fdeb visit(interface asmeta.terms.furtherterms.SetCt)
+  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@c21b5f2 visit(interface asmeta.terms.furtherterms.SetCt)
 
 [atgt (validation shuffle=true)] Processing 94/105 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -380,7 +380,7 @@ examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm: generated=0
 
 [atgt (validation shuffle=true)] Processing 95/105 RTPatternLibrary\Test\Test_Sem_Async.asm
 RTPatternLibrary\Test\Test_Sem_Async.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@484874f8 visit(interface asmeta.terms.furtherterms.SequenceTerm)
+  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@48df3cdd visit(interface asmeta.terms.furtherterms.SequenceTerm)
 
 [atgt (validation shuffle=true)] Processing 96/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm: generated=0, passed=0, failed=0, generation completed=false
@@ -392,7 +392,7 @@ examples\RushHour\RushHourSimplForAsmetaSMV.asm: generated=0, passed=0, failed=0
 
 [atgt (validation shuffle=true)] Processing 98/105 examples\simple_example\swapSortOnSeq.asm
 examples\simple_example\swapSortOnSeq.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsTermFlattener@320f8d99 visit(interface asmeta.terms.furtherterms.SequenceTerm)
+  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsTermFlattener@4b1168be visit(interface asmeta.terms.furtherterms.SequenceTerm)
 
 [atgt (validation shuffle=true)] Processing 99/105 stereoacuity\certifierRaff4ForSMTproof.asm
 stereoacuity\certifierRaff4ForSMTproof.asm: generated=0, passed=0, failed=0, generation completed=false

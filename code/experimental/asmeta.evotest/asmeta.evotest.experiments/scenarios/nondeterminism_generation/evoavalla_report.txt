@@ -3,32 +3,28 @@ Report: C:\Users\nicop\Desktop\RepoLocaliGit\asmeta\code\experimental\asmeta.evo
 ===== evoavalla pick (validation shuffle=true) =====
 
 [evoavalla pick (validation shuffle=true)] Processing 1/105 examples\simple_example\population.asm
-examples\simple_example\population.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\population.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 2/105 examples\RushHour\RushHour.asm
 examples\RushHour\RushHour.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 3/105 examples\fsmsemantics\FSM_hooking.asm
-examples\fsmsemantics\FSM_hooking.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 4/105 examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm
-examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 5/105 examples\coffeeVendingMachine\coffeeVendingMachine.asm
-examples\coffeeVendingMachine\coffeeVendingMachine.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\coffeeVendingMachine\coffeeVendingMachine.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 6/105 examples\sleepingBarber\sleepingBarber.asm
-examples\sleepingBarber\sleepingBarber.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\sleepingBarber\sleepingBarber.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 7/105 examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm
-examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 8/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v2.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v2.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -39,80 +35,73 @@ examples\GilbreathCardTrick\GilbreathCardTrick.asm: generated=0, passed=0, faile
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 10/105 examples\fsmsemantics\FSM_hooking2.asm
-examples\fsmsemantics\FSM_hooking2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking2.asm: generated=2, passed=1, failed=1, generation completed=true
+  Error during validation: FSM_hooking2_scenario1.avalla - RuntimeException: variable $pt matched with a choose rule whose guard contains variables defined outside the choose rule. This feature is not supported yet
 
 [evoavalla pick (validation shuffle=true)] Processing 11/105 systemc\counter2\counter2_main.asm
-systemc\counter2\counter2_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counter2\counter2_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 12/105 RTPatternLibrary\Test\Test_Sem_Sync.asm
-RTPatternLibrary\Test\Test_Sem_Sync.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+RTPatternLibrary\Test\Test_Sem_Sync.asm: generated=2, passed=1, failed=1, generation completed=true
+  Validation failed: Test_Sem_Sync_scenario2.avalla
 
 [evoavalla pick (validation shuffle=true)] Processing 13/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm
-examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 14/105 systemc\counter\counter_main.asm
-systemc\counter\counter_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counter\counter_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 15/105 examples\SemaforiAttraversamentoPedonale.asm
-examples\SemaforiAttraversamentoPedonale.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\SemaforiAttraversamentoPedonale.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 16/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
-examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 17/105 examples_for_nuXmv\FunctionInt.asm
-examples_for_nuXmv\FunctionInt.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples_for_nuXmv\FunctionInt.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 18/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm
-examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 19/105 examples\authenticationProtocols\groundModel.asm
-examples\authenticationProtocols\groundModel.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\authenticationProtocols\groundModel.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 20/105 examples\RushHour\emptyCellAs0\RushHourSimplForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourSimplForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 21/105 examples\authenticationProtocols\groundModel_v2.asm
-examples\authenticationProtocols\groundModel_v2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\authenticationProtocols\groundModel_v2.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 22/105 examples\simple_example\Scheduler.asm
-examples\simple_example\Scheduler.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\Scheduler.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 23/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm
 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 24/105 examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm
-examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 25/105 examples\sultanSuccessors\sultanGreedy.asm
-examples\sultanSuccessors\sultanGreedy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\sultanSuccessors\sultanGreedy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 26/105 examples\models\SwapSortMon.asm
-examples\models\SwapSortMon.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\SwapSortMon.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 27/105 examples\fsmsemantics\meta_hooking\myFSM.asm
-examples\fsmsemantics\meta_hooking\myFSM.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\myFSM.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 28/105 examples\cards.asm
-examples\cards.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\cards.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 29/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -127,40 +116,36 @@ examples\simple_example\MorraCinese\MorraCinese_raff3.asm: generated=0, passed=0
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 32/105 examples\parking.asm
-examples\parking.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\parking.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 33/105 systemc\orgate\orgate_main.asm
-systemc\orgate\orgate_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\orgate\orgate_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 34/105 systemc\counterAG\main_user.asm
-systemc\counterAG\main_user.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counterAG\main_user.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 35/105 examples\simple_example\MorraCinese\MorraCinese_raff1.asm
-examples\simple_example\MorraCinese\MorraCinese_raff1.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCinese_raff1.asm: generated=1, passed=0, failed=1, generation completed=true
+  Validation failed: MorraCinese_raff1_scenario3.avalla
 
 [evoavalla pick (validation shuffle=true)] Processing 36/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm
-examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 37/105 examples\Yahalom\FlawedYahalom.asm
-examples\Yahalom\FlawedYahalom.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\Yahalom\FlawedYahalom.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 38/105 examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm
-examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 39/105 examples\simple_example\population_raff1_twoPersons.asm
-examples\simple_example\population_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\population_raff1_twoPersons.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 40/105 examples\agents\processesSchedulerShortestJobNext.asm
-examples\agents\processesSchedulerShortestJobNext.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\processesSchedulerShortestJobNext.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 41/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -175,192 +160,186 @@ examples\giocoDelleTreScatole.asm: generated=0, passed=0, failed=0, generation c
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 44/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm
-examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 45/105 examples\NeedhamSchroeder\NeedhamSchroeder.asm
-examples\NeedhamSchroeder\NeedhamSchroeder.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroeder.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 46/105 examples\filosofiEciliegie\filosofiEciliegie.asm
-examples\filosofiEciliegie\filosofiEciliegie.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegie.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 47/105 examples\agents\populationAgent_raff1_fourPersons.asm
-examples\agents\populationAgent_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 48/105 examples\fsmsemantics\meta_hooking\FSM.asm
-examples\fsmsemantics\meta_hooking\FSM.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 49/105 examples\battleship.asm
-examples\battleship.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\battleship.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 50/105 examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm
-examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 51/105 examples\simple_example\Invariants.asm
-examples\simple_example\Invariants.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\Invariants.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 52/105 stereoacuity\certifierRaff4_noundef.asm
-stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 53/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm
 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 54/105 examples\simple_example\IncosistentUpdate.asm
-examples\simple_example\IncosistentUpdate.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\IncosistentUpdate.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 55/105 SystemCUMLProfile_metahooking\system_cuml_main.asm
-SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 56/105 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 57/105 examples\ticTacToe\ticTacToe_simulator_with_inv.asm
-examples\ticTacToe\ticTacToe_simulator_with_inv.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ticTacToe\ticTacToe_simulator_with_inv.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 58/105 examples\agents\populationAgent.asm
-examples\agents\populationAgent.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 59/105 examples\slotMachine.asm
 examples\slotMachine.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 60/105 examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm
-examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 61/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm
 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 62/105 examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm
-examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm: generated=4, passed=0, failed=4, generation completed=true
+  Error during validation: GilbreathCardTrickFasterShuffleForAsmetaSMV_scenario0.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickFasterShuffleForAsmetaSMV_scenario1.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickFasterShuffleForAsmetaSMV_scenario3.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickFasterShuffleForAsmetaSMV_scenario4.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
 
 [evoavalla pick (validation shuffle=true)] Processing 63/105 examples\swapBoard.asm
-examples\swapBoard.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\swapBoard.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 64/105 examples\agents\populationAgent_raff1_twoPersons.asm
-examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 65/105 examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm
-examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=4, passed=0, failed=4, generation completed=true
+  Error during validation: GilbreathCardTrickForAsmetaSMV_scenario0.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickForAsmetaSMV_scenario1.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickForAsmetaSMV_scenario3.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickForAsmetaSMV_scenario4.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
 
 [evoavalla pick (validation shuffle=true)] Processing 66/105 examples\fsmsemantics\meta_hooking\FSM_spec.asm
-examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 67/105 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 68/105 examples\filosofiEciliegie\filosofiEciliegieAgents.asm
-examples\filosofiEciliegie\filosofiEciliegieAgents.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieAgents.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 69/105 examples\dice\diceWithProbability.asm
 examples\dice\diceWithProbability.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 70/105 examples\dice\diceNoProbability.asm
-examples\dice\diceNoProbability.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\dice\diceNoProbability.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 71/105 examples\darts.asm
-examples\darts.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\darts.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 72/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_withDeadlock.asm
-examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_withDeadlock.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_withDeadlock.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 73/105 examples\philosophers\philosophers1.asm
 examples\philosophers\philosophers1.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 74/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm
-examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=4, passed=0, failed=4, generation completed=true
+  Error during validation: GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV_scenario13.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV_scenario17.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV_scenario2.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV_scenario20.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
 
 [evoavalla pick (validation shuffle=true)] Processing 75/105 examples\fsmsemantics\Sle\ASM_even.asm
-examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 76/105 examples\ticTacToe\ticTacToe_simulator.asm
-examples\ticTacToe\ticTacToe_simulator.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ticTacToe\ticTacToe_simulator.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 77/105 examples\NeedhamSchroeder\NeedhamSchroederLowe.asm
-examples\NeedhamSchroeder\NeedhamSchroederLowe.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederLowe.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 78/105 examples\philosophers\philosophers3.asm
 examples\philosophers\philosophers3.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 79/105 examples\models\ordersystem_april2010.asm
-examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 80/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm
-examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm: generated=1, passed=0, failed=1, generation completed=true
+  Error during validation: petriNet_forModelAdvisor_InconsUpdateViolation2_scenario0.avalla - UpdateClashException: tokens(p2) updated to 0 and 3
 
 [evoavalla pick (validation shuffle=true)] Processing 81/105 examples\tombola.asm
-examples\tombola.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\tombola.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 82/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 83/105 stereoacuity\certifierRaff4.asm
-stereoacuity\certifierRaff4.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4.asm: generated=4, passed=4, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 84/105 examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm
-examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 85/105 examples\fsmsemantics\meta_hooking\FSM_spec0.asm
-examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 86/105 systemc\clock\clock_main.asm
-systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 87/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
-examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 88/105 examples\models\OrderSystem2.asm
-examples\models\OrderSystem2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\OrderSystem2.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 89/105 examples\Yahalom\Yahalom.asm
-examples\Yahalom\Yahalom.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\Yahalom\Yahalom.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 90/105 examples\simple_example\MorraCinese\MorraCineseWithAgents.asm
-examples\simple_example\MorraCinese\MorraCineseWithAgents.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCineseWithAgents.asm: generated=1, passed=0, failed=1, generation completed=true
+  Validation failed: MorraCineseWithAgents_scenario3.avalla
 
 [evoavalla pick (validation shuffle=true)] Processing 91/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -371,56 +350,51 @@ examples\RushHour\RushHourForAsmetaSMV.asm: generated=0, passed=0, failed=0, gen
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 93/105 examples\models\ordersystem.asm
-examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 94/105 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 95/105 RTPatternLibrary\Test\Test_Sem_Async.asm
-RTPatternLibrary\Test\Test_Sem_Async.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+RTPatternLibrary\Test\Test_Sem_Async.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 96/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm
-examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 97/105 examples\RushHour\RushHourSimplForAsmetaSMV.asm
 examples\RushHour\RushHourSimplForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 98/105 examples\simple_example\swapSortOnSeq.asm
-examples\simple_example\swapSortOnSeq.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\swapSortOnSeq.asm: generated=1, passed=0, failed=1, generation completed=true
+  Error during validation: swapSortOnSeq_scenario0.avalla - ParseException: Problems in creating Function Term (contains) Line: 40 column: 43
 
 [evoavalla pick (validation shuffle=true)] Processing 99/105 stereoacuity\certifierRaff4ForSMTproof.asm
-stereoacuity\certifierRaff4ForSMTproof.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4ForSMTproof.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 100/105 examples\simple_example\MorraCinese\MorraCinese.asm
-examples\simple_example\MorraCinese\MorraCinese.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCinese.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 101/105 examples\fsmsemantics\FSM_hooking3.asm
-examples\fsmsemantics\FSM_hooking3.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking3.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla pick (validation shuffle=true)] Processing 102/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v3.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v3.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla pick (validation shuffle=true)] Processing 103/105 examples\roulette\roulette.asm
-examples\roulette\roulette.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\roulette\roulette.asm: generated=1, passed=0, failed=1, generation completed=true
+  Error during validation: roulette_scenario0.avalla - ParseException: Problems in creating Function Term (value) Line: 152 column: 25
 
 [evoavalla pick (validation shuffle=true)] Processing 104/105 examples\simple_example\population_raff1_fourPersons.asm
-examples\simple_example\population_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\population_raff1_fourPersons.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla pick (validation shuffle=true)] Processing 105/105 examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm
-examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 
 
@@ -435,24 +409,21 @@ examples\RushHour\RushHour.asm: generated=0, passed=0, failed=0, generation comp
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 3/105 examples\fsmsemantics\FSM_hooking.asm
-examples\fsmsemantics\FSM_hooking.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 4/105 examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm
-examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 5/105 examples\coffeeVendingMachine\coffeeVendingMachine.asm
-examples\coffeeVendingMachine\coffeeVendingMachine.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\coffeeVendingMachine\coffeeVendingMachine.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 6/105 examples\sleepingBarber\sleepingBarber.asm
-examples\sleepingBarber\sleepingBarber.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\sleepingBarber\sleepingBarber.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 7/105 examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm
-examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 8/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v2.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v2.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -463,80 +434,73 @@ examples\GilbreathCardTrick\GilbreathCardTrick.asm: generated=0, passed=0, faile
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 10/105 examples\fsmsemantics\FSM_hooking2.asm
-examples\fsmsemantics\FSM_hooking2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking2.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 11/105 systemc\counter2\counter2_main.asm
-systemc\counter2\counter2_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counter2\counter2_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 12/105 RTPatternLibrary\Test\Test_Sem_Sync.asm
-RTPatternLibrary\Test\Test_Sem_Sync.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+RTPatternLibrary\Test\Test_Sem_Sync.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 13/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm
 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 14/105 systemc\counter\counter_main.asm
-systemc\counter\counter_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counter\counter_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 15/105 examples\SemaforiAttraversamentoPedonale.asm
-examples\SemaforiAttraversamentoPedonale.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\SemaforiAttraversamentoPedonale.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 16/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
-examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 17/105 examples_for_nuXmv\FunctionInt.asm
-examples_for_nuXmv\FunctionInt.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples_for_nuXmv\FunctionInt.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 18/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm
 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 19/105 examples\authenticationProtocols\groundModel.asm
-examples\authenticationProtocols\groundModel.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\authenticationProtocols\groundModel.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 20/105 examples\RushHour\emptyCellAs0\RushHourSimplForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourSimplForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 21/105 examples\authenticationProtocols\groundModel_v2.asm
-examples\authenticationProtocols\groundModel_v2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\authenticationProtocols\groundModel_v2.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 22/105 examples\simple_example\Scheduler.asm
-examples\simple_example\Scheduler.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\Scheduler.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 23/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm
 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 24/105 examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm
-examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 25/105 examples\sultanSuccessors\sultanGreedy.asm
-examples\sultanSuccessors\sultanGreedy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\sultanSuccessors\sultanGreedy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 26/105 examples\models\SwapSortMon.asm
-examples\models\SwapSortMon.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\SwapSortMon.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 27/105 examples\fsmsemantics\meta_hooking\myFSM.asm
-examples\fsmsemantics\meta_hooking\myFSM.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\myFSM.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 28/105 examples\cards.asm
-examples\cards.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\cards.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 29/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -551,40 +515,37 @@ examples\simple_example\MorraCinese\MorraCinese_raff3.asm: generated=0, passed=0
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 32/105 examples\parking.asm
-examples\parking.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\parking.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 33/105 systemc\orgate\orgate_main.asm
-systemc\orgate\orgate_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\orgate\orgate_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 34/105 systemc\counterAG\main_user.asm
-systemc\counterAG\main_user.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counterAG\main_user.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 35/105 examples\simple_example\MorraCinese\MorraCinese_raff1.asm
-examples\simple_example\MorraCinese\MorraCinese_raff1.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCinese_raff1.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 36/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 37/105 examples\Yahalom\FlawedYahalom.asm
-examples\Yahalom\FlawedYahalom.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\Yahalom\FlawedYahalom.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 38/105 examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm
-examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 39/105 examples\simple_example\population_raff1_twoPersons.asm
 examples\simple_example\population_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 40/105 examples\agents\processesSchedulerShortestJobNext.asm
-examples\agents\processesSchedulerShortestJobNext.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\processesSchedulerShortestJobNext.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 41/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -599,192 +560,184 @@ examples\giocoDelleTreScatole.asm: generated=0, passed=0, failed=0, generation c
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 44/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm
-examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 45/105 examples\NeedhamSchroeder\NeedhamSchroeder.asm
-examples\NeedhamSchroeder\NeedhamSchroeder.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroeder.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 46/105 examples\filosofiEciliegie\filosofiEciliegie.asm
-examples\filosofiEciliegie\filosofiEciliegie.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegie.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 47/105 examples\agents\populationAgent_raff1_fourPersons.asm
-examples\agents\populationAgent_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 48/105 examples\fsmsemantics\meta_hooking\FSM.asm
-examples\fsmsemantics\meta_hooking\FSM.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 49/105 examples\battleship.asm
-examples\battleship.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\battleship.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 50/105 examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm
-examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 51/105 examples\simple_example\Invariants.asm
-examples\simple_example\Invariants.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\Invariants.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 52/105 stereoacuity\certifierRaff4_noundef.asm
-stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 53/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm
 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 54/105 examples\simple_example\IncosistentUpdate.asm
-examples\simple_example\IncosistentUpdate.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\IncosistentUpdate.asm: generated=1, passed=0, failed=1, generation completed=true
+  Error during validation: IncosistentUpdate_scenario0.avalla - UpdateClashException: orderStatus(o1) updated to INVOICED and CANCELLED
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 55/105 SystemCUMLProfile_metahooking\system_cuml_main.asm
-SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 56/105 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 57/105 examples\ticTacToe\ticTacToe_simulator_with_inv.asm
-examples\ticTacToe\ticTacToe_simulator_with_inv.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ticTacToe\ticTacToe_simulator_with_inv.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 58/105 examples\agents\populationAgent.asm
-examples\agents\populationAgent.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 59/105 examples\slotMachine.asm
 examples\slotMachine.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 60/105 examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm
-examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 61/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm
 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 62/105 examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm
-examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm: generated=4, passed=0, failed=4, generation completed=true
+  Error during validation: GilbreathCardTrickFasterShuffleForAsmetaSMV_scenario1.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickFasterShuffleForAsmetaSMV_scenario18.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickFasterShuffleForAsmetaSMV_scenario4.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickFasterShuffleForAsmetaSMV_scenario5.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 63/105 examples\swapBoard.asm
-examples\swapBoard.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\swapBoard.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 64/105 examples\agents\populationAgent_raff1_twoPersons.asm
-examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 65/105 examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm
-examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=3, passed=0, failed=3, generation completed=true
+  Error during validation: GilbreathCardTrickForAsmetaSMV_scenario1.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickForAsmetaSMV_scenario4.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickForAsmetaSMV_scenario9.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 66/105 examples\fsmsemantics\meta_hooking\FSM_spec.asm
-examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 67/105 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 68/105 examples\filosofiEciliegie\filosofiEciliegieAgents.asm
-examples\filosofiEciliegie\filosofiEciliegieAgents.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieAgents.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 69/105 examples\dice\diceWithProbability.asm
 examples\dice\diceWithProbability.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 70/105 examples\dice\diceNoProbability.asm
-examples\dice\diceNoProbability.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\dice\diceNoProbability.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 71/105 examples\darts.asm
-examples\darts.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\darts.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 72/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_withDeadlock.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_withDeadlock.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 73/105 examples\philosophers\philosophers1.asm
-examples\philosophers\philosophers1.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\philosophers\philosophers1.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 74/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm
-examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=3, passed=0, failed=3, generation completed=true
+  Error during validation: GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV_scenario1.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV_scenario26.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
+  Error during validation: GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV_scenario4.avalla - NullPointerException: Cannot invoke "String.trim()" because the return value of "org.asmeta.avallaxt.avalla.Check.getExpression()" is null
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 75/105 examples\fsmsemantics\Sle\ASM_even.asm
-examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 76/105 examples\ticTacToe\ticTacToe_simulator.asm
-examples\ticTacToe\ticTacToe_simulator.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ticTacToe\ticTacToe_simulator.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 77/105 examples\NeedhamSchroeder\NeedhamSchroederLowe.asm
-examples\NeedhamSchroeder\NeedhamSchroederLowe.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederLowe.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 78/105 examples\philosophers\philosophers3.asm
-examples\philosophers\philosophers3.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\philosophers\philosophers3.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 79/105 examples\models\ordersystem_april2010.asm
-examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 80/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm
-examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm: generated=1, passed=0, failed=1, generation completed=true
+  Error during validation: petriNet_forModelAdvisor_InconsUpdateViolation2_scenario1.avalla - UpdateClashException: tokens(p2) updated to 0 and 3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 81/105 examples\tombola.asm
-examples\tombola.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\tombola.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 82/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 83/105 stereoacuity\certifierRaff4.asm
-stereoacuity\certifierRaff4.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4.asm: generated=4, passed=4, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 84/105 examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm
-examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 85/105 examples\fsmsemantics\meta_hooking\FSM_spec0.asm
-examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 86/105 systemc\clock\clock_main.asm
-systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 87/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 88/105 examples\models\OrderSystem2.asm
-examples\models\OrderSystem2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\OrderSystem2.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 89/105 examples\Yahalom\Yahalom.asm
-examples\Yahalom\Yahalom.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\Yahalom\Yahalom.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 90/105 examples\simple_example\MorraCinese\MorraCineseWithAgents.asm
-examples\simple_example\MorraCinese\MorraCineseWithAgents.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCineseWithAgents.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 91/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -795,16 +748,15 @@ examples\RushHour\RushHourForAsmetaSMV.asm: generated=0, passed=0, failed=0, gen
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 93/105 examples\models\ordersystem.asm
-examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 94/105 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 95/105 RTPatternLibrary\Test\Test_Sem_Async.asm
-RTPatternLibrary\Test\Test_Sem_Async.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+RTPatternLibrary\Test\Test_Sem_Async.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 96/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -819,32 +771,29 @@ examples\simple_example\swapSortOnSeq.asm: generated=0, passed=0, failed=0, gene
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 99/105 stereoacuity\certifierRaff4ForSMTproof.asm
-stereoacuity\certifierRaff4ForSMTproof.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4ForSMTproof.asm: generated=4, passed=4, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 100/105 examples\simple_example\MorraCinese\MorraCinese.asm
-examples\simple_example\MorraCinese\MorraCinese.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCinese.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 101/105 examples\fsmsemantics\FSM_hooking3.asm
-examples\fsmsemantics\FSM_hooking3.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking3.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 102/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v3.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v3.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 103/105 examples\roulette\roulette.asm
-examples\roulette\roulette.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\roulette\roulette.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 104/105 examples\simple_example\population_raff1_fourPersons.asm
 examples\simple_example\population_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla noShuffle (validation shuffle=false)] Processing 105/105 examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm
-examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 
 
@@ -859,24 +808,21 @@ examples\RushHour\RushHour.asm: generated=0, passed=0, failed=0, generation comp
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 3/105 examples\fsmsemantics\FSM_hooking.asm
-examples\fsmsemantics\FSM_hooking.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 4/105 examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm
-examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 5/105 examples\coffeeVendingMachine\coffeeVendingMachine.asm
-examples\coffeeVendingMachine\coffeeVendingMachine.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\coffeeVendingMachine\coffeeVendingMachine.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 6/105 examples\sleepingBarber\sleepingBarber.asm
-examples\sleepingBarber\sleepingBarber.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\sleepingBarber\sleepingBarber.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 7/105 examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm
-examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 8/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v2.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v2.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -887,80 +833,75 @@ examples\GilbreathCardTrick\GilbreathCardTrick.asm: generated=0, passed=0, faile
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 10/105 examples\fsmsemantics\FSM_hooking2.asm
-examples\fsmsemantics\FSM_hooking2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking2.asm: generated=1, passed=0, failed=1, generation completed=true
+  Error during validation: FSM_hooking2_scenario1.avalla - ParseException: Problems in creating Function Term (ry) Line: 60 column: 22
 
 [evoavalla flaky (validation shuffle=true)] Processing 11/105 systemc\counter2\counter2_main.asm
-systemc\counter2\counter2_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counter2\counter2_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 12/105 RTPatternLibrary\Test\Test_Sem_Sync.asm
-RTPatternLibrary\Test\Test_Sem_Sync.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+RTPatternLibrary\Test\Test_Sem_Sync.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 13/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm
 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 14/105 systemc\counter\counter_main.asm
-systemc\counter\counter_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counter\counter_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 15/105 examples\SemaforiAttraversamentoPedonale.asm
-examples\SemaforiAttraversamentoPedonale.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\SemaforiAttraversamentoPedonale.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 16/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
-examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 17/105 examples_for_nuXmv\FunctionInt.asm
-examples_for_nuXmv\FunctionInt.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples_for_nuXmv\FunctionInt.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 18/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm
 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 19/105 examples\authenticationProtocols\groundModel.asm
-examples\authenticationProtocols\groundModel.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\authenticationProtocols\groundModel.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 20/105 examples\RushHour\emptyCellAs0\RushHourSimplForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourSimplForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 21/105 examples\authenticationProtocols\groundModel_v2.asm
-examples\authenticationProtocols\groundModel_v2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\authenticationProtocols\groundModel_v2.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 22/105 examples\simple_example\Scheduler.asm
-examples\simple_example\Scheduler.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\Scheduler.asm: generated=1, passed=0, failed=1, generation completed=true
+  Validation failed: Scheduler_scenario2.avalla
 
 [evoavalla flaky (validation shuffle=true)] Processing 23/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm
 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 24/105 examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm
-examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 25/105 examples\sultanSuccessors\sultanGreedy.asm
-examples\sultanSuccessors\sultanGreedy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\sultanSuccessors\sultanGreedy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 26/105 examples\models\SwapSortMon.asm
-examples\models\SwapSortMon.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\SwapSortMon.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 27/105 examples\fsmsemantics\meta_hooking\myFSM.asm
-examples\fsmsemantics\meta_hooking\myFSM.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\myFSM.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 28/105 examples\cards.asm
-examples\cards.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\cards.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 29/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -975,40 +916,37 @@ examples\simple_example\MorraCinese\MorraCinese_raff3.asm: generated=0, passed=0
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 32/105 examples\parking.asm
-examples\parking.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\parking.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 33/105 systemc\orgate\orgate_main.asm
-systemc\orgate\orgate_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\orgate\orgate_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 34/105 systemc\counterAG\main_user.asm
-systemc\counterAG\main_user.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\counterAG\main_user.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 35/105 examples\simple_example\MorraCinese\MorraCinese_raff1.asm
-examples\simple_example\MorraCinese\MorraCinese_raff1.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCinese_raff1.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 36/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 37/105 examples\Yahalom\FlawedYahalom.asm
-examples\Yahalom\FlawedYahalom.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\Yahalom\FlawedYahalom.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 38/105 examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm
-examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 39/105 examples\simple_example\population_raff1_twoPersons.asm
 examples\simple_example\population_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 40/105 examples\agents\processesSchedulerShortestJobNext.asm
-examples\agents\processesSchedulerShortestJobNext.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\processesSchedulerShortestJobNext.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 41/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -1023,116 +961,104 @@ examples\giocoDelleTreScatole.asm: generated=0, passed=0, failed=0, generation c
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 44/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm
-examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 45/105 examples\NeedhamSchroeder\NeedhamSchroeder.asm
-examples\NeedhamSchroeder\NeedhamSchroeder.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroeder.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 46/105 examples\filosofiEciliegie\filosofiEciliegie.asm
-examples\filosofiEciliegie\filosofiEciliegie.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegie.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 47/105 examples\agents\populationAgent_raff1_fourPersons.asm
-examples\agents\populationAgent_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 48/105 examples\fsmsemantics\meta_hooking\FSM.asm
-examples\fsmsemantics\meta_hooking\FSM.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 49/105 examples\battleship.asm
-examples\battleship.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\battleship.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 50/105 examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm
-examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 51/105 examples\simple_example\Invariants.asm
-examples\simple_example\Invariants.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\Invariants.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 52/105 stereoacuity\certifierRaff4_noundef.asm
-stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 53/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm
 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 54/105 examples\simple_example\IncosistentUpdate.asm
-examples\simple_example\IncosistentUpdate.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\IncosistentUpdate.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 55/105 SystemCUMLProfile_metahooking\system_cuml_main.asm
-SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 56/105 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 57/105 examples\ticTacToe\ticTacToe_simulator_with_inv.asm
-examples\ticTacToe\ticTacToe_simulator_with_inv.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ticTacToe\ticTacToe_simulator_with_inv.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 58/105 examples\agents\populationAgent.asm
-examples\agents\populationAgent.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 59/105 examples\slotMachine.asm
-examples\slotMachine.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\slotMachine.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 60/105 examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm
-examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 61/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm
 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 62/105 examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm
-examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 63/105 examples\swapBoard.asm
-examples\swapBoard.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\swapBoard.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 64/105 examples\agents\populationAgent_raff1_twoPersons.asm
-examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 65/105 examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm
-examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 66/105 examples\fsmsemantics\meta_hooking\FSM_spec.asm
-examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 67/105 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 68/105 examples\filosofiEciliegie\filosofiEciliegieAgents.asm
-examples\filosofiEciliegie\filosofiEciliegieAgents.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieAgents.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 69/105 examples\dice\diceWithProbability.asm
 examples\dice\diceWithProbability.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 70/105 examples\dice\diceNoProbability.asm
-examples\dice\diceNoProbability.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\dice\diceNoProbability.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 71/105 examples\darts.asm
-examples\darts.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\darts.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 72/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_withDeadlock.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_withDeadlock.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -1143,72 +1069,66 @@ examples\philosophers\philosophers1.asm: generated=0, passed=0, failed=0, genera
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 74/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm
-examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=3, passed=3, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 75/105 examples\fsmsemantics\Sle\ASM_even.asm
-examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 76/105 examples\ticTacToe\ticTacToe_simulator.asm
-examples\ticTacToe\ticTacToe_simulator.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\ticTacToe\ticTacToe_simulator.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 77/105 examples\NeedhamSchroeder\NeedhamSchroederLowe.asm
-examples\NeedhamSchroeder\NeedhamSchroederLowe.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\NeedhamSchroeder\NeedhamSchroederLowe.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 78/105 examples\philosophers\philosophers3.asm
 examples\philosophers\philosophers3.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 79/105 examples\models\ordersystem_april2010.asm
-examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 80/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm
-examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm: generated=1, passed=0, failed=1, generation completed=true
+  Error during validation: petriNet_forModelAdvisor_InconsUpdateViolation2_scenario1.avalla - UpdateClashException: tokens(p2) updated to 0 and 3
 
 [evoavalla flaky (validation shuffle=true)] Processing 81/105 examples\tombola.asm
-examples\tombola.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\tombola.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 82/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 83/105 stereoacuity\certifierRaff4.asm
-stereoacuity\certifierRaff4.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4.asm: generated=5, passed=5, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 84/105 examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm
-examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=1, passed=1, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 85/105 examples\fsmsemantics\meta_hooking\FSM_spec0.asm
-examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 86/105 systemc\clock\clock_main.asm
-systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 87/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 88/105 examples\models\OrderSystem2.asm
-examples\models\OrderSystem2.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\OrderSystem2.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 89/105 examples\Yahalom\Yahalom.asm
-examples\Yahalom\Yahalom.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\Yahalom\Yahalom.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 90/105 examples\simple_example\MorraCinese\MorraCineseWithAgents.asm
-examples\simple_example\MorraCinese\MorraCineseWithAgents.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCineseWithAgents.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 91/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -1219,16 +1139,16 @@ examples\RushHour\RushHourForAsmetaSMV.asm: generated=0, passed=0, failed=0, gen
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 93/105 examples\models\ordersystem.asm
-examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 94/105 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 95/105 RTPatternLibrary\Test\Test_Sem_Async.asm
-RTPatternLibrary\Test\Test_Sem_Async.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+RTPatternLibrary\Test\Test_Sem_Async.asm: generated=2, passed=1, failed=1, generation completed=true
+  Validation failed: Test_Sem_Async_scenario3.avalla
 
 [evoavalla flaky (validation shuffle=true)] Processing 96/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -1243,45 +1163,42 @@ examples\simple_example\swapSortOnSeq.asm: generated=0, passed=0, failed=0, gene
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 99/105 stereoacuity\certifierRaff4ForSMTproof.asm
-stereoacuity\certifierRaff4ForSMTproof.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+stereoacuity\certifierRaff4ForSMTproof.asm: generated=4, passed=4, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 100/105 examples\simple_example\MorraCinese\MorraCinese.asm
-examples\simple_example\MorraCinese\MorraCinese.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\simple_example\MorraCinese\MorraCinese.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 101/105 examples\fsmsemantics\FSM_hooking3.asm
-examples\fsmsemantics\FSM_hooking3.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\fsmsemantics\FSM_hooking3.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 [evoavalla flaky (validation shuffle=true)] Processing 102/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v3.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v3.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 103/105 examples\roulette\roulette.asm
-examples\roulette\roulette.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\roulette\roulette.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [evoavalla flaky (validation shuffle=true)] Processing 104/105 examples\simple_example\population_raff1_fourPersons.asm
 examples\simple_example\population_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [evoavalla flaky (validation shuffle=true)] Processing 105/105 examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm
-examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=true
-  No Avalla scenarios produced
+examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=false
+  Generation failed: IllegalStateException: EvoAsmetaTgCLI returned an error code:3
 
 
 
 Final summary
 
 evoavalla pick (validation shuffle=true)
-0/105 specifications generated successfully
-For those 0 specifications: 0 scenarios, 0 passed, 0 failed
+45/105 specifications generated successfully
+For those 45 specifications: 75 scenarios, 56 passed, 19 failed
 
 evoavalla noShuffle (validation shuffle=false)
-0/105 specifications generated successfully
-For those 0 specifications: 0 scenarios, 0 passed, 0 failed
+37/105 specifications generated successfully
+For those 37 specifications: 69 scenarios, 57 passed, 12 failed
 
 evoavalla flaky (validation shuffle=true)
-0/105 specifications generated successfully
-For those 0 specifications: 0 scenarios, 0 passed, 0 failed
+36/105 specifications generated successfully
+For those 36 specifications: 60 scenarios, 56 passed, 4 failed
