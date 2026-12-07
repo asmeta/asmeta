@@ -199,13 +199,15 @@ def remove_work(path):
 
 
 def prepare_inputs():
-    """Read the stable model list and the JDK path from the existing configuration."""
+    """Read the model list and resolve the JDK path relative to the YAML file."""
     models = [line.split("//", 1)[0].strip().replace("\\", "/")
               for line in (HERE / "model_list.txt").read_text(encoding="utf-8-sig").splitlines()]
     models = [line for line in models if line]
-    config = (DATA / "generation_config.yaml").read_text(encoding="utf-8")
+    config_path = DATA / "generation_config.yaml"
+    config = config_path.read_text(encoding="utf-8")
     jdk = re.search(r'''(?m)^\s*jdk_path:\s*["']?([^"'\r\n#]+)''', config).group(1).strip()
-    return {"models": models, "evosuite_jdk": jdk}
+    jdk_path = (config_path.parent / jdk).resolve()
+    return {"models": models, "evosuite_jdk": jdk_path.as_posix()}
 
 
 def metadata_time(suite):

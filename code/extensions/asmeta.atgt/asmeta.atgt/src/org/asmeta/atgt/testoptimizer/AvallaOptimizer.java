@@ -64,12 +64,13 @@ public class AvallaOptimizer {
 		File asmFile = new File(asmPath).isAbsolute() ? new File(asmPath) : new File(avalla.getParentFile().getAbsolutePath(), asmPath);
 		AsmCollection asm = ASMParser.setUpReadAsm(asmFile);
 		
-		// Remove redundant checks
-		if (optimization != Optimization.SET) {
-			UnchangedRemover.allRemover.optimize(test);
+		switch (optimization) {
+			case CHECK -> UnchangedRemover.conRemover.optimize(test);
+			case SET -> UnchangedRemover.monRemover.optimize(test);
+			case BOTH -> UnchangedRemover.allRemover.optimize(test);
 		}
 		
-		// Remove redundant sets
+		// Remove sets the simulator does not read
 		if (optimization != Optimization.CHECK) {
 			boolean previous = UnecessaryChangesRemover.skipLastStep;
 			UnecessaryChangesRemover.skipLastStep = true;
