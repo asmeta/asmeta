@@ -1011,10 +1011,10 @@ public class GefDesignEditor extends EditorPart {
         conditionLabel = createLabel(panel, "Condition:");
         conditionText = createText(panel);
         
-        caseValueLabel = createLabel(panel, "Case value:");
+        caseValueLabel = createLabel(panel, "Case values:");
         caseValueText = createText(panel);
         caseValueText.setMessage("otherwise");
-        caseValueText.setToolTipText("Leave empty to use the otherwise branch.");
+        caseValueText.setToolTipText("Separate case values with commas. Leave empty for the otherwise branch.");
 
         chooseLabel = createLabel(panel, "Choose:");
         chooseText = createText(panel);

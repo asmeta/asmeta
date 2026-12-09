@@ -14,6 +14,7 @@ import org.asmeta.visualdesigner.model.RuleType;
 import org.asmeta.visualdesigner.model.Transition;
 import org.asmeta.visualdesigner.model.RuleParameter;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 
 public class AsmModelExporter {
 
@@ -469,25 +470,29 @@ public class AsmModelExporter {
         }
     }
     
-    private void appendSwitch(StringBuilder asm, DiagramModel model, RuleNode rule, int indentation,Set<RuleNode> currentPath) throws AsmExportException {
-
+    private void appendSwitch(StringBuilder asm, DiagramModel model, RuleNode rule, int indentation, Set<RuleNode> currentPath) throws AsmExportException {
+    	
         List<Transition> branches = model.getOutgoingTransitions(rule);
+        Map<String, Transition> cases = new LinkedHashMap<>();
         Transition otherwise = null;
-        Set<String> cases = new HashSet<>();
-
+        String switchName = "SWITCH '" + rule.getName() + "'";
         for (Transition branch : branches) {
-            if (!branch.hasLabel()) {
+            if (branch.hasLabel()) {
+                for (String caseValue : branch.getCaseValues()) {
+                    if (caseValue.isEmpty()) {
+                        throw new AsmExportException(switchName + " has an empty case value in: " + branch.getLabel());
+                    }
+
+                    if (cases.putIfAbsent(caseValue, branch) != null) {
+                        throw new AsmExportException(switchName + " has a duplicate case: " + caseValue);
+                    }
+                }
+            } else {
                 if (otherwise != null) {
-                    throw new AsmExportException("SWITCH '" + rule.getName() + "' has more than one otherwise branch. " + "Give each remaining arrow a case value.");
+                    throw new AsmExportException(switchName + " has more than one otherwise branch. " + "Give each remaining arrow a case value.");
                 }
 
                 otherwise = branch;
-            } else {
-                String caseValue = branch.getLabel().trim();
-
-                if (!cases.add(caseValue)) {
-                    throw new AsmExportException("SWITCH '" + rule.getName() + "' has a duplicate case: " + caseValue);
-                }
             }
         }
 
@@ -495,27 +500,21 @@ public class AsmModelExporter {
             appendMissingRule(asm, indentation, "SWITCH", "missing expression or case value");
         } else {
             appendIndentation(asm, indentation);
-
             asm.append("switch ").append(rule.getSwitchExpression().trim()).append(System.lineSeparator());
 
-            for (Transition branch : branches) {
-                if (branch.hasLabel()) {
-                    appendIndentation(asm, indentation + 1);
-                    asm.append("case ").append(branch.getLabel().trim()).append(":").append(System.lineSeparator());
-                    appendTransitionTarget(asm, model, branch, indentation + 2, new HashSet<>(currentPath));
-                }
+            for (Map.Entry<String, Transition> entry : cases.entrySet()) {
+                appendIndentation(asm, indentation + 1);
+                asm.append("case ").append(entry.getKey()).append(":").append(System.lineSeparator());
+                appendTransitionTarget(asm, model, entry.getValue(), indentation + 2, new HashSet<>(currentPath));
             }
 
             if (otherwise != null) {
                 appendIndentation(asm, indentation + 1);
-
                 asm.append("otherwise").append(System.lineSeparator());
-
                 appendTransitionTarget(asm, model, otherwise, indentation + 2, new HashSet<>(currentPath));
             }
 
             appendIndentation(asm, indentation);
-
             asm.append("endswitch").append(System.lineSeparator());
         }
     }
