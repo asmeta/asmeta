@@ -84,7 +84,8 @@ public class FlattenerTest {
 		String refactoredAsm = allowExtraFlatteners
 				? AsmetaMultipleFlattener.flattenAsStrWEF(asmModel, Arrays.asList(flatteners))
 				: AsmetaMultipleFlattener.flattenAsStr(asmModel, flatteners);
-		//System.out.println(refactoredAsm);
+		System.out.println("RESULTING ASM: ");
+		System.out.println(refactoredAsm);
 		String asmName = Paths.get(asmModel).getFileName().toString();
 		String path = asmModel.substring(0, asmModel.indexOf(asmName));
 		String asmPath = path + asmName;

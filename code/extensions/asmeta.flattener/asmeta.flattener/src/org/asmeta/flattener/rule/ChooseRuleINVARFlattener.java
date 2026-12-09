@@ -27,8 +27,15 @@ import asmeta.transitionrules.basictransitionrules.ConditionalRule;
 import asmeta.transitionrules.basictransitionrules.Rule;
 
 //
-//  transform a choose rule in a standard rule with the element as monitored with some constraints give in INVAR
-//  
+// transform a choose rule in a standard rule with the element as monitored with some constraints given in INVAR
+// for example
+//  choose $d in D with cond do R[$d]
+// becomes
+//  monitored varforchoose_$d_0 : D 
+//  R[$d/varforchoose_$d_0] 
+// and add the invariant
+// INVAR cond(varforchoose_$d_0)
+//
 public class ChooseRuleINVARFlattener extends RuleFlattener {
 	
 	static Logger logger = Logger.getLogger(ChooseRuleINVARFlattener.class);

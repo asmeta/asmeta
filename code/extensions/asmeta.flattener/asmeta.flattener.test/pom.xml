@@ -145,12 +145,12 @@
       </plugin>
       <plugin>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.5.4</version>
+        <version>3.6.0</version>
         <configuration>
           <excludedGroups>TestToMavenSkip</excludedGroups>
-          <systemPropertyVariables>
+<!--     <systemPropertyVariables>
             <log4j.configuration>file:${project.basedir}/log4j_maven.properties</log4j.configuration>
-          </systemPropertyVariables>
+          </systemPropertyVariables>-->     
         </configuration>
       </plugin>
     </plugins>

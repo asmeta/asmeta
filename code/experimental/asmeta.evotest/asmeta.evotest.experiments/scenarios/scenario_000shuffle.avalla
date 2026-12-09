@@ -1,0 +1,19 @@
+scenario scenario_000shuffle
+
+load ./..\..\..\..\asm_examples\..\code\extensions\asmeta.atgt\asmeta.atgt.test\examples\simplechoose.asm
+
+//// test name test@test0
+//// generated for (test goal): test0: NULL
+pick $i in r_Main := AA;
+step
+check myLetter = AA;
+pick $i in r_Main := BB;
+step
+check myLetter = BB;
+pick $i in r_Main := AA;
+step
+check myLetter = AA;
+pick $i in r_Main := BB;
+step
+check myLetter = BB;
+step

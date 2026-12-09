@@ -3,6 +3,8 @@ package org.asmeta.flattener.statistics;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
+import org.asmeta.flattener.rule.ChooseRuleCondFlattener;
+
 import asmeta.structure.Asm;
 
 public final class Statistics {
@@ -25,7 +27,7 @@ public final class Statistics {
 		infoMap.put("TS", 0);
 		infoMap.put("RS", 0);
 		infoMap.put("ChRI", 0);
-
+		infoMap.put(ChooseRuleCondFlattener.CODE, 0);
 	}
 
 	public static void resetStats() {

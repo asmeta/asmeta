@@ -50,6 +50,8 @@ public interface AsmetaFlattener {
 			return "RS";
 		} else if (flattener == ChooseRuleINVARFlattener.class) {
 			return "ChRI";
+		} else if (flattener == ChooseRuleCondFlattener.class) {
+			return ChooseRuleCondFlattener.CODE;
 		} else {
 			throw new Error("Flattener " + flattener.getSimpleName() + " not supported.");
 		}
