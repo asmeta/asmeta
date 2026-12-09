@@ -67,70 +67,74 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 		logger.debug("chooseRule  is being flattened");
 		// Statistics.getInstance().increaseValue(this.getClass().getName());
 		Statistics.getInstance().increaseValue(this.getCode());
+		// keep track of the variables and their new monitored variable
+		Map<VariableTerm, Term> map = new HashMap<>();
 		//
 		EList<VariableTerm> vars = chooseRule.getVariable();
-		if (vars.size() > 1) {
-			throw new Error("Currently we support only choose rules with one variable");
-		}
-		// 1. create a new monitored variable
-		// value and domain of choose variable
-		VariableTerm var = vars.get(0);
-		// add as monitored function
-		MonitoredFunction chosenVar = DefinitionsPackage.eINSTANCE.getDefinitionsFactory().createMonitoredFunction();
-		chosenVar.setArity(0);
-		// varName = "var_" + var.getName() + "_" + chooseCounter;
-		String name = var.getName().replaceAll("\\$", "_X_");
-		String chosenVarName = "varforchoose_" + name + "_" + chooseCounter++;
-		chosenVar.setName(chosenVarName);
-		// it is a variable, use the codomain
-		chosenVar.setDomain(null);
-		chosenVar.setCodomain(var.getDomain());
-		chosenVar.setArity(0);
-		// add to the map, so
-		assert !varsConvertedToMon.containsKey(chosenVarName)
+		for(VariableTerm var : vars) {
+			logger.debug("choose variable " + var);
+			// 1. create a new monitored variable
+			// add as monitored function
+			MonitoredFunction chosenVar = DefinitionsPackage.eINSTANCE.getDefinitionsFactory().createMonitoredFunction();
+			// varName = "var_" + var.getName() + "_" + chooseCounter;
+			String name = var.getName().replaceAll("\\$", "_X_");
+			String chosenVarName = "varforchoose_" + name + "_" + chooseCounter++;
+			chosenVar.setName(chosenVarName);
+			// it is a variable, use the codomain
+			chosenVar.setDomain(null);
+			chosenVar.setCodomain(var.getDomain());
+			chosenVar.setArity(0);
+			// add to the map, so
+			assert !varsConvertedToMon.containsKey(chosenVarName)
 				: chosenVarName + " already taken in rule declaration " + varsConvertedToMon.get(chosenVarName);
-		varsConvertedToMon.put(chosenVarName, new AbstractMap.SimpleEntry<>(var.getName(),currentRuleDeclaration));
-		// add chosen var to the signature
-		Signature signature = asm.getHeaderSection().getSignature();
-		signature.getFunction().add(chosenVar);
-		logger.debug("variable " + chosenVar + " added as monitor variable");
-		//
-		// rewrite the internal rule by substituing the variable
-		// replace variable in the rest of the rule
-		LocationTerm lt = ruleFact.createLocationTerm();
-		lt.setFunction(chosenVar);
-		lt.setDomain(chosenVar.getDomain());
-		{
+			varsConvertedToMon.put(chosenVarName, new AbstractMap.SimpleEntry<>(var.getName(),currentRuleDeclaration));
+			// 	add chosen var to the signature
+			Signature signature = asm.getHeaderSection().getSignature();
+			signature.getFunction().add(chosenVar);
+			logger.debug("variable " + chosenVar + " added as monitor variable");
+			//
+			// rewrite the internal rule by substituing the variable
+			// replace variable in the rest of the rule
+			LocationTerm lt = ruleFact.createLocationTerm();
+			lt.setFunction(chosenVar);
+			lt.setDomain(chosenVar.getDomain());
 			// add the new assignment for the variale
-			Map<VariableTerm, Term> map = new HashMap<>();
 			map.put(var, lt);
-			trv.addMap(map);
-			// build the new do rule
-			// attenzione potrebbe contenere una choose rule a sua volta
-			Rule newRule = visit(chooseRule.getDoRule());
-			// no ifnone
-			assert chooseRule.getIfnone() == null;
-			// add also the else if there ifnone
-			if (chooseRule.getIfnone() != null) {
-				// TODO
-				Rule newIfNoneRule = visit(chooseRule.getIfnone());
-				// newCondRule.setElseRule(newIfNoneRule);
-			}
-			// add invariants
-			assert chooseRule.getGuard() != BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(false);
-			if (chooseRule.getGuard() != BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(true)) {
-				// ADD INVARIANTS if condition is not true
-				InvarConstraint invar = DefinitionsFactory.eINSTANCE.createInvarConstraint();
-				Term newGuard = trv.visit(chooseRule.getGuard());
-				invar.setBody(newGuard);
-				asm.getBodySection().getInvariantConstraint().add(invar);
-				logger.debug("INV " + newGuard + " is added");
-			} else {
-				logger.debug("guard is true, no INV is added");
-			}
-			trv.removeMap(map);
-			return newRule;
 		}
+		//add the map to the transition rule visitor, so that it can be used in the visit of the do rule
+		trv.addMap(map);
+		// build the new do rule
+		Rule newRule = null;
+		// no ifnone
+		assert chooseRule.getIfnone() == null;
+		// add also the else if there ifnone
+		if (chooseRule.getIfnone() == null) {
+			// add invariants
+			if (chooseRule.getGuard() == BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(false)) {
+				logger.debug("guard is false, skip rule is added");
+				newRule = ruleFact.createSkipRule();
+			} else {
+				newRule = visit(chooseRule.getDoRule());
+				if (chooseRule.getGuard() != BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(true)) {					
+					// ADD INVARIANTS if condition is not true
+					InvarConstraint invar = DefinitionsFactory.eINSTANCE.createInvarConstraint();
+					Term newGuard = trv.visit(chooseRule.getGuard());
+					invar.setBody(newGuard);
+					asm.getBodySection().getInvariantConstraint().add(invar);
+					logger.debug("INV " + newGuard + " is added");
+				} else {
+					logger.debug("guard is true, no INV is added");
+				}
+			}
+		} else {
+			assert false;
+			// TODO
+			Rule newIfNoneRule = visit(chooseRule.getIfnone());
+			// newCondRule.setElseRule(newIfNoneRule);
+
+		}
+		trv.removeMap(map);
+		return newRule;
 	}
 
 	@Override

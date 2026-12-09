@@ -326,7 +326,7 @@ class TermConverter<S extends Specification> {
 			return translateTerm(lt);
 		}
 		if (term instanceof asmeta.terms.basicterms.VariableTerm variableTerm) {
-			LocationTerm lt = (LocationTerm) term;
+			VariableTerm lt = (VariableTerm) term;
 			return translateTerm(lt);
 		}
 

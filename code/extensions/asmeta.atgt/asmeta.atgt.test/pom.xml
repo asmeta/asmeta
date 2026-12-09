@@ -19,7 +19,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
-				<version>3.5.5</version>
+				<version>3.6.0</version>
 				<configuration>
 					<skipAfterFailureCount>1</skipAfterFailureCount>
 					<includes>
@@ -74,6 +74,11 @@
 		<dependency>
 			<groupId>asmeta</groupId>
 			<artifactId>asmeta.avallaxt.tests</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>asmeta</groupId>
+			<artifactId>asmeta.atgt.atgt4asmeta</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
 		<dependency>

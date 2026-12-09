@@ -44,6 +44,7 @@ public class AsmTestGeneratorTestChoose {
 	
 	@Test
 	public void generateSimpleChoose() throws Exception {
+		//Logger.getLogger(TermConverter.class).setLevel(Level.DEBUG);		
 		generateFor("examples/simplechoose.asm");
 	}
 
