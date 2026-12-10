@@ -552,12 +552,57 @@ def analyze_approaches(memory, info, approaches):
         raise RuntimeError(f"{len(errors)} incomplete analyses; rerun to retry only those suites")
 
 
+def prepare_optimization_refresh(info, optimized):
+    """Check preserved inputs and archive old optimization outputs once."""
+    backup = ROOT / "optimization_refresh_backup"
+    prepared = backup / "prepared.json"
+    if prepared.exists():
+        return
+
+    checkpoint_updates = []
+    for approach in (*BASE_APPROACHES, "random4atgt"):
+        for index, model in enumerate(info["models"]):
+            name = f"{index:03d}_{Path(model).stem}"
+            checkpoint = ROOT / "state" / "analysis" / approach / (name + ".json")
+            state = json.loads(checkpoint.read_text(encoding="utf-8"))
+            metadata_time(ANALYZED / approach / name)
+            has_csv = state.get("has_csv", True)
+            if has_csv:
+                path = ROOT / "logs" / "analysis" / approach / name / "data.csv"
+                header, row = analysis.read_result(path)
+                fields = dict(zip(header, row))
+                if fields.get("approach") != approach or fields.get("asm_name") != Path(model).stem:
+                    raise ValueError(f"Analysis CSV does not match the retained suite: {path}")
+            if approach in BASE_APPROACHES and ("has_csv" not in state or "usable" not in state):
+                state.setdefault("has_csv", has_csv)
+                state.setdefault("usable", state.get("status") in USABLE_ANALYSIS_STATUSES)
+                checkpoint_updates.append((checkpoint, state))
+
+    # Keep the older optimization suites and logs separate from the new run.
+    for directory in ("scenarios", "analyzed_scenarios", "state/derivation", "state/analysis",
+                      "logs/derivation", "logs/analysis"):
+        for approach in optimized:
+            relative = Path(directory) / approach
+            old, archived = ROOT / relative, backup / relative
+            if old.exists() and not archived.exists():
+                archived.parent.mkdir(parents=True, exist_ok=True)
+                old.rename(archived)
+    for checkpoint, state in checkpoint_updates:
+        save_json(checkpoint, state)
+    save_json(prepared, {})
+
+
 def main():
-    """Execute the generation, analysis, derivation, and final analysis stages."""
-    if len(sys.argv) != 1:
-        raise ValueError("No arguments: python3 run_pipeline.py")
+    """Execute the full pipeline or refresh only the optimized suites."""
+    refresh_optimizations = sys.argv[1:] == ["--redo-optimizations"]
+    if len(sys.argv) != 1 and not refresh_optimizations:
+        raise ValueError("Usage: python3 run_pipeline.py [--redo-optimizations]")
     ROOT.mkdir(exist_ok=True)
     info = prepare_inputs()
+    # Check-only optimization must run before random check removal.
+    optimized = [prefix + base for prefix in VARIANTS for base in BASE_APPROACHES]
+    if refresh_optimizations:
+        prepare_optimization_refresh(info, optimized)
     memory = MemoryBudget()
     def interrupted(signum, frame):
         """Turn SIGTERM into an interruption handled by the normal cleanup."""
@@ -565,25 +610,23 @@ def main():
     previous_handler = signal.signal(signal.SIGTERM, interrupted)
     print(f"Output: {ROOT}\nModels: {len(info['models'])}; RAM budget: {memory.capacity / GIB:.1f} GiB", flush=True)
     try:
-        # Finish and analyze all base suites before creating any derivatives:
-        # analysis removes invalid scenarios from its isolated copy.
-        with step(1, "base generation"):
-            for approach in BASE_APPROACHES:
+        if not refresh_optimizations:
+            # Derivations depend on the filtered scenarios produced by base analysis.
+            with step(1, "base generation"):
+                for approach in BASE_APPROACHES:
+                    for index, model in enumerate(info["models"]):
+                        job(memory, info, "generation", approach, index, model)
+            with step(2, "base analysis"):
+                analyze_approaches(memory, info, BASE_APPROACHES)
+            with step(3, "random for analyzed ATGT"):
                 for index, model in enumerate(info["models"]):
-                    job(memory, info, "generation", approach, index, model)
-        with step(2, "base analysis"):
-            analyze_approaches(memory, info, BASE_APPROACHES)
-        # The order also ensures check-only optimization exists before random removal.
-        derived = ["random4atgt"] + [prefix + base for prefix in VARIANTS for base in BASE_APPROACHES]
-        with step(3, "random for analyzed ATGT"):
-            for index, model in enumerate(info["models"]):
-                job(memory, info, "derivation", "random4atgt", index, model)
+                    job(memory, info, "derivation", "random4atgt", index, model)
         with step(4, "optimizations"):
-            for approach in derived[1:]:
+            for approach in optimized:
                 for index, model in enumerate(info["models"]):
                     job(memory, info, "derivation", approach, index, model)
         with step(5, "derived suite analysis"):
-            analyze_approaches(memory, info, derived)
+            analyze_approaches(memory, info, optimized if refresh_optimizations else ["random4atgt", *optimized])
     finally:
         memory.stopping.set()
         signal.signal(signal.SIGTERM, previous_handler)
