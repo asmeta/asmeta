@@ -19,6 +19,7 @@ import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 import org.apache.logging.log4j.core.config.Configurator;
 import org.asmeta.atgt.rndgenerator.AsmTestGeneratorBySimulation;
+import org.asmeta.nusmv.main.AsmetaSMV;
 import org.asmeta.xt.validator.AsmetaV;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -34,7 +35,7 @@ class TestGenerationWithNonDetExperiments {
 
 	@TempDir
 	Path temporaryScenarios;
-	
+
 	@Test
 	@Tag("TestToMavenSkip")
 	void testATGT() throws IOException {
@@ -44,15 +45,18 @@ class TestGenerationWithNonDetExperiments {
 	@Test
 	@Tag("TestToMavenSkip")
 	void testRandom() throws IOException {
-		runGeneration("Random", List.of(Map.entry("shuffle", true), Map.entry("noShuffle", true), Map.entry("noShuffle", false)), null, false);
+		runGeneration("Random",
+				List.of(Map.entry("shuffle", true), Map.entry("noShuffle", true), Map.entry("noShuffle", false)), null,
+				false);
 	}
 
 	private static final String JDK_PATH = "C:/Program Files/Java/jdk-9.0.4";
-	
+
 	@Test
 	@Tag("TestToMavenSkip")
 	void testEvoAvalla() throws IOException {
-		runGeneration("EvoAvalla", List.of(Map.entry("pick", true), Map.entry("noShuffle", false), Map.entry("flaky", true)), null, false);
+		runGeneration("EvoAvalla",
+				List.of(Map.entry("pick", true), Map.entry("noShuffle", false), Map.entry("flaky", true)), null, false);
 	}
 
 //	@Test
@@ -77,12 +81,16 @@ class TestGenerationWithNonDetExperiments {
 //	}
 
 	/**
-	 * Run generation and validation for a given generator type and a list of options.
+	 * Run generation and validation for a given generator type and a list of
+	 * options.
 	 * 
-	 * @param generator   The generator to use (i.e., "ATGT", "Random", "EvoAvalla").
-	 * @param runs        The generator mode and validation shuffle option for each run.
-	 * @param singleModel The model to use, or null to read the model list.
-	 * @param saveScenarios Whether to keep the generated Avalla scenarios after validation.
+	 * @param generator     The generator to use (i.e., "ATGT", "Random",
+	 *                      "EvoAvalla").
+	 * @param runs          The generator mode and validation shuffle option for
+	 *                      each run.
+	 * @param singleModel   The model to use, or null to read the model list.
+	 * @param saveScenarios Whether to keep the generated Avalla scenarios after
+	 *                      validation.
 	 * @throws IOException If an I/O error occurs during the process.
 	 */
 	private void runGeneration(String generator, List<Map.Entry<String, Boolean>> runs, Path singleModel,
@@ -91,7 +99,8 @@ class TestGenerationWithNonDetExperiments {
 		// Get the model list or the single model
 		List<String> models;
 		if (singleModel == null) {
-			models = Files.readAllLines(MODEL_LIST).stream().map(String::strip).filter(line -> !line.isEmpty() && !line.startsWith("//")).toList();
+			models = Files.readAllLines(MODEL_LIST).stream().map(String::strip)
+					.filter(line -> !line.isEmpty() && !line.startsWith("//")).toList();
 		} else {
 			models = List.of(singleModel.toAbsolutePath().normalize().toString());
 		}
@@ -102,7 +111,7 @@ class TestGenerationWithNonDetExperiments {
 		Files.createDirectories(OUTPUT);
 		Path output = (saveScenarios ? OUTPUT.resolve(reportName) : temporaryScenarios).toAbsolutePath();
 		Path reportPath = OUTPUT.resolve(reportName + "_report.txt").toAbsolutePath();
-		
+
 		PrintStream out = System.out;
 		PrintStream err = System.err;
 
@@ -133,8 +142,8 @@ class TestGenerationWithNonDetExperiments {
 			for (Map.Entry<String, Boolean> run : runs) {
 				String mode = run.getKey();
 				boolean shuffleValidation = run.getValue();
-				String label = (generator + " " + mode).stripTrailing()
-						+ " (validation shuffle=" + shuffleValidation + ")";
+				String label = (generator + " " + mode).stripTrailing() + " (validation shuffle=" + shuffleValidation
+						+ ")";
 				reportOut.printf("%n===== %s =====%n%n", label);
 				Path runDir = output.resolve("validation-" + shuffleValidation + (mode.isEmpty() ? "" : "-" + mode));
 				int totalGenerated = 0;
@@ -162,15 +171,32 @@ class TestGenerationWithNonDetExperiments {
 						generationStarted = true;
 						String asmPath = asm.toString();
 						switch (generator) {
-							case "atgt" -> ScenarioGenerator.runATGT(asmPath, target);
-							case "random" -> ScenarioGenerator.runRandom(asmPath, target, 10, 10, mode.equals("shuffle"));
-							case "evoavalla" -> ScenarioGenerator.runEvoAvalla(asmPath, target, JDK_PATH, 2, "1.2.0", mode, "MONOTONIC_GA");
-							default -> throw new IllegalArgumentException("Unknown generator: " + generator);
+						case "atgt" -> {
+							boolean translable = false;
+							// translate the model to NuSMV to see if it is valid
+							try {
+								AsmetaSMV asmetaSMV = new AsmetaSMV(asmPath);
+								asmetaSMV.translation();
+								asmetaSMV.createNuSMVfile();
+								translable = true;
+							} catch (Throwable e) {
+								problems.append("  Translation to NuSMV failed: ")
+										.append(ExceptionUtils.getRootCauseMessage(e).lines().findFirst().orElse(""))
+										.append('\n');
+							}
+							// Run ATGT generation and validation
+							if (translable)	ScenarioGenerator.runATGT(asmPath, target);
+						}
+						case "random" -> ScenarioGenerator.runRandom(asmPath, target, 10, 10, mode.equals("shuffle"));
+						case "evoavalla" ->
+							ScenarioGenerator.runEvoAvalla(asmPath, target, JDK_PATH, 2, "1.2.0", mode, "MONOTONIC_GA");
+						default -> throw new IllegalArgumentException("Unknown generator: " + generator);
 						}
 						completed = true;
 					} catch (Throwable failure) {
 						problems.append("  Generation failed: ")
-								.append(ExceptionUtils.getRootCauseMessage(failure).lines().findFirst().orElse("")).append('\n');
+								.append(ExceptionUtils.getRootCauseMessage(failure).lines().findFirst().orElse(""))
+								.append('\n');
 					}
 
 					List<Path> scenarios = List.of();
@@ -178,7 +204,8 @@ class TestGenerationWithNonDetExperiments {
 						if (generationStarted) {
 							try (Stream<Path> files = Files.list(targetDir)) {
 								scenarios = files.filter(Files::isRegularFile)
-										.filter(path -> path.toString().endsWith(AsmetaV.SCENARIO_EXTENSION)).sorted().toList();
+										.filter(path -> path.toString().endsWith(AsmetaV.SCENARIO_EXTENSION)).sorted()
+										.toList();
 							}
 							if (scenarios.isEmpty())
 								Files.deleteIfExists(targetDir);
@@ -188,7 +215,8 @@ class TestGenerationWithNonDetExperiments {
 					} catch (Throwable failure) {
 						completed = false;
 						problems.append("  Could not list generated scenarios: ")
-								.append(ExceptionUtils.getRootCauseMessage(failure).lines().findFirst().orElse("")).append('\n');
+								.append(ExceptionUtils.getRootCauseMessage(failure).lines().findFirst().orElse(""))
+								.append('\n');
 					}
 					if (completed && random && scenarios.size() != 10) {
 						completed = false;
@@ -215,7 +243,8 @@ class TestGenerationWithNonDetExperiments {
 							}
 						} catch (Throwable failure) {
 							problems.append("  Error during validation: ").append(scenario.getFileName()).append(" - ")
-									.append(ExceptionUtils.getRootCauseMessage(failure).lines().findFirst().orElse("")).append('\n');
+									.append(ExceptionUtils.getRootCauseMessage(failure).lines().findFirst().orElse(""))
+									.append('\n');
 						}
 					}
 
@@ -225,16 +254,17 @@ class TestGenerationWithNonDetExperiments {
 						totalGenerated += generated;
 						totalPassed += passed;
 					}
-					String result = String.format("%s: generated=%d, passed=%d, failed=%d", model, generated, passed, generated - passed)
-							+ ", generation completed=" + completed;
+					String result = String.format("%s: generated=%d, passed=%d, failed=%d", model, generated, passed,
+							generated - passed) + ", generation completed=" + completed;
 					reportOut.println(result);
 					reportOut.print(problems);
 					reportOut.println();
 				}
 
 				reportOut.println();
-				summary.append(String.format("%n%s%n%d/%d specifications generated successfully%n"
-						+ "For those %d specifications: %d scenarios, %d passed, %d failed%n",
+				summary.append(String.format(
+						"%n%s%n%d/%d specifications generated successfully%n"
+								+ "For those %d specifications: %d scenarios, %d passed, %d failed%n",
 						label, completedModels, models.size(), completedModels, totalGenerated, totalPassed,
 						totalGenerated - totalPassed));
 			}

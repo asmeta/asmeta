@@ -38,6 +38,10 @@ public class StdlFunction {
 		return applyToList(operands, "or");
 	}
 
+	public Term neq(Term term1, Term term2) {
+		return stdlFunc("neq", term1, term2);
+	}
+	
 	private Term applyToList(Collection<Term> operands, String operator) {
 		Iterator<Term> it = operands.iterator();
 		if (operands.size() > 1) {
@@ -76,9 +80,5 @@ public class StdlFunction {
 		}
 		ft.setArguments(args);
 		return ft;
-	}
-
-	public Term neq(Term term1, Term term2) {
-		return stdlFunc("neq", term1, term2);
 	}
 }

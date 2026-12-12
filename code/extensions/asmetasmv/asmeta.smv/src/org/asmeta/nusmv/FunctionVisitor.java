@@ -31,7 +31,9 @@ public class FunctionVisitor {
 	protected boolean isNotNativelySupportedFunction(String function) {
 		return function.equals("at") ||
 		// function.equals("program") ||
-				function.equals("isUndef") || function.equals("isDef") || function.equals("abs")
+				// are the functions of the standard library not supported??
+				function.equals("isUndef") || function.equals("isDef") 
+				|| function.equals("abs")
 				|| function.equals("max") || function.equals("min") || function.equals("range")
 				|| function.equals("axN") || function.equals("exN") || function.equals("ew") || function.equals("aw")
 				|| function.equals("absenceG") || function.equals("absenceBefore") || function.equals("absenceAfter")

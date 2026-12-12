@@ -9,6 +9,8 @@ import java.util.stream.Stream;
 
 import org.apache.log4j.Logger;
 import org.asmeta.flattener.statistics.Statistics;
+import org.asmeta.simulator.util.StdlFunction;
+import org.asmeta.simulator.wrapper.TermFactory;
 import org.eclipse.emf.common.util.EList;
 
 import asmeta.definitions.DefinitionsFactory;
@@ -18,8 +20,10 @@ import asmeta.definitions.MonitoredFunction;
 import asmeta.definitions.RuleDeclaration;
 import asmeta.structure.Asm;
 import asmeta.structure.Signature;
+import asmeta.terms.TermsFactory;
 import asmeta.terms.basicterms.LocationTerm;
 import asmeta.terms.basicterms.Term;
+import asmeta.terms.basicterms.UndefTerm;
 import asmeta.terms.basicterms.VariableTerm;
 import asmeta.terms.basicterms.impl.BasictermsFactoryImpl;
 import asmeta.transitionrules.basictransitionrules.ChooseRule;
@@ -46,6 +50,8 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 
 	
 	static public Map<String, AbstractMap.SimpleEntry<String,RuleDeclaration>> lastChooseVars;
+	
+	static public boolean addInvariantforNotUndef = true;
 	
 	public ChooseRuleINVARFlattener(Asm asm) {
 		super(asm);
@@ -124,6 +130,20 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 					logger.debug("INV " + newGuard + " is added");
 				} else {
 					logger.debug("guard is true, no INV is added");
+				}
+				if (addInvariantforNotUndef) {
+					StdlFunction stdlFunc = new StdlFunction(asm);
+					UndefTerm undefTerm =  TermsFactory.eINSTANCE.getBasicTerms().createUndefTerm();
+					for(VariableTerm var : vars) {
+						// 	add also the invariant for not undef
+						InvarConstraint invar = DefinitionsFactory.eINSTANCE.createInvarConstraint();
+						Term notUndef = stdlFunc.neq(map.get(var), undefTerm);
+						invar.setBody(notUndef);
+						asm.getBodySection().getInvariantConstraint().add(invar);
+						logger.debug("INV " + notUndef + " is added");
+					}
+				} else {
+					logger.debug("no INV for not undef is added");
 				}
 			}
 		} else {

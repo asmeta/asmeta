@@ -3,284 +3,335 @@ Report: C:\Users\garganti\codefromrepos\asmeta\asmeta\code\experimental\asmeta.e
 ===== atgt (validation shuffle=true) =====
 
 [atgt (validation shuffle=true)] Processing 1/105 examples\simple_example\population.asm
-examples\simple_example\population.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\simple_example\population.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@a50b09c visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 2/105 examples\RushHour\RushHour.asm
-examples\RushHour\RushHour.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+examples\RushHour\RushHour.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.nusmv.TermVisitorToSMV@3b71e48c visit(interface asmeta.terms.furtherterms.SetCt)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 3/105 examples\fsmsemantics\FSM_hooking.asm
-examples\fsmsemantics\FSM_hooking.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain Powerset(Transition) not supported.
+examples\fsmsemantics\FSM_hooking.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Powerset(Transition) not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 4/105 examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm
-examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: 
+examples\NeedhamSchroeder\NeedhamSchroederWithSpy.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@1eda44ba visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 5/105 examples\coffeeVendingMachine\coffeeVendingMachine.asm
-examples\coffeeVendingMachine\coffeeVendingMachine.asm: generated=2, passed=0, failed=2, generation completed=true
-  Error during validation: testT1.avalla - RuntimeException: picking the 'undef' value is not allowed
-  Error during validation: testT2.avalla - RuntimeException: picking the 'undef' value is not allowed
+examples\coffeeVendingMachine\coffeeVendingMachine.asm: generated=2, passed=2, failed=0, generation completed=true
 
 [atgt (validation shuffle=true)] Processing 6/105 examples\sleepingBarber\sleepingBarber.asm
-examples\sleepingBarber\sleepingBarber.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: 
+examples\sleepingBarber\sleepingBarber.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 7/105 examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm
-examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: 
+examples\flashProtocol\flashProtocol_N2_L1_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 8/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v2.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v2.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 9/105 examples\GilbreathCardTrick\GilbreathCardTrick.asm
-examples\GilbreathCardTrick\GilbreathCardTrick.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_0 + 1) in idiv
+examples\GilbreathCardTrick\GilbreathCardTrick.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 10/105 examples\fsmsemantics\FSM_hooking2.asm
-examples\fsmsemantics\FSM_hooking2.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: NoSuchElementException: 
+examples\fsmsemantics\FSM_hooking2.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: NoSuchElementException: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 11/105 systemc\counter2\counter2_main.asm
-systemc\counter2\counter2_main.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@2519b7cd visit(interface asmeta.terms.basicterms.RuleAsTerm)
+systemc\counter2\counter2_main.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@31bb119f visit(interface asmeta.terms.basicterms.RuleAsTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 12/105 RTPatternLibrary\Test\Test_Sem_Sync.asm
-RTPatternLibrary\Test\Test_Sem_Sync.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@6c752526 visit(interface asmeta.terms.furtherterms.SequenceTerm)
+RTPatternLibrary\Test\Test_Sem_Sync.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: NoSuchElementException: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 13/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm
-examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Sequential rules are not supported
+examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_seq.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 14/105 systemc\counter\counter_main.asm
-systemc\counter\counter_main.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@3a0e9a2a visit(interface asmeta.terms.basicterms.RuleAsTerm)
+systemc\counter\counter_main.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@1fcacd58 visit(interface asmeta.terms.basicterms.RuleAsTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 15/105 examples\SemaforiAttraversamentoPedonale.asm
-examples\SemaforiAttraversamentoPedonale.asm: generated=3, passed=3, failed=0, generation completed=true
+examples\SemaforiAttraversamentoPedonale.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: NullPointerException: Cannot invoke "String.equals(Object)" because "str" is null
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 16/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
-examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain Integer not supported.
+examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 17/105 examples_for_nuXmv\FunctionInt.asm
 examples_for_nuXmv\FunctionInt.asm: generated=0, passed=0, failed=0, generation completed=false
   Generation failed: RuntimeException: with ( but not a function???
 
 [atgt (validation shuffle=true)] Processing 18/105 examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm
-examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: LetRule not implemented yet
+examples\petriNets\petriNetNoEdgeWeightNoPlaceCapacity_NoSeq.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 19/105 examples\authenticationProtocols\groundModel.asm
-examples\authenticationProtocols\groundModel.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\authenticationProtocols\groundModel.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@73330e5e visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 20/105 examples\RushHour\emptyCellAs0\RushHourSimplForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourSimplForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: AssertionError: args 2 board[2, 5]
 
 [atgt (validation shuffle=true)] Processing 21/105 examples\authenticationProtocols\groundModel_v2.asm
-examples\authenticationProtocols\groundModel_v2.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\authenticationProtocols\groundModel_v2.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@4d070465 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 22/105 examples\simple_example\Scheduler.asm
-examples\simple_example\Scheduler.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: 
+examples\simple_example\Scheduler.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 23/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm
-examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain Natural not supported.
+examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff3.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Natural not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 24/105 examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm
-examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_0 + 1) in idiv
+examples\GilbreathCardTrick\GilbreathCardTrickSimpl.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 25/105 examples\sultanSuccessors\sultanGreedy.asm
-examples\sultanSuccessors\sultanGreedy.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsTermFlattener@2e9a8eb7 visit(interface asmeta.terms.furtherterms.SequenceTerm)
+examples\sultanSuccessors\sultanGreedy.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsTermFlattener@418f0526 visit(interface asmeta.terms.furtherterms.SequenceTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 26/105 examples\models\SwapSortMon.asm
-examples\models\SwapSortMon.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+examples\models\SwapSortMon.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 27/105 examples\fsmsemantics\meta_hooking\myFSM.asm
-examples\fsmsemantics\meta_hooking\myFSM.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: LetRule not implemented yet
+examples\fsmsemantics\meta_hooking\myFSM.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Transition must be initialized.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 28/105 examples\cards.asm
 examples\cards.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: NullPointerException: Cannot invoke "atgt.specification.ASMSpecification.getVariable(String)" because "this.asmspec" is null
 
 [atgt (validation shuffle=true)] Processing 29/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 30/105 examples\simple_example\SwapSort.asm
-examples\simple_example\SwapSort.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+examples\simple_example\SwapSort.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 31/105 examples\simple_example\MorraCinese\MorraCinese_raff3.asm
-examples\simple_example\MorraCinese\MorraCinese_raff3.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain Natural not supported.
+examples\simple_example\MorraCinese\MorraCinese_raff3.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Natural not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 32/105 examples\parking.asm
 examples\parking.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: AssertionError: args 2 free[3, 3]
 
 [atgt (validation shuffle=true)] Processing 33/105 systemc\orgate\orgate_main.asm
-systemc\orgate\orgate_main.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@6c94dd8e visit(interface asmeta.terms.basicterms.RuleAsTerm)
+systemc\orgate\orgate_main.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@36b695c9 visit(interface asmeta.terms.basicterms.RuleAsTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 34/105 systemc\counterAG\main_user.asm
-systemc\counterAG\main_user.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@4cf9a668 visit(interface asmeta.terms.basicterms.RuleAsTerm)
+systemc\counterAG\main_user.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@74874851 visit(interface asmeta.terms.basicterms.RuleAsTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 35/105 examples\simple_example\MorraCinese\MorraCinese_raff1.asm
-examples\simple_example\MorraCinese\MorraCinese_raff1.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain Natural not supported.
+examples\simple_example\MorraCinese\MorraCinese_raff1.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Natural not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 36/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_notLive_bound1_deadlockFree.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 37/105 examples\Yahalom\FlawedYahalom.asm
-examples\Yahalom\FlawedYahalom.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\Yahalom\FlawedYahalom.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@3473b0b4 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 38/105 examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm
 examples\filosofiEciliegie\filosofiEciliegieJustLeft.asm: generated=0, passed=0, failed=0, generation completed=false
   Generation failed: RuntimeException: > NuSMV -dynamic -quiet filosofiEciliegieJustLeft.smv
 
 [atgt (validation shuffle=true)] Processing 39/105 examples\simple_example\population_raff1_twoPersons.asm
-examples\simple_example\population_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\simple_example\population_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@13f3f44f visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 40/105 examples\agents\processesSchedulerShortestJobNext.asm
-examples\agents\processesSchedulerShortestJobNext.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.parser.util.AsmetaTermPrinter@76023a75 visit(interface asmeta.terms.furtherterms.ExistsUniqueTerm)
+examples\agents\processesSchedulerShortestJobNext.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@5ad854b1 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 41/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation.asm: generated=0, passed=0, failed=0, generation completed=false
   Generation failed: AssertionError: args 2 isOutputPlace[p1, varforchoose__X_t_0]
 
 [atgt (validation shuffle=true)] Processing 42/105 examples\simple_example\MorraCinese\MorraCinese_raff2.asm
-examples\simple_example\MorraCinese\MorraCinese_raff2.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain Natural not supported.
+examples\simple_example\MorraCinese\MorraCinese_raff2.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Natural not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 43/105 examples\giocoDelleTreScatole.asm
 examples\giocoDelleTreScatole.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: RuntimeException: > NuSMV -dynamic -quiet giocoDelleTreScatole.smv
 
 [atgt (validation shuffle=true)] Processing 44/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm
-examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain Natural not supported.
+examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff1.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Natural not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 45/105 examples\NeedhamSchroeder\NeedhamSchroeder.asm
-examples\NeedhamSchroeder\NeedhamSchroeder.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: 
+examples\NeedhamSchroeder\NeedhamSchroeder.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@65d1da2 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 46/105 examples\filosofiEciliegie\filosofiEciliegie.asm
 examples\filosofiEciliegie\filosofiEciliegie.asm: generated=0, passed=0, failed=0, generation completed=false
   Generation failed: RuntimeException: > NuSMV -dynamic -quiet filosofiEciliegie.smv
 
 [atgt (validation shuffle=true)] Processing 47/105 examples\agents\populationAgent_raff1_fourPersons.asm
-examples\agents\populationAgent_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\agents\populationAgent_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@7a85dc84 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 48/105 examples\fsmsemantics\meta_hooking\FSM.asm
-examples\fsmsemantics\meta_hooking\FSM.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: All the domains in a forall should be finite. Therefore, it should be possible to combine them.
+examples\fsmsemantics\meta_hooking\FSM.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: All the domains in a forall should be finite. Therefore, it should be possible to combine them.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 49/105 examples\battleship.asm
 examples\battleship.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: NullPointerException: Cannot invoke "atgt.specification.ASMSpecification.getVariable(String)" because "this.asmspec" is null
 
 [atgt (validation shuffle=true)] Processing 50/105 examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm
-examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: OutOfMemoryError: Java heap space
+examples\ermts_etcs\scenarios\ertms_hl3_scenario9.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: NoSuchElementException: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 51/105 examples\simple_example\Invariants.asm
-examples\simple_example\Invariants.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+examples\simple_example\Invariants.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 52/105 stereoacuity\certifierRaff4_noundef.asm
-stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.nusmv.TermVisitorToSMV@5f41de27 visit(interface asmeta.terms.furtherterms.SetCt)
+stereoacuity\certifierRaff4_noundef.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.nusmv.TermVisitorToSMV@53d233ce visit(interface asmeta.terms.furtherterms.SetCt)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 53/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm
-examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_1 + 1) in idiv
+examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimple.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 54/105 examples\simple_example\IncosistentUpdate.asm
 examples\simple_example\IncosistentUpdate.asm: generated=0, passed=0, failed=0, generation completed=true
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 55/105 SystemCUMLProfile_metahooking\system_cuml_main.asm
-SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@3b16341 visit(interface asmeta.terms.basicterms.RuleAsTerm)
+SystemCUMLProfile_metahooking\system_cuml_main.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@457aeb0a visit(interface asmeta.terms.basicterms.RuleAsTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 56/105 examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm
-examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+examples\RushHour\emptyCellAs0\RushHour_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.nusmv.TermVisitorToSMV@36ba88ea visit(interface asmeta.terms.furtherterms.SetCt)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 57/105 examples\ticTacToe\ticTacToe_simulator_with_inv.asm
-examples\ticTacToe\ticTacToe_simulator_with_inv.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+examples\ticTacToe\ticTacToe_simulator_with_inv.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Powerset(Prod(Coord,Coord)) not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 58/105 examples\agents\populationAgent.asm
-examples\agents\populationAgent.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\agents\populationAgent.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@54c132ca visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 59/105 examples\slotMachine.asm
 examples\slotMachine.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: RuntimeException: > NuSMV -dynamic -quiet slotMachine.smv
 
 [atgt (validation shuffle=true)] Processing 60/105 examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm
-examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: 
+examples\NeedhamSchroeder\NeedhamSchroederLoweWithSpy.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@cde49a2 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 61/105 examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm
-examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain Natural not supported.
+examples\simple_example\MorraCinese\withActors\MorraCinese_withActors_raff2.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Natural not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 62/105 examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm
-examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported varforchoose__X_cut_1 - 1 in idiv
+examples\GilbreathCardTrick\GilbreathCardTrickFasterShuffleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: NullPointerException: Cannot invoke "String.equals(Object)" because "str" is null
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 63/105 examples\swapBoard.asm
 examples\swapBoard.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: RuntimeException: with ( but not a function???
 
 [atgt (validation shuffle=true)] Processing 64/105 examples\agents\populationAgent_raff1_twoPersons.asm
-examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\agents\populationAgent_raff1_twoPersons.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@39225308 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 65/105 examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm
-examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_1 + 1) in idiv
+examples\GilbreathCardTrick\GilbreathCardTrickForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 66/105 examples\fsmsemantics\meta_hooking\FSM_spec.asm
-examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: class tgtlib.definitions.expression.FunctionTerm cannot be cast to class tgtlib.definitions.expression.IdExpression (tgtlib.definitions.expression.FunctionTerm and tgtlib.definitions.expression.IdExpression are in unnamed module of loader 'app')
+examples\fsmsemantics\meta_hooking\FSM_spec.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Powerset(State) not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 67/105 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm
 examples\RushHour\emptyCellAs0\RushHourForAsmetaSMV_EmptyAs0.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: AssertionError: args 2 board[3, 3]
 
 [atgt (validation shuffle=true)] Processing 68/105 examples\filosofiEciliegie\filosofiEciliegieAgents.asm
-examples\filosofiEciliegie\filosofiEciliegieAgents.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: what type *Philosopher
+examples\filosofiEciliegie\filosofiEciliegieAgents.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 69/105 examples\dice\diceWithProbability.asm
 examples\dice\diceWithProbability.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: RuntimeException: > NuSMV -dynamic -quiet diceWithProbability.smv
 
 [atgt (validation shuffle=true)] Processing 70/105 examples\dice\diceNoProbability.asm
 examples\dice\diceNoProbability.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: RuntimeException: > NuSMV -dynamic -quiet diceNoProbability.smv
 
 [atgt (validation shuffle=true)] Processing 71/105 examples\darts.asm
 examples\darts.asm: generated=0, passed=0, failed=0, generation completed=false
@@ -291,36 +342,42 @@ examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_withDeadlock.asm: generated=0,
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 73/105 examples\philosophers\philosophers1.asm
-examples\philosophers\philosophers1.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: what type *Philosophers
+examples\philosophers\philosophers1.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 74/105 examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm
-examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: function term argument not supported 12 - (varforchoose__X_cut_0 + 1) in idiv
+examples\GilbreathCardTrick\workingButNotElegant\GilbreathCardTrickWithAuxFunctionSimpleForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 75/105 examples\fsmsemantics\Sle\ASM_even.asm
-examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: All the domains in a forall should be finite. Therefore, it should be possible to combine them.
+examples\fsmsemantics\Sle\ASM_even.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: NoSuchElementException: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 76/105 examples\ticTacToe\ticTacToe_simulator.asm
 examples\ticTacToe\ticTacToe_simulator.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: AssertionError: function term argument not supported board[1, 1] in isUndef
 
 [atgt (validation shuffle=true)] Processing 77/105 examples\NeedhamSchroeder\NeedhamSchroederLowe.asm
-examples\NeedhamSchroeder\NeedhamSchroederLowe.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: 
+examples\NeedhamSchroeder\NeedhamSchroederLowe.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@1ec5fc9b visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 78/105 examples\philosophers\philosophers3.asm
-examples\philosophers\philosophers3.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+examples\philosophers\philosophers3.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 79/105 examples\models\ordersystem_april2010.asm
-examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@2bf20666 visit(interface asmeta.terms.furtherterms.SetCt)
+examples\models\ordersystem_april2010.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@1b821926 visit(interface asmeta.terms.furtherterms.SetCt)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 80/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm
 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation2.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: args 2 isOutputPlace[p3, varforchoose__X_t_0]
+  Generation failed: AssertionError: args 2 isInputPlace[p2, varforchoose__X_t_0]
 
 [atgt (validation shuffle=true)] Processing 81/105 examples\tombola.asm
 examples\tombola.asm: generated=0, passed=0, failed=0, generation completed=false
@@ -328,6 +385,7 @@ examples\tombola.asm: generated=0, passed=0, failed=0, generation completed=fals
 
 [atgt (validation shuffle=true)] Processing 82/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_Murata17a.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 83/105 stereoacuity\certifierRaff4.asm
@@ -335,32 +393,39 @@ stereoacuity\certifierRaff4.asm: generated=0, passed=0, failed=0, generation com
   Generation failed: RuntimeException: > NuSMV -dynamic -quiet certifierRaff4.smv
 
 [atgt (validation shuffle=true)] Processing 84/105 examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm
-examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: what type *Philosopher
+examples\filosofiEciliegie\filosofiEciliegieAgentsJustLeft.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 85/105 examples\fsmsemantics\meta_hooking\FSM_spec0.asm
-examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: class tgtlib.definitions.expression.FunctionTerm cannot be cast to class tgtlib.definitions.expression.IdExpression (tgtlib.definitions.expression.FunctionTerm and tgtlib.definitions.expression.IdExpression are in unnamed module of loader 'app')
+examples\fsmsemantics\meta_hooking\FSM_spec0.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Powerset(State) not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 86/105 systemc\clock\clock_main.asm
-systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@3f2f9b10 visit(interface asmeta.terms.basicterms.RuleAsTerm)
+systemc\clock\clock_main.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@afb5bd1 visit(interface asmeta.terms.basicterms.RuleAsTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 87/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 88/105 examples\models\OrderSystem2.asm
-examples\models\OrderSystem2.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: All the domains in a forall should be finite. Therefore, it should be possible to combine them.
+examples\models\OrderSystem2.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@5b651e61 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 89/105 examples\Yahalom\Yahalom.asm
-examples\Yahalom\Yahalom.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\Yahalom\Yahalom.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@19745f0c visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 90/105 examples\simple_example\MorraCinese\MorraCineseWithAgents.asm
-examples\simple_example\MorraCinese\MorraCineseWithAgents.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Sequential rules are not supported
+examples\simple_example\MorraCinese\MorraCineseWithAgents.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain String not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 91/105 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm
 examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm: generated=0, passed=0, failed=0, generation completed=true
@@ -368,46 +433,55 @@ examples\petriNets\forAsmetaSMV\petriNet_forNuSMV_reversable.asm: generated=0, p
 
 [atgt (validation shuffle=true)] Processing 92/105 examples\RushHour\RushHourForAsmetaSMV.asm
 examples\RushHour\RushHourForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: Error: Currently we support only choose rules with one variable
+  Generation failed: AssertionError: function term argument not supported board[4, 0] in isUndef
 
 [atgt (validation shuffle=true)] Processing 93/105 examples\models\ordersystem.asm
-examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@4d41f545 visit(interface asmeta.terms.furtherterms.SetCt)
+examples\models\ordersystem.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@49cdcc63 visit(interface asmeta.terms.furtherterms.SetCt)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 94/105 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm
 examples\petriNets\petriNetEdgeWeightPlaceCapacity_NoSeq_Matrix.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 95/105 RTPatternLibrary\Test\Test_Sem_Async.asm
-RTPatternLibrary\Test\Test_Sem_Async.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@417bfeaf visit(interface asmeta.terms.furtherterms.SequenceTerm)
+RTPatternLibrary\Test\Test_Sem_Async.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.term.TermRenameVars@23f74c72 visit(interface asmeta.terms.furtherterms.SequenceTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 96/105 examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm
-examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: OutOfMemoryError: Java heap space
+examples\petriNets\forModelAdvisor\petriNet_forModelAdvisor_InconsUpdateViolation3.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: OutOfMemoryError: Java heap space
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 97/105 examples\RushHour\RushHourSimplForAsmetaSMV.asm
-examples\RushHour\RushHourSimplForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: OutOfMemoryError: Java heap space
+examples\RushHour\RushHourSimplForAsmetaSMV.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: OutOfMemoryError: Java heap space
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 98/105 examples\simple_example\swapSortOnSeq.asm
-examples\simple_example\swapSortOnSeq.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsTermFlattener@5a371ef9 visit(interface asmeta.terms.furtherterms.SequenceTerm)
+examples\simple_example\swapSortOnSeq.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsTermFlattener@47cfed01 visit(interface asmeta.terms.furtherterms.SequenceTerm)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 99/105 stereoacuity\certifierRaff4ForSMTproof.asm
 stereoacuity\certifierRaff4ForSMTproof.asm: generated=0, passed=0, failed=0, generation completed=false
   Generation failed: RuntimeException: > NuSMV -dynamic -quiet certifierRaff4ForSMTproof.smv
 
 [atgt (validation shuffle=true)] Processing 100/105 examples\simple_example\MorraCinese\MorraCinese.asm
-examples\simple_example\MorraCinese\MorraCinese.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AsmNotSupportedException: Domain String not supported.
+examples\simple_example\MorraCinese\MorraCinese.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain String not supported.
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 101/105 examples\fsmsemantics\FSM_hooking3.asm
-examples\fsmsemantics\FSM_hooking3.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: RuntimeException: what type *State
+examples\fsmsemantics\FSM_hooking3.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: NoSuchElementException: 
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 102/105 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v3.asm
 examples\petriNets\petriNetEdgeWeightNoPlaceCapacity_NoSeq_Matrix_v3.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AsmNotSupportedException: Domain Integer not supported.
   No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 103/105 examples\roulette\roulette.asm
@@ -415,17 +489,19 @@ examples\roulette\roulette.asm: generated=0, passed=0, failed=0, generation comp
   Generation failed: RuntimeException: > NuSMV -dynamic -quiet roulette.smv
 
 [atgt (validation shuffle=true)] Processing 104/105 examples\simple_example\population_raff1_fourPersons.asm
-examples\simple_example\population_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: extend rule with a null do rule
+examples\simple_example\population_raff1_fourPersons.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: RuntimeException: Unknown function org.asmeta.flattener.args.RemoveArgumentsRuleFlattener@6b47b406 visit(interface asmeta.transitionrules.basictransitionrules.ExtendRule)
+  No Avalla scenarios produced
 
 [atgt (validation shuffle=true)] Processing 105/105 examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm
-examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=false
-  Generation failed: AssertionError: 
+examples\flashProtocol\flashProtocol_N2_L2_Q1_C.asm: generated=0, passed=0, failed=0, generation completed=true
+  Translation to NuSMV failed: AssertionError: 
+  No Avalla scenarios produced
 
 
 
 Final summary
 
 atgt (validation shuffle=true)
-2/105 specifications generated successfully
-For those 2 specifications: 5 scenarios, 3 passed, 2 failed
+1/105 specifications generated successfully
+For those 1 specifications: 2 scenarios, 2 passed, 0 failed
