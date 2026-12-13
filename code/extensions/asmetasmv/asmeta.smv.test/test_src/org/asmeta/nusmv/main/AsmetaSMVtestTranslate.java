@@ -26,9 +26,6 @@ import org.junit.jupiter.api.Test;
  */
 public class AsmetaSMVtestTranslate extends AsmetaSMVtestTranslateBase {
 
-	static final String ASMETA_EXAMPLES = "../../../../asm_examples/";
-	static final String ASMETA_MODELS = "../../../../asmeta_models/";
-
 	@BeforeAll
 	public static void checkFileBase() {
 		File f = new File(ASMETA_EXAMPLES);

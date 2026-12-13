@@ -42,6 +42,11 @@ import asmeta.transitionrules.basictransitionrules.Rule;
 //
 public class ChooseRuleINVARFlattener extends RuleFlattener {
 	
+	public static boolean ignoreIfNone = true;
+
+	static public boolean addInvariantforNotUndef = true;
+
+	
 	static Logger logger = Logger.getLogger(ChooseRuleINVARFlattener.class);
 
 	private int chooseCounter = 0;
@@ -51,7 +56,6 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 	
 	static public Map<String, AbstractMap.SimpleEntry<String,RuleDeclaration>> lastChooseVars;
 	
-	static public boolean addInvariantforNotUndef = true;
 	
 	public ChooseRuleINVARFlattener(Asm asm) {
 		super(asm);
@@ -111,8 +115,6 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 		trv.addMap(map);
 		// build the new do rule
 		Rule newRule = null;
-		// no ifnone
-		assert chooseRule.getIfnone() == null;
 		// add also the else if there ifnone
 		if (chooseRule.getIfnone() == null) {
 			// add invariants
@@ -147,11 +149,15 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 				}
 			}
 		} else {
-			assert false;
-			// TODO
-			Rule newIfNoneRule = visit(chooseRule.getIfnone());
-			// newCondRule.setElseRule(newIfNoneRule);
-
+			if (ignoreIfNone) {
+				logger.debug("ifnone is ignored, the ifnone rule is not translated");
+			} else {
+				logger.debug("ifnone is not ignored, the ifnone rule is added");
+				// TODO
+				//Rule newIfNoneRule = visit(chooseRule.getIfnone());
+				// newCondRule.setElseRule(newIfNoneRule);
+				throw new UnsupportedOperationException("ifnone is not supported yet");
+			}
 		}
 		trv.removeMap(map);
 		return newRule;

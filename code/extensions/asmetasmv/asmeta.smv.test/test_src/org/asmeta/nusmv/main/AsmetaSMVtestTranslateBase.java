@@ -1,7 +1,5 @@
 package org.asmeta.nusmv.main;
 
-
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -13,6 +11,9 @@ import java.nio.file.Paths;
 import org.asmeta.nusmv.util.AsmetaSMVOptions;
 
 public abstract class AsmetaSMVtestTranslateBase {
+	
+	static final String ASMETA_EXAMPLES = "../../../../asm_examples/";
+	static final String ASMETA_MODELS = "../../../../asmeta_models/";
 
 	protected boolean testOneSpec(String spec) {
 		AsmetaSMVOptions options = new AsmetaSMVOptions();
