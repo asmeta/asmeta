@@ -10,16 +10,32 @@
     "Programming Languages"
   ],
   "contributes": {
-    "languages": [{
-      "id": "asmetal",
-      "aliases": ["ASmetaL", "asmetal"],
-      "extensions": [".asm"],
-      "configuration": "./language-configuration.json"
-    }],
-    "grammars": [{
-      "language": "asmetal",
-      "scopeName": "source.asmetal",
-      "path": "./syntaxes/asmetal.tmLanguage.json"
-    }]
+    "languages": [
+      {
+        "id": "asmetal",
+        "aliases": [
+          "ASmetaL",
+          "asmetal"
+        ],
+        "extensions": [
+          ".asm"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "asmetal",
+        "scopeName": "source.asmetal",
+        "path": "./syntaxes/asmetal.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.asmetal.generated",
+        "path": "./syntaxes/asmetal.generated.json"
+      }
+    ]
+  },
+  "scripts": {
+    "generate": "node scripts/generate-grammar.mjs"
   }
 }
