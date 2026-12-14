@@ -36,6 +36,7 @@
     ]
   },
   "scripts": {
+    "vscode:prepublish": "npm run generate",
     "generate": "node scripts/generate-grammar.mjs"
   }
 }

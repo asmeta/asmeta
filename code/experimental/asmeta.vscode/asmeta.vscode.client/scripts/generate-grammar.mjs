@@ -59,6 +59,11 @@ const IDENTIFIER_SCOPES = {
   ID_FUNCTION: null,
 };
 
+// Identifier token -> scope when it is followed by "(", i.e. a function call.
+const CALL_SCOPES = {
+  ID_FUNCTION: 'entity.name.function.call',
+};
+
 // Lexical state entered after a keyword -> scope of the token read in that state.
 const STATE_SCOPES = {
   GENERIC_ID: 'entity.name.namespace',   // asm NAME, module NAME, init NAME
@@ -306,7 +311,11 @@ const sortedSymbols = [...symbols].sort((a, b) => b.length - a.length).map(escap
 patterns.push({ name: 'keyword.operator.asmetal', match: `(?:${sortedSymbols.join('|')})` });
 // Identifiers in .jj declaration order: on a length tie JavaCC picks the one
 // declared first; "end" forces a whole word (the lexer takes the longest match).
+// A call rule (name followed by "(") comes right before the plain rule of the same token.
 for (const id of identifiers) {
+  if (CALL_SCOPES[id.name]) {
+    patterns.push({ name: `${CALL_SCOPES[id.name]}.asmetal`, match: `${start}(?:${id.regex})${end}(?=\\s*\\()` });
+  }
   if (id.scope) patterns.push({ name: `${id.scope}.asmetal`, match: `${start}(?:${id.regex})${end}` });
   else patterns.push({ match: `${start}(?:${id.regex})${end}` });   // consumed, not colored
 }
