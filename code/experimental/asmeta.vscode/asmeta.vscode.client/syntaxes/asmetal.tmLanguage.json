@@ -1,0 +1,95 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "AsmetaL",
+  "scopeName": "source.asmetal",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#literals"
+    },
+    {
+      "include": "#keywords"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.asmetal",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.asmetal",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.asmetal",
+          "match": "\"(?:[^\"\\\\\\r\\n]|\\\\.)*\""
+        },
+        {
+          "name": "string.quoted.single.asmetal",
+          "match": "'(?:[^'\\\\\\r\\n]|\\\\.)*'"
+        },
+        {
+          "name": "constant.numeric.complex.asmetal",
+          "match": "\\b\\d+(?:\\.\\d+)?[+-]i(?:\\d+(?:\\.\\d+)?)?\\b|\\bi\\d+(?:\\.\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.real.asmetal",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.natural.asmetal",
+          "match": "\\b\\d+n\\b"
+        },
+        {
+          "name": "constant.numeric.integer.asmetal",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.other.structure.asmetal",
+          "match": "\\b(asm|module|import|export|signature|definitions|init|default|main|agent)\\b"
+        },
+        {
+          "name": "storage.type.asmetal",
+          "match": "\\b(domain|function|rule|macro|turbo|invariant|enum|abstract|basic|anydomain|subsetof|over)\\b"
+        },
+        {
+          "name": "storage.modifier.asmetal",
+          "match": "\\b(static|dynamic|monitored|controlled|shared|out|local|derived)\\b"
+        },
+        {
+          "name": "keyword.control.asmetal",
+          "match": "\\b(if|then|else|endif|par|endpar|seq|endseq|let|in|endlet|choose|with|ifnone|forall|exists|unique|do|switch|case|otherwise|endswitch|iterate|enditerate|while|whilerec|skip|extend)\\b"
+        },
+        {
+          "name": "keyword.operator.word.asmetal",
+          "match": "\\b(and|or|xor|not|implies|iff|mod)\\b"
+        },
+        {
+          "name": "support.type.asmetal",
+          "match": "\\b(Integer|Real|Natural|Boolean|String|Char|Complex|Undef|Rule|Seq|Powerset|Bag|Map|Prod|Agent|Reserve)\\b"
+        },
+        {
+          "name": "constant.language.asmetal",
+          "match": "\\b(true|false|undef)\\b"
+        },
+        {
+          "name": "keyword.other.temporal.asmetal",
+          "match": "\\b(CTLSPEC|LTLSPEC|ctlspec|ltlspec|INVAR|JUSTICE|COMPASSION)\\b"
+        }
+      ]
+    }
+  }
+}

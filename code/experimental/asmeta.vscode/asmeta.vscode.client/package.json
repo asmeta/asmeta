@@ -1,0 +1,25 @@
+{
+  "name": "asmeta-vscode",
+  "displayName": "AsmetaL",
+  "description": "AsmetaL language support for ASMETA",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "asmetal",
+      "aliases": ["ASmetaL", "asmetal"],
+      "extensions": [".asm"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "asmetal",
+      "scopeName": "source.asmetal",
+      "path": "./syntaxes/asmetal.tmLanguage.json"
+    }]
+  }
+}
