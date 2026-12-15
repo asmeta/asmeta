@@ -20,6 +20,8 @@ public final class AsmetaServerLauncher {
         AsmetaLanguageServer server = new AsmetaLanguageServer();
         Launcher<LanguageClient> launcher = LSPLauncher.createServerLauncher(server, protocolIn, protocolOut);
         server.connect(launcher.getRemoteProxy());
-        launcher.startListening().get();   // blocks until the client closes the connection
+        launcher.startListening().get();   // returns when the client closes the connection
+        // Threads still alive (like the validation queue) would otherwise keep the JVM running.
+        System.exit(0);
     }
 }
