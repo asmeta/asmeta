@@ -12,7 +12,9 @@ import java.util.stream.Collectors;
 import asmeta.AsmCollection;
 import asmeta.definitions.Function;
 import asmeta.definitions.RuleDeclaration;
+import asmeta.definitions.domains.AbstractTd;
 import asmeta.definitions.domains.AnyDomain;
+import asmeta.definitions.domains.ConcreteDomain;
 import asmeta.definitions.domains.Domain;
 import asmeta.definitions.domains.EnumTd;
 import asmeta.structure.Asm;
@@ -117,11 +119,10 @@ public final class AsmetaSymbols {
 
     /** "enum domain", "abstract domain"... from the model class name (EnumTdImpl, AbstractTdImpl...). */
     private static String domainKind(Domain domain) {
-        String type = domain.getClass().getSimpleName().replace("Impl", "");
-        if (type.equals("EnumTd")) return "enum domain";
-        if (type.equals("AbstractTd")) return "abstract domain";
-        if (type.equals("ConcreteDomain")) return "domain";
-        return "basic domain";   // Integer, Boolean, Agent... of the standard library
+        if (domain instanceof EnumTd) return "enum domain";
+        if (domain instanceof AbstractTd) return "abstract domain";   // also Agent and Reserve
+        if (domain instanceof ConcreteDomain) return "domain";
+        return "basic domain";   // Integer, Boolean, String... of the standard library
     }
 
     /** "controlled balance: NumCard -> Integer", the declaration as written in the signature. */

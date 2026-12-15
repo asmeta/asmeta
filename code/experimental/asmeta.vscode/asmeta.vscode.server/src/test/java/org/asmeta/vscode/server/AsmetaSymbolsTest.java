@@ -43,6 +43,7 @@ class AsmetaSymbolsTest {
         assertFalse(and.local());
         assertTrue(find(symbols, "plus").detail().contains("overloads"), "overloads are merged into one symbol");
         assertTrue(symbols.stream().noneMatch(s -> s.name().equals("D1")), "generic domains are left out");
+        assertEquals("abstract domain Agent", find(symbols, "Agent").detail(), "declared abstract in the library");
     }
 
     @Test
