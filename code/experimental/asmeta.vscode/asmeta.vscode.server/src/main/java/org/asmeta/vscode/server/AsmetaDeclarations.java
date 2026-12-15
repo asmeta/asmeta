@@ -2,7 +2,6 @@ package org.asmeta.vscode.server;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -59,7 +58,7 @@ public final class AsmetaDeclarations {
     /** All the tokens of the file, read with the parser's lexer. Comments are not tokens. */
     static List<Token> tokens(Path file) {
         List<Token> tokens = new ArrayList<>();
-        try (Reader reader = Files.newBufferedReader(file)) {
+        try (Reader reader = AsmetaFiles.reader(file)) {
             JavaCharStream stream = new JavaCharStream(reader);
             stream.setTabSize(1);   // a tab is one column, as in VS Code
             ASMParserTokenManager lexer = new ASMParserTokenManager(stream);

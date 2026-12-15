@@ -51,6 +51,14 @@ class AsmetaDeclarationsTest {
     }
 
     @Test
+    void readsFilesThatAreNotValidUtf8() throws Exception {
+        // Latin1.asm has a Latin-1 byte in a comment on line 2; the parser accepts it.
+        Path file = model("Latin1");
+        assertEquals(new Declaration(file, 7, 13), AsmetaDeclarations.find(file, Kind.FUNCTION, "n").orElseThrow());
+        assertEquals(new Declaration(file, 9, 12), AsmetaDeclarations.find(file, Kind.RULE, "r_main").orElseThrow());
+    }
+
+    @Test
     void unknownNameIsNotFound() throws Exception {
         assertTrue(AsmetaDeclarations.find(model("Valid"), Kind.FUNCTION, "doesNotExist").isEmpty());
     }

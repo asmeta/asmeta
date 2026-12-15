@@ -2,7 +2,6 @@ package org.asmeta.vscode.server;
 
 import java.io.IOException;
 import java.net.URI;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -249,7 +248,7 @@ public class AsmetaTextDocumentService implements TextDocumentService {
 
     private static String lineText(Path file, int line) {
         try {
-            List<String> lines = Files.readAllLines(file);
+            List<String> lines = AsmetaFiles.lines(file);
             return line < lines.size() ? lines.get(line) : "";
         } catch (IOException e) {
             return "";
