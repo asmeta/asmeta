@@ -4,17 +4,18 @@
   "description": "AsmetaL language support for ASMETA",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.150.0"
+    "vscode": "^1.91.0"
   },
   "categories": [
     "Programming Languages"
   ],
+  "main": "./out/extension.js",
   "contributes": {
     "languages": [
       {
         "id": "asmetal",
         "aliases": [
-          "ASmetaL",
+          "AsmetaL",
           "asmetal"
         ],
         "extensions": [
@@ -33,10 +34,30 @@
         "scopeName": "source.asmetal.generated",
         "path": "./syntaxes/asmetal.generated.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "AsmetaL",
+      "properties": {
+        "asmetal.java.home": {
+          "type": "string",
+          "default": "",
+          "description": "Folder of the JDK used to run the AsmetaL language server (Java 21 or later). If empty, JAVA_HOME and then the java on the PATH are used."
+        }
+      }
+    }
   },
   "scripts": {
-    "vscode:prepublish": "npm run generate",
-    "generate": "node scripts/generate-grammar.mjs"
+    "vscode:prepublish": "npm run generate && npm run compile && npm run copy-server",
+    "generate": "node scripts/generate-grammar.mjs",
+    "compile": "tsc -p .",
+    "copy-server": "node scripts/copy-server.mjs"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "~1.91.0",
+    "typescript": "~5.9.3"
   }
 }

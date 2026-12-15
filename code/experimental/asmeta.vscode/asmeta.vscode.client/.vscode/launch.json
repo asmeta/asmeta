@@ -9,7 +9,8 @@
 			"name": "Extension",
 			"type": "extensionHost",
 			"request": "launch",
-			"preLaunchTask": "generate grammar",
+			"preLaunchTask": "build",
+			"outFiles": ["${workspaceFolder}/out/**/*.js"],
 			"args": [
 				"--extensionDevelopmentPath=${workspaceFolder}"
 			]

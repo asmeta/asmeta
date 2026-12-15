@@ -9,6 +9,34 @@
 			"presentation": {
 				"reveal": "silent"
 			}
+		},
+		{
+			"label": "compile",
+			"type": "npm",
+			"script": "compile",
+			"problemMatcher": "$tsc",
+			"presentation": {
+				"reveal": "silent"
+			}
+		},
+		{
+			"label": "copy server",
+			"type": "npm",
+			"script": "copy-server",
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "silent"
+			}
+		},
+		{
+			"label": "build",
+			"dependsOn": [
+				"generate grammar",
+				"compile",
+				"copy server"
+			],
+			"dependsOrder": "sequence",
+			"problemMatcher": []
 		}
 	]
 }
