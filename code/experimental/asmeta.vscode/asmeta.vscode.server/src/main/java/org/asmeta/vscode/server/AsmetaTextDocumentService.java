@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
@@ -44,7 +45,8 @@ import org.eclipse.lsp4j.services.TextDocumentService;
 /** Validates a document when it is opened or saved, and answers completion, hover and definition. */
 public class AsmetaTextDocumentService implements TextDocumentService {
 
-    // One thread: requests are handled in order, never two parses at once.
+    // One thread, in arrival order: validations (open, save) and the cleanup of close, so two parses
+    // never overlap. Completion, hover and definition do not use it: they run on lsp4j's thread.
     private final ExecutorService queue = Executors.newSingleThreadExecutor();
     private LanguageClient client;
 
@@ -62,6 +64,9 @@ public class AsmetaTextDocumentService implements TextDocumentService {
     // path, not URI: VS Code and Java write the same URI differently ("c%3A" vs "C:").
     private final Map<Path, String> openTexts = new ConcurrentHashMap<>();
 
+    // URIs of the open files, as VS Code writes them: diagnostics must be published to these.
+    private final Set<String> openUris = ConcurrentHashMap.newKeySet();
+
     void connect(LanguageClient client) {
         this.client = client;
     }
@@ -72,14 +77,18 @@ public class AsmetaTextDocumentService implements TextDocumentService {
 
     @Override
     public void didOpen(DidOpenTextDocumentParams params) {
-        Path file = path(params.getTextDocument().getUri());
+        String uri = params.getTextDocument().getUri();
+        Path file = path(uri);
         if (file != null) openTexts.put(file, params.getTextDocument().getText());
-        validateLater(params.getTextDocument().getUri());
+        openUris.add(uri);
+        validateLater(uri);
     }
 
     @Override
     public void didSave(DidSaveTextDocumentParams params) {
-        validateLater(params.getTextDocument().getUri());
+        // The saved file may be imported by other open files, directly or through other modules:
+        // revalidating every open file keeps all their diagnostics up to date.
+        openUris.forEach(this::validateLater);
     }
 
     @Override
@@ -87,8 +96,9 @@ public class AsmetaTextDocumentService implements TextDocumentService {
         String uri = params.getTextDocument().getUri();
         Path file = path(uri);
         if (file != null) openTexts.remove(file);
+        openUris.remove(uri);
         // Through the queue, so it runs after any validation of this file still pending.
-        queue.submit(() -> {
+        enqueue(() -> {
             symbols.remove(uri);
             publish(uri, List.of());   // clear the closed file's errors
         });
@@ -206,7 +216,11 @@ public class AsmetaTextDocumentService implements TextDocumentService {
     private static Path path(String uri) {
         URI parsed = URI.create(uri);
         if (!"file".equals(parsed.getScheme())) return null;   // e.g. unsaved "untitled:" documents
-        return Path.of(parsed).toAbsolutePath().normalize();
+        try {
+            return Path.of(parsed).toAbsolutePath().normalize();
+        } catch (IllegalArgumentException e) {
+            return null;   // e.g. a network URI this system cannot map to a path
+        }
     }
 
     /** The editor's text of file if it is open, otherwise the saved file; "" if it cannot be read. */
@@ -221,10 +235,9 @@ public class AsmetaTextDocumentService implements TextDocumentService {
     }
 
     private void validateLater(String uri) {
-        queue.submit(() -> {
-            URI parsed = URI.create(uri);
-            if (!"file".equals(parsed.getScheme())) return;   // e.g. unsaved "untitled:" documents
-            Path file = Path.of(parsed);
+        enqueue(() -> {
+            Path file = path(uri);
+            if (file == null) return;   // not a file on disk: nothing for the parser to read
             AsmetaValidator.Result result = AsmetaValidator.validate(file);
             if (result.ok()) {
                 symbols.put(uri, result.symbols());
@@ -233,6 +246,17 @@ public class AsmetaTextDocumentService implements TextDocumentService {
                     .map(problem -> toDiagnostic(file, problem))
                     .toList();
             publish(uri, diagnostics);
+        });
+    }
+
+    /** Runs task on the queue. submit() would keep an exception in a Future nobody reads: log it. */
+    private void enqueue(Runnable task) {
+        queue.execute(() -> {
+            try {
+                task.run();
+            } catch (Throwable e) {
+                e.printStackTrace();   // stderr: shown in VS Code's Output panel
+            }
         });
     }
 

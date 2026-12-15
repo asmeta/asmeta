@@ -42,7 +42,8 @@ public final class AsmetaValidator {
     // Lexical errors give the character code: Encountered: '35' (35),
     private static final Pattern LEXICAL_CHAR = Pattern.compile("Encountered: '(\\d+)' \\(\\d+\\),?");
 
-    // The parser keeps static state, so only one file can be parsed at a time.
+    // The parser keeps static state, so two parses must never overlap. The service's queue already
+    // runs them one at a time; this lock keeps validate() safe for any other caller, such as tests.
     private static final Object PARSER_LOCK = new Object();
 
     private AsmetaValidator() {}
