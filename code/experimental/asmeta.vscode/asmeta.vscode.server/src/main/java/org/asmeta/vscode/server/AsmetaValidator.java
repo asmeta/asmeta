@@ -45,7 +45,7 @@ public final class AsmetaValidator {
             try {
                 var model = ASMParser.setUpReadAsm(file.toFile());
                 // Read the names now: the next parse resets the parser's static state.
-                return new Result(List.of(), AsmetaSymbols.from(model));
+                return new Result(List.of(), AsmetaSymbols.from(model, file));
             } catch (Throwable e) {   // TokenMgrError is an Error, not an Exception
                 return new Result(List.of(toProblem(e)), List.of());
             }

@@ -1,6 +1,8 @@
 package org.asmeta.vscode.server;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +16,7 @@ import asmeta.definitions.domains.AnyDomain;
 import asmeta.definitions.domains.Domain;
 import asmeta.definitions.domains.EnumTd;
 import asmeta.structure.Asm;
+import asmeta.structure.ImportClause;
 
 /**
  * The names declared in a parsed model and in the modules it imports, as plain data.
@@ -24,25 +27,29 @@ public final class AsmetaSymbols {
 
     public enum Kind { DOMAIN, ENUM_CONSTANT, FUNCTION, RULE }
 
-    /** A declared name. module declares it; local is true when that is the parsed file itself. */
-    public record Symbol(String name, Kind kind, String detail, String module, boolean local) {}
+    /**
+     * A declared name. module declares it, in file; local is true when that is the parsed file itself.
+     */
+    public record Symbol(String name, Kind kind, String detail, String module, boolean local, Path file) {}
 
     private AsmetaSymbols() {}
 
-    public static List<Symbol> from(AsmCollection model) {
+    public static List<Symbol> from(AsmCollection model, Path mainFile) {
         List<Symbol> symbols = new ArrayList<>();
         String main = model.getMain().getName();
+        Map<String, Path> files = moduleFiles(model, mainFile);
         for (Asm asm : model) {
             String module = asm.getName();
             boolean local = module.equals(main);
+            Path file = files.get(module);   // null if the import path could not be resolved
             var signature = asm.getHeaderSection().getSignature();
 
             for (Domain domain : signature.getDomain()) {
                 if (domain instanceof AnyDomain) continue;   // generic placeholders (D, D1...) of the libraries
-                symbols.add(new Symbol(domain.getName(), Kind.DOMAIN, domainKind(domain) + " " + domain.getName(), module, local));
+                symbols.add(new Symbol(domain.getName(), Kind.DOMAIN, domainKind(domain) + " " + domain.getName(), module, local, file));
                 if (domain instanceof EnumTd enumDomain) {
                     enumDomain.getElement().forEach(element -> symbols.add(new Symbol(
-                            element.getSymbol(), Kind.ENUM_CONSTANT, domain.getName(), module, local)));
+                            element.getSymbol(), Kind.ENUM_CONSTANT, domain.getName(), module, local, file)));
                 }
             }
 
@@ -52,16 +59,42 @@ public final class AsmetaSymbols {
             byName.forEach((name, overloads) -> {
                 String detail = functionSignature(overloads.get(0));
                 if (overloads.size() > 1) detail += " (+" + (overloads.size() - 1) + " overloads)";
-                symbols.add(new Symbol(name, Kind.FUNCTION, detail, module, local));
+                symbols.add(new Symbol(name, Kind.FUNCTION, detail, module, local, file));
             });
 
             if (asm.getBodySection() != null) {
                 for (RuleDeclaration rule : asm.getBodySection().getRuleDeclaration()) {
-                    symbols.add(new Symbol(rule.getName(), Kind.RULE, ruleSignature(rule), module, local));
+                    symbols.add(new Symbol(rule.getName(), Kind.RULE, ruleSignature(rule), module, local, file));
                 }
             }
         }
         return symbols;
+    }
+
+    /**
+     * The file of each module in the model. Import paths ("../STDL/StandardLibrary") are relative
+     * to the folder of the module that imports them, so they are resolved from the main file outwards.
+     */
+    static Map<String, Path> moduleFiles(AsmCollection model, Path mainFile) {
+        Map<String, Path> files = new HashMap<>();
+        files.put(model.getMain().getName(), mainFile.toAbsolutePath().normalize());
+        boolean found = true;
+        while (found) {   // repeat until no new module is resolved: imports can be nested
+            found = false;
+            for (Asm asm : model) {
+                Path importer = files.get(asm.getName());
+                if (importer == null) continue;
+                for (ImportClause clause : asm.getHeaderSection().getImportClause()) {
+                    String path = clause.getModuleName();
+                    String name = Path.of(path).getFileName().toString().replaceFirst("\\.asm$", "");
+                    if (files.containsKey(name)) continue;
+                    String withExtension = path.endsWith(".asm") ? path : path + ".asm";
+                    files.put(name, importer.getParent().resolve(withExtension).normalize());
+                    found = true;
+                }
+            }
+        }
+        return files;
     }
 
     /** The symbol called name, preferring the file's own declaration over an imported one. */

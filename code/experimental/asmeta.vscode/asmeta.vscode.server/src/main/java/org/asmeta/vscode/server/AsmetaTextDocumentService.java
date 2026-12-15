@@ -19,9 +19,12 @@ import org.eclipse.lsp4j.CompletionItemKind;
 import org.eclipse.lsp4j.CompletionItemLabelDetails;
 import org.eclipse.lsp4j.CompletionList;
 import org.eclipse.lsp4j.CompletionParams;
+import org.eclipse.lsp4j.DefinitionParams;
 import org.eclipse.lsp4j.Diagnostic;
 import org.eclipse.lsp4j.Hover;
 import org.eclipse.lsp4j.HoverParams;
+import org.eclipse.lsp4j.Location;
+import org.eclipse.lsp4j.LocationLink;
 import org.eclipse.lsp4j.MarkupContent;
 import org.eclipse.lsp4j.MarkupKind;
 import org.eclipse.lsp4j.DiagnosticSeverity;
@@ -108,6 +111,35 @@ public class AsmetaTextDocumentService implements TextDocumentService {
                 })
                 .orElse(null);   // nothing to show: VS Code displays no hover
         return CompletableFuture.completedFuture(hover);
+    }
+
+    @Override
+    public CompletableFuture<Either<List<? extends Location>, List<? extends LocationLink>>> definition(
+            DefinitionParams params) {
+        String uri = params.getTextDocument().getUri();
+        URI parsed = URI.create(uri);
+        if (!"file".equals(parsed.getScheme())) return CompletableFuture.completedFuture(Either.forLeft(List.of()));
+
+        int line = params.getPosition().getLine();
+        String word = wordAt(lineText(Path.of(parsed), line), params.getPosition().getCharacter());
+
+        // Which symbol the word is (from the model), then where it is declared (from the lexer).
+        List<? extends Location> locations = AsmetaSymbols.find(symbols.getOrDefault(uri, List.of()), word)
+                .filter(symbol -> symbol.file() != null)
+                .flatMap(symbol -> AsmetaDeclarations.find(symbol.file(), symbol.kind(), symbol.name()))
+                .map(declaration -> location(declaration, word.length()))
+                .stream()
+                .toList();
+        return CompletableFuture.completedFuture(Either.forLeft(locations));   // empty: nothing to go to
+    }
+
+    private static Location location(AsmetaDeclarations.Declaration declaration, int length) {
+        int line = declaration.line() - 1;      // the lexer counts from 1, LSP from 0
+        int start = declaration.column() - 1;
+        Location location = new Location();
+        location.setUri(declaration.file().toUri().toString());
+        location.setRange(range(line, start, start + length));
+        return location;
     }
 
     /** The identifier around character (letters, digits, '_' and the '$' of variables), or "". */

@@ -11,9 +11,12 @@ import org.junit.jupiter.api.Test;
 
 class AsmetaSymbolsTest {
 
+    private static Path model(String name) throws Exception {
+        return Path.of(AsmetaSymbolsTest.class.getResource("/models/testes/" + name + ".asm").toURI());
+    }
+
     private static List<Symbol> symbolsOf(String name) throws Exception {
-        Path file = Path.of(AsmetaSymbolsTest.class.getResource("/models/testes/" + name + ".asm").toURI());
-        return AsmetaValidator.validate(file).symbols();
+        return AsmetaValidator.validate(model(name)).symbols();
     }
 
     private static Symbol find(List<Symbol> symbols, String name) {
@@ -24,10 +27,11 @@ class AsmetaSymbolsTest {
     @Test
     void namesDeclaredInTheFile() throws Exception {
         List<Symbol> symbols = symbolsOf("Valid");
-        assertEquals(new Symbol("State", Kind.DOMAIN, "enum domain State", "Valid", true), find(symbols, "State"));
-        assertEquals(new Symbol("BUSY", Kind.ENUM_CONSTANT, "State", "Valid", true), find(symbols, "BUSY"));
-        assertEquals(new Symbol("n", Kind.FUNCTION, "controlled n: Integer", "Valid", true), find(symbols, "n"));
-        assertEquals(new Symbol("r_main", Kind.RULE, "rule r_main", "Valid", true), find(symbols, "r_main"));
+        Path file = model("Valid").toAbsolutePath().normalize();
+        assertEquals(new Symbol("State", Kind.DOMAIN, "enum domain State", "Valid", true, file), find(symbols, "State"));
+        assertEquals(new Symbol("BUSY", Kind.ENUM_CONSTANT, "State", "Valid", true, file), find(symbols, "BUSY"));
+        assertEquals(new Symbol("n", Kind.FUNCTION, "controlled n: Integer", "Valid", true, file), find(symbols, "n"));
+        assertEquals(new Symbol("r_main", Kind.RULE, "rule r_main", "Valid", true, file), find(symbols, "r_main"));
     }
 
     @Test
@@ -56,5 +60,13 @@ class AsmetaSymbolsTest {
         assertTrue(AsmetaSymbols.hoverText(AsmetaSymbols.find(symbols, "and").orElseThrow())
                 .endsWith("from `StandardLibrary`"));
         assertTrue(AsmetaSymbols.find(symbols, "doesNotExist").isEmpty());
+    }
+
+    @Test
+    void importedNamesKnowTheirFile() throws Exception {
+        Symbol and = find(symbolsOf("Valid"), "and");
+        // Valid.asm imports ../STDL/StandardLibrary, relative to its own folder.
+        Path expected = model("Valid").getParent().resolve("../STDL/StandardLibrary.asm").toAbsolutePath().normalize();
+        assertEquals(expected, and.file());
     }
 }
