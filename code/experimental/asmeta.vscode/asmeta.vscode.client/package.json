@@ -3,6 +3,13 @@
   "displayName": "AsmetaL",
   "description": "AsmetaL language support for ASMETA",
   "version": "0.0.1",
+  "publisher": "asmeta",
+  "license": "EPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asmeta/asmeta",
+    "directory": "code/experimental/asmeta.vscode/asmeta.vscode.client"
+  },
   "engines": {
     "vscode": "^1.91.0"
   },
@@ -47,10 +54,12 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run generate && npm run compile && npm run copy-server",
+    "vscode:prepublish": "npm run generate && npm run compile && npm run build-server && npm run copy-server",
     "generate": "node scripts/generate-grammar.mjs",
     "compile": "tsc -p .",
-    "copy-server": "node scripts/copy-server.mjs"
+    "build-server": "mvn -q -f ../asmeta.vscode.server/pom.xml package",
+    "copy-server": "node scripts/copy-server.mjs",
+    "package": "vsce package"
   },
   "dependencies": {
     "vscode-languageclient": "^12.0.0"
@@ -58,6 +67,7 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/vscode": "~1.91.0",
+    "@vscode/vsce": "^4.1.1",
     "typescript": "~5.9.3"
   }
 }
