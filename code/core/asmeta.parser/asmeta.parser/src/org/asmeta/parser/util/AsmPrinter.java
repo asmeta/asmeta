@@ -417,7 +417,7 @@ public class AsmPrinter extends ReflectiveVisitor<Void> {
 		String name = dcl.getName();
 		List<VariableTerm> vars = dcl.getVariable();
 		Rule rule = dcl.getRuleBody();
-		assert rule != null;
+		assert rule != null : dcl.getName() + " has no rule attached";
 		print("rule " + name);
 		visitDclVars(vars, "(", ")");
 		println(" =");

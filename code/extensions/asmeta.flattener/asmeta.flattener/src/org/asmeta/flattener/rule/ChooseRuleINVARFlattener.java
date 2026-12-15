@@ -43,7 +43,7 @@ import asmeta.transitionrules.basictransitionrules.Rule;
 public class ChooseRuleINVARFlattener extends RuleFlattener {
 
 	// if there is ifnone, ignore - not sure how to translate the ifnone
-	// it does not preserve the semantics 
+	// it does not preserve the semantics
 	public static boolean ignoreIfNone = true;
 
 	// if true then add the invrant stating that the variable choose cannot be undef
@@ -52,27 +52,24 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 	static Logger logger = Logger.getLogger(ChooseRuleINVARFlattener.class);
 
 	private int chooseCounter = 0;
-	// keep track of the variables --> original choosen var and its rule	
-	private Map<String, AbstractMap.SimpleEntry<String,RuleDeclaration>> varsConvertedToMon = new HashMap<>();
+	// keep track of the variables --> original choosen var and its rule
+	private Map<String, AbstractMap.SimpleEntry<String, RuleDeclaration>> varsConvertedToMon = new HashMap<>();
 
-	
-	static public Map<String, AbstractMap.SimpleEntry<String,RuleDeclaration>> lastChooseVars;
-	
-	
+	static public Map<String, AbstractMap.SimpleEntry<String, RuleDeclaration>> lastChooseVars;
+
 	public ChooseRuleINVARFlattener(Asm asm) {
 		super(asm);
 		logger.debug("flattener ChooseRuleINVARFlattener created for ASM " + asm.getName());
 	}
-	
+
 	@Override
 	public Asm flattenASM() {
 		logger.debug("flattening ChooseRuleINVARFlattener ASM " + asm.getName());
 		Asm result = super.flattenASM();
-		// copy 
+		// copy
 		lastChooseVars = Collections.unmodifiableMap(varsConvertedToMon);
-		return result;		
+		return result;
 	}
-
 
 	@Override
 	public Rule visit(ChooseRule chooseRule) {
@@ -83,11 +80,12 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 		Map<VariableTerm, Term> map = new HashMap<>();
 		//
 		EList<VariableTerm> vars = chooseRule.getVariable();
-		for(VariableTerm var : vars) {
+		for (VariableTerm var : vars) {
 			logger.debug("choose variable " + var);
 			// 1. create a new monitored variable
 			// add as monitored function
-			MonitoredFunction chosenVar = DefinitionsPackage.eINSTANCE.getDefinitionsFactory().createMonitoredFunction();
+			MonitoredFunction chosenVar = DefinitionsPackage.eINSTANCE.getDefinitionsFactory()
+					.createMonitoredFunction();
 			// varName = "var_" + var.getName() + "_" + chooseCounter;
 			String name = var.getName().replaceAll("\\$", "_X_");
 			String chosenVarName = "varforchoose_" + name + "_" + chooseCounter++;
@@ -98,9 +96,9 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 			chosenVar.setArity(0);
 			// add to the map, so
 			assert !varsConvertedToMon.containsKey(chosenVarName)
-				: chosenVarName + " already taken in rule declaration " + varsConvertedToMon.get(chosenVarName);
-			varsConvertedToMon.put(chosenVarName, new AbstractMap.SimpleEntry<>(var.getName(),currentRuleDeclaration));
-			// 	add chosen var to the signature
+					: chosenVarName + " already taken in rule declaration " + varsConvertedToMon.get(chosenVarName);
+			varsConvertedToMon.put(chosenVarName, new AbstractMap.SimpleEntry<>(var.getName(), currentRuleDeclaration));
+			// add chosen var to the signature
 			Signature signature = asm.getHeaderSection().getSignature();
 			signature.getFunction().add(chosenVar);
 			logger.debug("variable " + chosenVar + " added as monitor variable");
@@ -113,50 +111,60 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 			// add the new assignment for the variale
 			map.put(var, lt);
 		}
-		//add the map to the transition rule visitor, so that it can be used in the visit of the do rule
+		// add the map to the transition rule visitor, so that it can be used in the
+		// visit of the do rule
 		trv.addMap(map);
 		// build the new do rule
 		Rule newRule = null;
-		// add also the else if there ifnone
-		if (chooseRule.getIfnone() == null) {
-			// add invariants
-			if (chooseRule.getGuard() == BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(false)) {
+		// first case: never fires sine is it false
+		if (chooseRule.getGuard() == BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(false)) {			
+			if (chooseRule.getIfnone() == null) {
 				logger.debug("guard is false, skip rule is added");
 				newRule = ruleFact.createSkipRule();
 			} else {
-				newRule = visit(chooseRule.getDoRule());
-				if (chooseRule.getGuard() != BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(true)) {					
+				logger.debug("guard is false, if non present, it is executed");
+				newRule = visit(chooseRule.getIfnone());
+			}
+		} else {
+			newRule = visit(chooseRule.getDoRule());
+			// traslation of the guard
+			if (chooseRule.getGuard() != BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(true)) {
 					// ADD INVARIANTS if condition is not true
 					InvarConstraint invar = DefinitionsFactory.eINSTANCE.createInvarConstraint();
 					Term newGuard = trv.visit(chooseRule.getGuard());
 					invar.setBody(newGuard);
 					asm.getBodySection().getInvariantConstraint().add(invar);
 					logger.debug("INV " + newGuard + " is added");
-				} else {
-					logger.debug("guard is true, no INV is added");
-				}
-				if (addInvariantforNotUndef) {
-					StdlFunction stdlFunc = new StdlFunction(asm);
-					UndefTerm undefTerm =  TermsFactory.eINSTANCE.getBasicTerms().createUndefTerm();
-					for(VariableTerm var : vars) {
-						// 	add also the invariant for not undef
-						InvarConstraint invar = DefinitionsFactory.eINSTANCE.createInvarConstraint();
-						Term notUndef = stdlFunc.neq(map.get(var), undefTerm);
-						invar.setBody(notUndef);
-						asm.getBodySection().getInvariantConstraint().add(invar);
-						logger.debug("INV " + notUndef + " is added");
-					}
-				} else {
-					logger.debug("no INV for not undef is added");
-				}
+			} else{
+				logger.debug("guard true - no need to have invariants INVAR for the variable related to the guard");
 			}
-		} else {
-			if (ignoreIfNone) {
-				logger.debug("ifnone is ignored, the ifnone rule is not translated");
+			// if required, add the iINV for undef 
+			if (addInvariantforNotUndef) {
+				StdlFunction stdlFunc = new StdlFunction(asm);
+				UndefTerm undefTerm = TermsFactory.eINSTANCE.getBasicTerms().createUndefTerm();
+				for (VariableTerm var : vars) {
+					// add also the invariant for not undef
+					InvarConstraint invarNotUndef = DefinitionsFactory.eINSTANCE.createInvarConstraint();
+					Term notUndef = stdlFunc.neq(map.get(var), undefTerm);
+					invarNotUndef.setBody(notUndef);
+					asm.getBodySection().getInvariantConstraint().add(invarNotUndef);
+					logger.debug("INV " + notUndef + " is added");
+				}
 			} else {
-				logger.debug("ifnone is not ignored, the ifnone rule is added");
+				logger.debug("no INV for not undef is added");
+			}
+
+			//translation of the ifnon
+			if (ignoreIfNone || chooseRule.getIfnone() == null) {
+				if (ignoreIfNone) {
+					logger.debug("ifnone is ignored, the ifnone rule is not translated");
+				} else {
+					logger.debug("ifnone is not present");
+				}
+			} else {
+				logger.debug("ifnone is not ignored and it is present, the ifnone rule is added");
 				// TODO
-				//Rule newIfNoneRule = visit(chooseRule.getIfnone());
+				// Rule newIfNoneRule = visit(chooseRule.getIfnone());
 				// newCondRule.setElseRule(newIfNoneRule);
 				throw new UnsupportedOperationException("ifnone is not supported yet");
 			}

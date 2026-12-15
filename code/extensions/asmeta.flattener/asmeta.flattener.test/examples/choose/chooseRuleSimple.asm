@@ -1,7 +1,7 @@
 // 
 asm chooseRuleSimple
 
-import ../../../../../asm_examples/STDL/StandardLibrary
+import ../../../../../../asm_examples/STDL/StandardLibrary
 	
 signature:
     enum domain Letter = {AA, BB, CC} 

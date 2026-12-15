@@ -6,6 +6,8 @@ import org.apache.log4j.Logger;
 import org.asmeta.flattener.FlattenerTest;
 import org.asmeta.flattener.rule.ChooseRuleFlattener;
 import org.asmeta.flattener.rule.ChooseRuleINVARFlattener;
+import org.junit.Assert;
+import org.junit.Before;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
@@ -24,18 +26,99 @@ class ChooseRuleINVARFlattenerTest extends FlattenerTest {
 	static void reset() {
 		Logger.getRootLogger().removeAllAppenders();
 	}
-
-	@Test
-	void choose() throws Exception {
-		String res = flattenerTest("./examples/chooseRuleSimple.asm", true, ChooseRuleINVARFlattener.class);
-		System.out.println(res);
-		
+	
+	@Before
+	public void setDefaultvalue(){
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = true;
+		ChooseRuleINVARFlattener.ignoreIfNone = true;
 	}
 
-	// This test is disabled because the current implementation of ChooseRuleINVARFlattener does not handle the case where none of the conditions are satisfied.
-	@Test @Disabled
-	void chooseWithNone() throws Exception {
-		flattenerTest("./examples/chooseRuleIfNone.asm", true, ChooseRuleINVARFlattener.class);
+	@Test
+	void chooseSimple() throws Exception {
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = true;
+		String res = flattenerTest("./examples/choose/chooseRuleSimple.asm", true, ChooseRuleINVARFlattener.class);
+		Assert.assertTrue(res.contains("INVAR eq(varforchoose__X_i_0,AA)"));
+		Assert.assertTrue(res.contains("INVAR neq(varforchoose__X_i_0,undef)"));			    
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = false;
+		res = flattenerTest("./examples/choose/chooseRuleSimple.asm", true, ChooseRuleINVARFlattener.class);
+		Assert.assertTrue(res.contains("INVAR eq(varforchoose__X_i_0,AA)"));
+		Assert.assertFalse(res.contains("INVAR neq(varforchoose__X_i_0,undef)"));			    
+	}
+	@Test
+	void chooseSimple2() throws Exception {
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = true;
+		String res = flattenerTest("./examples/choose/chooseRule.asm", true, ChooseRuleINVARFlattener.class);
+	    //INVAR lt(varforchoose__X_a_0,foo(varforchoose__X_a_0))
+	    //INVAR neq(varforchoose__X_a_0,undef)
+	}
+
+	@Test
+	void chooseWithTrue() throws Exception {
+		// choose with condition: No invariant is introduced 
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = true;
+		String res = flattenerTest("./examples/choose/chooseRuleTrue.asm", true, ChooseRuleINVARFlattener.class);
+		Assert.assertFalse(res.contains("INVAR eq("));
+		Assert.assertTrue(res.contains("INVAR neq(varforchoose__X_a_0,undef)"));			    
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = false;
+		// not even for undef
+		res = flattenerTest("./examples/choose/chooseRuleTrue.asm", true, ChooseRuleINVARFlattener.class);
+		Assert.assertFalse(res.contains("INVAR eq("));
+		Assert.assertFalse(res.contains("INVAR neq(varforchoose__X_a_0,undef)"));			    
+	}
+
+	@Test
+	void chooseWithFalse() throws Exception {
+		// choose with condition: No invariant is introduced 
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = true;
+		ChooseRuleINVARFlattener.ignoreIfNone = true;
+		String res = flattenerTest("./examples/choose/chooseRuleFalse.asm", true, ChooseRuleINVARFlattener.class);
+		System.out.println(res);
+		// no invar is added since it is false
+		Assert.assertFalse(res.contains("INVAR("));
+		ChooseRuleINVARFlattener.ignoreIfNone = false;
+		// not even for undef
+		res = flattenerTest("./examples/choose/chooseRuleFalse.asm", true, ChooseRuleINVARFlattener.class);
+		Assert.assertFalse(res.contains("INVAR("));
+	}
+
+	
+	
+	
+	@Test
+	void chooseWithTrueandIfNone() throws Exception {
+		// choose with condition: No invariant is introduced 
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = true;
+		String res = flattenerTest("./examples/choose/chooseRuleTrueIfNone.asm", true, ChooseRuleINVARFlattener.class);
+		Assert.assertFalse(res.contains("INVAR eq("));
+		Assert.assertTrue(res.contains("INVAR neq(varforchoose__X_a_0,undef)"));			    
+		ChooseRuleINVARFlattener.addInvariantforNotUndef = false;
+		// not even for undef
+		res = flattenerTest("./examples/choose/chooseRuleTrueIfNone.asm", true, ChooseRuleINVARFlattener.class);
+		Assert.assertFalse(res.contains("INVAR eq("));
+		Assert.assertFalse(res.contains("INVAR neq(varforchoose__X_a_0,undef)"));			    
+		ChooseRuleINVARFlattener.ignoreIfNone = false;
+		try{
+			res = flattenerTest("./examples/choose/chooseRuleTrueIfNone.asm", true, ChooseRuleINVARFlattener.class);
+		} catch (Exception e) {
+			assert e instanceof UnsupportedOperationException;
+			Assert.assertTrue(e.getMessage().contains("ifnone is not supported yet"));
+		}
+	}
+
+	
+	
+	@Test
+	void chooseWithIfNone() throws Exception {
+		ChooseRuleINVARFlattener.ignoreIfNone = false;
+		try{
+			String res = flattenerTest("./examples/choose/chooseRuleIfNone.asm", true, ChooseRuleINVARFlattener.class);
+		} catch (Exception e) {
+			assert e instanceof UnsupportedOperationException;
+			Assert.assertTrue(e.getMessage().contains("ifnone is not supported yet"));
+		}
+		ChooseRuleINVARFlattener.ignoreIfNone = true;
+		String res = flattenerTest("./examples/choose/chooseRuleIfNone.asm", true, ChooseRuleINVARFlattener.class);
+		System.out.println(res);
 	}
 
 	@Test
