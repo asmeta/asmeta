@@ -39,6 +39,12 @@ public final class AsmetaValidator {
     private static final Pattern ENCOUNTERED_TOKEN = Pattern.compile("Encountered \" ?\"?([^\"]*)\"? \"([^\"]*)\"\"");
     // Import errors name the module file: "File X has errors when importing /path/Lib.asm:...".
     private static final Pattern IMPORTED_FILE = Pattern.compile("has errors when importing (.+?\\.asm):");
+    // The same, as a prefix to drop from the message: once per level of a chain of imports, and with
+    // "null" instead of the file when the module was not found.
+    private static final Pattern IMPORT_PREFIX =
+            Pattern.compile("File \\S+ has errors when importing (.+?\\.asm|null):\\s*(?:Error:\\s*)?");
+    // What the parser says when an imported file does not exist: "import not found in /dir module name ../Lib".
+    private static final Pattern IMPORT_NOT_FOUND = Pattern.compile("import not found in .*? module name (\\S+)");
     // Lexical errors give the character code: Encountered: '35' (35),
     private static final Pattern LEXICAL_CHAR = Pattern.compile("Encountered: '(\\d+)' \\(\\d+\\),?");
 
@@ -89,6 +95,17 @@ public final class AsmetaValidator {
     static String clean(String raw) {
         String s = raw;
         s = APPENDED_POSITION.matcher(s).replaceAll("");
+
+        // "File Main has errors when importing /long/path/Lib.asm:..." -> "Error in imported module Lib.asm: ...",
+        // naming the last module of the chain: the one where the error is.
+        String module = null;
+        Matcher prefix = IMPORT_PREFIX.matcher(s);
+        while (prefix.find()) {
+            if (!prefix.group(1).equals("null")) module = Path.of(prefix.group(1)).getFileName().toString();
+        }
+        s = prefix.replaceAll("");
+        s = IMPORT_NOT_FOUND.matcher(s).replaceAll(m -> Matcher.quoteReplacement("Import not found: " + m.group(1)));
+
         s = INTERNAL_OBJECT.matcher(s).replaceAll("");
         s = ENCOUNTERED_TOKEN.matcher(s).replaceAll(m -> Matcher.quoteReplacement("Unexpected \"" + m.group(2) + "\""));
         s = LEXICAL_CHAR.matcher(s).replaceAll(m -> Matcher.quoteReplacement(
@@ -101,16 +118,21 @@ public final class AsmetaValidator {
              .replaceAll("\\s+([.,:])(?=\\s|$)", "$1")
              .replaceAll("\\s{2,}", " ")
              .trim();
-        return s;
+        return module == null ? s : "Error in imported module " + module + ": " + s;
     }
 
-    /** The module file and JavaCC's position inside it, when the error comes from an import. */
+    /**
+     * The module file and JavaCC's position inside it, when the error comes from an import. In a chain
+     * (Main imports A, A imports B) the position is in the last module named, so that is the file.
+     */
     static Related related(String raw) {
         if (!isImportError(raw)) return null;
         Matcher file = IMPORTED_FILE.matcher(raw);
+        String last = null;
+        while (file.find()) last = file.group(1);
         Matcher at = JAVACC_POSITION.matcher(raw);
-        if (!file.find() || !at.find()) return null;   // e.g. "import not found": no file, no position
-        return new Related(Path.of(file.group(1)), Integer.parseInt(at.group(1)), Integer.parseInt(at.group(2)));
+        if (last == null || !at.find()) return null;   // e.g. "import not found": no file, no position
+        return new Related(Path.of(last), Integer.parseInt(at.group(1)), Integer.parseInt(at.group(2)));
     }
 
     /** The parser reports errors found in an imported module as "File X has errors when importing ...". */

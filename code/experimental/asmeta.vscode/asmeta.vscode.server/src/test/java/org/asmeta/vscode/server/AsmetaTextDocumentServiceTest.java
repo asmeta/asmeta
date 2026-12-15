@@ -54,6 +54,12 @@ class AsmetaTextDocumentServiceTest {
     }
 
     @Test
+    void underlinesTheWholeImportPath() {
+        // "import ../STDL/NoSuchLib": the path starts at index 7 (0-based)
+        assertEquals(17, AsmetaTextDocumentService.pathLength("import ../STDL/NoSuchLib", 7));
+    }
+
+    @Test
     void findsTheWordUnderTheCursor() {
         String line = "\t\tif second(challengeMsg($s)) = self then";
         assertEquals("second", AsmetaTextDocumentService.wordAt(line, line.indexOf("second") + 2));   // middle

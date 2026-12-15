@@ -84,10 +84,28 @@ class AsmetaValidatorTest {
     }
 
     @Test
+    void errorDeepInAChainOfImportsLinksToTheModuleWhereItIs(@TempDir Path dir) throws Exception {
+        // Main imports lib/A, A imports B, and B has a stray endpar at line 6, column 2.
+        Path main = dir.resolve("Main.asm");
+        Files.createDirectories(dir.resolve("lib"));
+        Files.writeString(main, "asm Main\nimport lib/A\nsignature:\ndefinitions:\n\tmain rule r_main = skip\n");
+        Files.writeString(dir.resolve("lib/A.asm"), "module A\nimport B\nexport *\nsignature:\ndefinitions:\n");
+        Files.writeString(dir.resolve("lib/B.asm"), "module B\nexport *\nsignature:\ndefinitions:\n\trule r_x = skip\n\tendpar\n");
+
+        Problem p = AsmetaValidator.validate(main).problems().get(0);
+        assertEquals(2, p.line(), "the import of A in Main");
+        assertTrue(p.message().startsWith("Error in imported module B.asm:"), p.message());
+        assertEquals("B.asm", p.related().file().getFileName().toString(), "not A.asm");
+        assertEquals(6, p.related().line());
+        assertEquals(2, p.related().column());
+    }
+
+    @Test
     void missingImportHasNoRelatedLocation() throws Exception {
         // "import not found": there is no module file to link to.
         Problem p = AsmetaValidator.validate(model("BadImport")).problems().get(0);
         assertNull(p.related());
+        assertEquals("Import not found: ../STDL/NoSuchLib", p.message());
     }
 
     @Test

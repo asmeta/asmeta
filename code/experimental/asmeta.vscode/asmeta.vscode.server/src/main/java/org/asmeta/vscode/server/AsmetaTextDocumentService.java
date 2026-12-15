@@ -272,7 +272,9 @@ public class AsmetaTextDocumentService implements TextDocumentService {
         // The parser counts from 1; LSP counts from 0.
         int line = Math.max(problem.line() - 1, 0);
         int start = Math.max(problem.column() - 1, 0);
-        int end = start + wordLength(lineText(file, line), start);
+        String text = lineText(file, line);
+        // On an import line the error is the module path ("../STDL/Lib"): underline all of it.
+        int end = start + (text.matches("\\s*import\\s.*") ? pathLength(text, start) : wordLength(text, start));
 
         Diagnostic d = new Diagnostic();
         d.setRange(range(line, start, end));
@@ -301,6 +303,13 @@ public class AsmetaTextDocumentService implements TextDocumentService {
                 && (Character.isLetterOrDigit(lineText.charAt(end)) || lineText.charAt(end) == '_')) {
             end++;
         }
+        return Math.max(end - column, 1);
+    }
+
+    /** Length of the text from column to the next blank (an import path); at least 1. */
+    static int pathLength(String lineText, int column) {
+        int end = column;
+        while (end < lineText.length() && !Character.isWhitespace(lineText.charAt(end))) end++;
         return Math.max(end - column, 1);
     }
 
