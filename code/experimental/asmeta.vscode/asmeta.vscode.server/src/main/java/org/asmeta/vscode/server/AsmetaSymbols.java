@@ -119,7 +119,7 @@ public final class AsmetaSymbols {
         return symbol.local() ? text : text + "\n\nfrom `" + symbol.module() + "`";
     }
 
-    /** "enum domain", "abstract domain"... from the model class name (EnumTdImpl, AbstractTdImpl...). */
+    /** "enum domain", "abstract domain"... from the type of the domain in the model. */
     private static String domainKind(Domain domain) {
         if (domain instanceof EnumTd) return "enum domain";
         if (domain instanceof AbstractTd) return "abstract domain";   // also Agent and Reserve
