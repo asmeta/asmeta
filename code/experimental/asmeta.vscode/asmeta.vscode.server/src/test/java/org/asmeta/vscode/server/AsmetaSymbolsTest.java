@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class AsmetaSymbolsTest {
 
     private static Path model(String name) throws Exception {
-        return Path.of(AsmetaSymbolsTest.class.getResource("/models/testes/" + name + ".asm").toURI());
+        return Path.of(AsmetaSymbolsTest.class.getResource("/models/cases/" + name + ".asm").toURI());
     }
 
     private static List<Symbol> symbolsOf(String name) throws Exception {

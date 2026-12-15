@@ -15,7 +15,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 class AsmetaValidatorTest {
 
     private static Path model(String name) throws Exception {
-        return Path.of(AsmetaValidatorTest.class.getResource("/models/testes/" + name + ".asm").toURI());
+        return Path.of(AsmetaValidatorTest.class.getResource("/models/cases/" + name + ".asm").toURI());
     }
 
     @Test
