@@ -274,6 +274,11 @@ for (const name of Object.keys(IDENTIFIER_SCOPES)) {
 if (!operatorWords.size) errors.push('no named operators found: did the LOOKAHEAD pattern change?');
 if (!symbols.size) errors.push(`section "${OPERATOR_SECTION}" not found or empty`);
 
+// ":=" (the update rule) is written inline in the grammar, not in the operator section.
+// It changes the state rather than computing a value: an assignment, not an expression operator.
+const ASSIGNMENT = ':=';
+if (!text.includes(`"${ASSIGNMENT}"`)) errors.push(`"${ASSIGNMENT}" not found in the .jj`);
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
@@ -308,6 +313,8 @@ for (const [scope, words] of keywords) {
 patterns.push({ name: 'keyword.operator.expression.asmetal', match: `${start}(?:${[...operatorWords].sort().join('|')})${end}` });
 // Longest symbols first, so "<=" is not read as "<" followed by "=".
 const sortedSymbols = [...symbols].sort((a, b) => b.length - a.length).map(escape);
+// Before the other operators, so "=" does not take the second half of ":=".
+patterns.push({ name: 'keyword.operator.assignment.asmetal', match: escape(ASSIGNMENT) });
 patterns.push({ name: 'keyword.operator.asmetal', match: `(?:${sortedSymbols.join('|')})` });
 // Identifiers in .jj declaration order: on a length tie JavaCC picks the one
 // declared first; "end" forces a whole word (the lexer takes the longest match).

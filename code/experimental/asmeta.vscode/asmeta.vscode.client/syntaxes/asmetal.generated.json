@@ -53,6 +53,10 @@
       "match": "(?<![A-Za-z0-9_$])(?:and|iff|implies|mod|not|notin|or|xor)(?![A-Za-z0-9_])"
     },
     {
+      "name": "keyword.operator.assignment.asmetal",
+      "match": ":="
+    },
+    {
       "name": "keyword.operator.asmetal",
       "match": "(?:<=|>=|!=|=|<|>|\\+|\\-|\\*|\\/|\\^)"
     },
