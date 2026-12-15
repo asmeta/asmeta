@@ -38,6 +38,7 @@ public class AsmetaLanguageServer implements LanguageServer, LanguageClientAware
         ServerCapabilities capabilities = new ServerCapabilities();
         capabilities.setTextDocumentSync(sync);
         capabilities.setCompletionProvider(new CompletionOptions());   // suggestions while typing
+        capabilities.setHoverProvider(Either.forLeft(true));            // declaration under the mouse
 
         InitializeResult result = new InitializeResult();
         result.setCapabilities(capabilities);

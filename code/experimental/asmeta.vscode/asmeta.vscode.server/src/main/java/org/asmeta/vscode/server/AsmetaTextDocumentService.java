@@ -4,17 +4,26 @@ import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import org.asmeta.vscode.server.AsmetaSymbols.Symbol;
 import org.asmeta.vscode.server.AsmetaValidator.Problem;
 import org.eclipse.lsp4j.CompletionItem;
 import org.eclipse.lsp4j.CompletionItemKind;
+import org.eclipse.lsp4j.CompletionItemLabelDetails;
 import org.eclipse.lsp4j.CompletionList;
 import org.eclipse.lsp4j.CompletionParams;
 import org.eclipse.lsp4j.Diagnostic;
+import org.eclipse.lsp4j.Hover;
+import org.eclipse.lsp4j.HoverParams;
+import org.eclipse.lsp4j.MarkupContent;
+import org.eclipse.lsp4j.MarkupKind;
 import org.eclipse.lsp4j.DiagnosticSeverity;
 import org.eclipse.lsp4j.DidChangeTextDocumentParams;
 import org.eclipse.lsp4j.DidCloseTextDocumentParams;
@@ -39,6 +48,11 @@ public class AsmetaTextDocumentService implements TextDocumentService {
             .map(AsmetaTextDocumentService::keywordItem)
             .toList();
 
+    // Names of the last version of each file that parsed without errors. While a file has an
+    // error, its previous names are kept, so suggestions and hovers keep working as the user edits.
+    // Written by the queue thread, read by the LSP thread: hence a concurrent map.
+    private final Map<String, List<Symbol>> symbols = new ConcurrentHashMap<>();
+
     void connect(LanguageClient client) {
         this.client = client;
     }
@@ -59,19 +73,78 @@ public class AsmetaTextDocumentService implements TextDocumentService {
 
     @Override
     public void didClose(DidCloseTextDocumentParams params) {
+        symbols.remove(params.getTextDocument().getUri());
         publish(params.getTextDocument().getUri(), List.of());   // clear the closed file's errors
     }
 
     @Override
     public CompletableFuture<Either<List<CompletionItem>, CompletionList>> completion(CompletionParams params) {
         // VS Code filters the list by what has been typed, so the whole list is sent.
-        return CompletableFuture.completedFuture(Either.forLeft(KEYWORD_ITEMS));
+        List<CompletionItem> items = new ArrayList<>();
+        symbols.getOrDefault(params.getTextDocument().getUri(), List.of())
+                .forEach(symbol -> items.add(nameItem(symbol)));
+        items.addAll(KEYWORD_ITEMS);
+        return CompletableFuture.completedFuture(Either.forLeft(items));
+    }
+
+    @Override
+    public CompletableFuture<Hover> hover(HoverParams params) {
+        String uri = params.getTextDocument().getUri();
+        URI parsed = URI.create(uri);
+        if (!"file".equals(parsed.getScheme())) return CompletableFuture.completedFuture(null);
+
+        // The word under the mouse, read from the saved file: the server does not receive the edits.
+        int line = params.getPosition().getLine();
+        String word = wordAt(lineText(Path.of(parsed), line), params.getPosition().getCharacter());
+
+        Hover hover = AsmetaSymbols.find(symbols.getOrDefault(uri, List.of()), word)
+                .map(symbol -> {
+                    MarkupContent content = new MarkupContent();
+                    content.setKind(MarkupKind.MARKDOWN);
+                    content.setValue(AsmetaSymbols.hoverText(symbol));
+                    Hover h = new Hover();
+                    h.setContents(Either.forRight(content));
+                    return h;
+                })
+                .orElse(null);   // nothing to show: VS Code displays no hover
+        return CompletableFuture.completedFuture(hover);
+    }
+
+    /** The identifier around character (letters, digits, '_' and the '$' of variables), or "". */
+    static String wordAt(String lineText, int character) {
+        int start = Math.min(character, lineText.length());
+        int end = start;
+        while (start > 0 && isWordChar(lineText.charAt(start - 1))) start--;
+        while (end < lineText.length() && isWordChar(lineText.charAt(end))) end++;
+        return lineText.substring(start, end);
+    }
+
+    private static boolean isWordChar(char c) {
+        return Character.isLetterOrDigit(c) || c == '_' || c == '$';
+    }
+
+    private static CompletionItem nameItem(Symbol symbol) {
+        CompletionItem item = new CompletionItem();
+        item.setLabel(symbol.name());
+        item.setKind(switch (symbol.kind()) {
+            case DOMAIN -> CompletionItemKind.Class;
+            case ENUM_CONSTANT -> CompletionItemKind.EnumMember;
+            case FUNCTION -> CompletionItemKind.Function;
+            case RULE -> CompletionItemKind.Method;
+        });
+        item.setDetail(symbol.detail());
+        CompletionItemLabelDetails where = new CompletionItemLabelDetails();
+        where.setDescription(symbol.module());   // shown on the right: which module declares it
+        item.setLabelDetails(where);
+        item.setSortText((symbol.local() ? "0" : "1") + symbol.name());   // the file's own names first
+        return item;
     }
 
     private static CompletionItem keywordItem(String keyword) {
         CompletionItem item = new CompletionItem();
         item.setLabel(keyword);
         item.setKind(CompletionItemKind.Keyword);
+        item.setSortText("2" + keyword);   // after the names
         return item;
     }
 
@@ -85,7 +158,11 @@ public class AsmetaTextDocumentService implements TextDocumentService {
             URI parsed = URI.create(uri);
             if (!"file".equals(parsed.getScheme())) return;   // e.g. unsaved "untitled:" documents
             Path file = Path.of(parsed);
-            List<Diagnostic> diagnostics = AsmetaValidator.validate(file).stream()
+            AsmetaValidator.Result result = AsmetaValidator.validate(file);
+            if (result.ok()) {
+                symbols.put(uri, result.symbols());
+            }
+            List<Diagnostic> diagnostics = result.problems().stream()
                     .map(problem -> toDiagnostic(file, problem))
                     .toList();
             publish(uri, diagnostics);

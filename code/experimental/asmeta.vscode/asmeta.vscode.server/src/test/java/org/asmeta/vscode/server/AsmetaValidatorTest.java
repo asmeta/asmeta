@@ -18,7 +18,7 @@ class AsmetaValidatorTest {
 
     @Test
     void validModelHasNoProblems() throws Exception {
-        assertEquals(List.of(), AsmetaValidator.validate(model("Valid")));
+        assertEquals(List.of(), AsmetaValidator.validate(model("Valid")).problems());
     }
 
     // One file per kind of error, with the position and a fragment of the expected message.
@@ -32,7 +32,7 @@ class AsmetaValidatorTest {
         "Lexical      | 9  | 14 | Unexpected character '#'",
     })
     void brokenModelReportsPositionAndMessage(String file, int line, int column, String fragment) throws Exception {
-        List<Problem> problems = AsmetaValidator.validate(model(file));
+        List<Problem> problems = AsmetaValidator.validate(model(file)).problems();
         assertEquals(1, problems.size());
         Problem p = problems.get(0);
         assertEquals(line, p.line(), "line");

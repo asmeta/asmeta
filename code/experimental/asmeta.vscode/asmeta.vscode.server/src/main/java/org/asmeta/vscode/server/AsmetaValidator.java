@@ -7,6 +7,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.asmeta.parser.ASMParser;
+import org.asmeta.vscode.server.AsmetaSymbols.Symbol;
 
 /**
  * Runs the ASMETA reference parser on a file and turns its failure, if any,
@@ -16,6 +17,11 @@ public final class AsmetaValidator {
 
     /** A problem found by the parser. Line and column are 1-based, as the parser reports them. */
     public record Problem(int line, int column, String message) {}
+
+    /** The result of a parse: its problems and, if there are none, the names it declares. */
+    public record Result(List<Problem> problems, List<Symbol> symbols) {
+        public boolean ok() { return problems.isEmpty(); }
+    }
 
     // Position written by JavaCC itself: "... at line 10, column 3." (ParseException and TokenMgrError).
     private static final Pattern JAVACC_POSITION = Pattern.compile("at line (\\d+), column (\\d+)");
@@ -33,14 +39,15 @@ public final class AsmetaValidator {
 
     private AsmetaValidator() {}
 
-    /** Parses the file and returns its problem, or an empty list if the parser accepts it. */
-    public static List<Problem> validate(Path file) {
+    /** Parses the file and returns its problem, or the names it declares if the parser accepts it. */
+    public static Result validate(Path file) {
         synchronized (PARSER_LOCK) {
             try {
-                ASMParser.setUpReadAsm(file.toFile());
-                return List.of();
+                var model = ASMParser.setUpReadAsm(file.toFile());
+                // Read the names now: the next parse resets the parser's static state.
+                return new Result(List.of(), AsmetaSymbols.from(model));
             } catch (Throwable e) {   // TokenMgrError is an Error, not an Exception
-                return List.of(toProblem(e));
+                return new Result(List.of(toProblem(e)), List.of());
             }
         }
     }
