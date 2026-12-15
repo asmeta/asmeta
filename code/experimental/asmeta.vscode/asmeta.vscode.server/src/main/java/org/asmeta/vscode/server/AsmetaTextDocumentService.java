@@ -36,11 +36,12 @@ import org.eclipse.lsp4j.DidSaveTextDocumentParams;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.PublishDiagnosticsParams;
 import org.eclipse.lsp4j.Range;
+import org.eclipse.lsp4j.TextDocumentContentChangeEvent;
 import org.eclipse.lsp4j.jsonrpc.messages.Either;
 import org.eclipse.lsp4j.services.LanguageClient;
 import org.eclipse.lsp4j.services.TextDocumentService;
 
-/** Validates a document when it is opened or saved and publishes the result as diagnostics. */
+/** Validates a document when it is opened or saved, and answers completion, hover and definition. */
 public class AsmetaTextDocumentService implements TextDocumentService {
 
     // One thread: requests are handled in order, never two parses at once.
@@ -57,6 +58,10 @@ public class AsmetaTextDocumentService implements TextDocumentService {
     // Written by the queue thread, read by the LSP thread: hence a concurrent map.
     private final Map<String, List<Symbol>> symbols = new ConcurrentHashMap<>();
 
+    // The current text of each open file, as in the editor: it may not be saved yet. Keyed by
+    // path, not URI: VS Code and Java write the same URI differently ("c%3A" vs "C:").
+    private final Map<Path, String> openTexts = new ConcurrentHashMap<>();
+
     void connect(LanguageClient client) {
         this.client = client;
     }
@@ -67,6 +72,8 @@ public class AsmetaTextDocumentService implements TextDocumentService {
 
     @Override
     public void didOpen(DidOpenTextDocumentParams params) {
+        Path file = path(params.getTextDocument().getUri());
+        if (file != null) openTexts.put(file, params.getTextDocument().getText());
         validateLater(params.getTextDocument().getUri());
     }
 
@@ -77,6 +84,8 @@ public class AsmetaTextDocumentService implements TextDocumentService {
 
     @Override
     public void didClose(DidCloseTextDocumentParams params) {
+        Path file = path(params.getTextDocument().getUri());
+        if (file != null) openTexts.remove(file);
         symbols.remove(params.getTextDocument().getUri());
         publish(params.getTextDocument().getUri(), List.of());   // clear the closed file's errors
     }
@@ -94,12 +103,12 @@ public class AsmetaTextDocumentService implements TextDocumentService {
     @Override
     public CompletableFuture<Hover> hover(HoverParams params) {
         String uri = params.getTextDocument().getUri();
-        URI parsed = URI.create(uri);
-        if (!"file".equals(parsed.getScheme())) return CompletableFuture.completedFuture(null);
+        Path file = path(uri);
+        if (file == null) return CompletableFuture.completedFuture(null);
 
-        // The word under the mouse, read from the saved file: the server does not receive the edits.
+        // The word under the mouse, in the editor's text.
         int line = params.getPosition().getLine();
-        String word = wordAt(lineText(Path.of(parsed), line), params.getPosition().getCharacter());
+        String word = wordAt(lineText(file, line), params.getPosition().getCharacter());
 
         Hover hover = AsmetaSymbols.find(symbols.getOrDefault(uri, List.of()), word)
                 .map(symbol -> {
@@ -118,16 +127,16 @@ public class AsmetaTextDocumentService implements TextDocumentService {
     public CompletableFuture<Either<List<? extends Location>, List<? extends LocationLink>>> definition(
             DefinitionParams params) {
         String uri = params.getTextDocument().getUri();
-        URI parsed = URI.create(uri);
-        if (!"file".equals(parsed.getScheme())) return CompletableFuture.completedFuture(Either.forLeft(List.of()));
+        Path file = path(uri);
+        if (file == null) return CompletableFuture.completedFuture(Either.forLeft(List.of()));
 
         int line = params.getPosition().getLine();
-        String word = wordAt(lineText(Path.of(parsed), line), params.getPosition().getCharacter());
+        String word = wordAt(lineText(file, line), params.getPosition().getCharacter());
 
         // Which symbol the word is (from the model), then where it is declared (from the lexer).
         List<? extends Location> locations = AsmetaSymbols.find(symbols.getOrDefault(uri, List.of()), word)
                 .filter(symbol -> symbol.file() != null)
-                .flatMap(symbol -> AsmetaDeclarations.find(symbol.file(), symbol.kind(), symbol.name()))
+                .flatMap(symbol -> AsmetaDeclarations.find(symbol.file(), text(symbol.file()), symbol.kind(), symbol.name()))
                 .map(declaration -> location(declaration, word.length()))
                 .stream()
                 .toList();
@@ -183,7 +192,28 @@ public class AsmetaTextDocumentService implements TextDocumentService {
 
     @Override
     public void didChange(DidChangeTextDocumentParams params) {
-        // Not used: the parser needs the file on disk, so validation happens on save.
+        // Full sync: the last change holds the whole new text. Validation still waits for the save.
+        Path file = path(params.getTextDocument().getUri());
+        List<TextDocumentContentChangeEvent> changes = params.getContentChanges();
+        if (file != null && !changes.isEmpty()) openTexts.put(file, changes.get(changes.size() - 1).getText());
+    }
+
+    /** The file of a "file:" URI, in the form used as key of openTexts; null for other schemes. */
+    private static Path path(String uri) {
+        URI parsed = URI.create(uri);
+        if (!"file".equals(parsed.getScheme())) return null;   // e.g. unsaved "untitled:" documents
+        return Path.of(parsed).toAbsolutePath().normalize();
+    }
+
+    /** The editor's text of file if it is open, otherwise the saved file; "" if it cannot be read. */
+    private String text(Path file) {
+        String open = openTexts.get(file.toAbsolutePath().normalize());
+        if (open != null) return open;
+        try {
+            return AsmetaFiles.read(file);
+        } catch (IOException e) {
+            return "";
+        }
     }
 
     private void validateLater(String uri) {
@@ -210,7 +240,7 @@ public class AsmetaTextDocumentService implements TextDocumentService {
         client.publishDiagnostics(params);
     }
 
-    private static Diagnostic toDiagnostic(Path file, Problem problem) {
+    private Diagnostic toDiagnostic(Path file, Problem problem) {
         // The parser counts from 1; LSP counts from 0.
         int line = Math.max(problem.line() - 1, 0);
         int start = Math.max(problem.column() - 1, 0);
@@ -246,13 +276,9 @@ public class AsmetaTextDocumentService implements TextDocumentService {
         return Math.max(end - column, 1);
     }
 
-    private static String lineText(Path file, int line) {
-        try {
-            List<String> lines = AsmetaFiles.lines(file);
-            return line < lines.size() ? lines.get(line) : "";
-        } catch (IOException e) {
-            return "";
-        }
+    private String lineText(Path file, int line) {
+        List<String> lines = text(file).lines().toList();
+        return line < lines.size() ? lines.get(line) : "";
     }
 
     private static Range range(int line, int start, int end) {

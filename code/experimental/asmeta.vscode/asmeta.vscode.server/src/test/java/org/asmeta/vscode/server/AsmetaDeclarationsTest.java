@@ -2,6 +2,7 @@ package org.asmeta.vscode.server;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import org.asmeta.vscode.server.AsmetaDeclarations.Declaration;
@@ -56,6 +57,14 @@ class AsmetaDeclarationsTest {
         Path file = model("Latin1");
         assertEquals(new Declaration(file, 7, 13), AsmetaDeclarations.find(file, Kind.FUNCTION, "n").orElseThrow());
         assertEquals(new Declaration(file, 9, 12), AsmetaDeclarations.find(file, Kind.RULE, "r_main").orElseThrow());
+    }
+
+    @Test
+    void findsDeclarationsInUnsavedText() throws Exception {
+        // The editor's text: two lines added at the top and not saved, so n moves from line 6 to 8.
+        Path file = model("Valid");
+        String text = "\n\n" + Files.readString(file);
+        assertEquals(new Declaration(file, 8, 13), AsmetaDeclarations.find(file, text, Kind.FUNCTION, "n").orElseThrow());
     }
 
     @Test

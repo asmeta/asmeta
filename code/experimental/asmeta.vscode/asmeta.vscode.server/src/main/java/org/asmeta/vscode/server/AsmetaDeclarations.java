@@ -1,7 +1,7 @@
 package org.asmeta.vscode.server;
 
 import java.io.IOException;
-import java.io.Reader;
+import java.io.StringReader;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,9 +31,18 @@ public final class AsmetaDeclarations {
 
     private AsmetaDeclarations() {}
 
-    /** Where name, of the given kind, is declared in file; empty if it is not found. */
+    /** Where name, of the given kind, is declared in file (as saved on disk); empty if it is not found. */
     public static Optional<Declaration> find(Path file, Kind kind, String name) {
-        List<Token> tokens = tokens(file);
+        try {
+            return find(file, AsmetaFiles.read(file), kind, name);
+        } catch (IOException e) {
+            return Optional.empty();
+        }
+    }
+
+    /** The same, reading text as the contents of file: the editor's text may not be saved yet. */
+    public static Optional<Declaration> find(Path file, String text, Kind kind, String name) {
+        List<Token> tokens = tokens(text);
         boolean inEnum = false;   // between the braces of "enum domain X = { A | B }"
         for (int i = 0; i < tokens.size(); i++) {
             Token t = tokens.get(i);
@@ -55,18 +64,18 @@ public final class AsmetaDeclarations {
         return Optional.empty();
     }
 
-    /** All the tokens of the file, read with the parser's lexer. Comments are not tokens. */
-    static List<Token> tokens(Path file) {
+    /** All the tokens of text, read with the parser's lexer. Comments are not tokens. */
+    static List<Token> tokens(String text) {
         List<Token> tokens = new ArrayList<>();
-        try (Reader reader = AsmetaFiles.reader(file)) {
-            JavaCharStream stream = new JavaCharStream(reader);
+        try {
+            JavaCharStream stream = new JavaCharStream(new StringReader(text));
             stream.setTabSize(1);   // a tab is one column, as in VS Code
             ASMParserTokenManager lexer = new ASMParserTokenManager(stream);
             for (Token t = lexer.getNextToken(); t.kind != ASMParserConstants.EOF; t = lexer.getNextToken()) {
                 tokens.add(t);
             }
-        } catch (IOException | TokenMgrError e) {
-            // Unreadable file or an invalid character: use the tokens read so far.
+        } catch (TokenMgrError e) {
+            // An invalid character: use the tokens read so far.
         }
         return tokens;
     }

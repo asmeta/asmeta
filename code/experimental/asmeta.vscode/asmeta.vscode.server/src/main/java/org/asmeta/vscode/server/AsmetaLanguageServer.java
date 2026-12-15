@@ -29,10 +29,11 @@ public class AsmetaLanguageServer implements LanguageServer, LanguageClientAware
 
     @Override
     public CompletableFuture<InitializeResult> initialize(InitializeParams params) {
-        // The parser reads files from disk, so only open, save and close matter: no content sync.
+        // Validation reads the saved file (the parser needs it on disk), so it runs on open and save.
+        // The full text is also received on every edit, so hover and definition see what is on screen.
         TextDocumentSyncOptions sync = new TextDocumentSyncOptions();
         sync.setOpenClose(true);
-        sync.setChange(TextDocumentSyncKind.None);
+        sync.setChange(TextDocumentSyncKind.Full);
         sync.setSave(Either.forLeft(true));
 
         ServerCapabilities capabilities = new ServerCapabilities();
