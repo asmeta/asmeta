@@ -43,6 +43,9 @@ class AsmetaDeclarationsTest {
         Symbol and = AsmetaSymbols.find(AsmetaValidator.validate(model("Valid")).symbols(), "and").orElseThrow();
         Declaration d = AsmetaDeclarations.find(and.file(), and.kind(), "and").orElseThrow();
         assertEquals("StandardLibrary.asm", d.file().getFileName().toString());
+        // StandardLibrary.asm line 170: "\tstatic and: Prod(Boolean, Boolean) -> Boolean"
+        assertEquals(170, d.line());
+        assertEquals(9, d.column());
     }
 
     @Test

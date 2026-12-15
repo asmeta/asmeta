@@ -2,12 +2,14 @@ package org.asmeta.vscode.server;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
 import org.asmeta.vscode.server.AsmetaSymbols.Kind;
 import org.asmeta.vscode.server.AsmetaSymbols.Symbol;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class AsmetaSymbolsTest {
 
@@ -32,6 +34,21 @@ class AsmetaSymbolsTest {
         assertEquals(new Symbol("BUSY", Kind.ENUM_CONSTANT, "State", "Valid", true, file), find(symbols, "BUSY"));
         assertEquals(new Symbol("n", Kind.FUNCTION, "controlled n: Integer", "Valid", true, file), find(symbols, "n"));
         assertEquals(new Symbol("r_main", Kind.RULE, "rule r_main", "Valid", true, file), find(symbols, "r_main"));
+    }
+
+    @Test
+    void importsOfImportsAreResolvedFromTheirOwnFolder(@TempDir Path dir) throws Exception {
+        // A imports lib/B, and B imports deep/C: relative to lib/, where B is, not to A's folder.
+        Path a = dir.resolve("A.asm");
+        Path c = dir.resolve("lib/deep/C.asm");
+        Files.createDirectories(c.getParent());
+        Files.writeString(a, "asm A\nimport lib/B\nsignature:\ndefinitions:\n\tmain rule r_main = skip\n");
+        Files.writeString(dir.resolve("lib/B.asm"), "module B\nimport deep/C\nexport *\nsignature:\ndefinitions:\n");
+        Files.writeString(c, "module C\nexport *\nsignature:\n\tenum domain Color = { RED | GREEN }\ndefinitions:\n");
+
+        Symbol color = find(AsmetaValidator.validate(a).symbols(), "Color");
+        assertEquals("C", color.module());
+        assertEquals(c.toAbsolutePath().normalize(), color.file());
     }
 
     @Test
