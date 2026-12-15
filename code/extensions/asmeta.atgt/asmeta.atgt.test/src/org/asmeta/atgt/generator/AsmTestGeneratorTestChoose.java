@@ -39,8 +39,6 @@ import tgtlib.definitions.expression.visitors.ExpressionEvaluator;
  *
  */
 public class AsmTestGeneratorTestChoose {
-
-
 	
 	@Test
 	public void generateSimpleChoose() throws Exception {
@@ -49,6 +47,13 @@ public class AsmTestGeneratorTestChoose {
 	}
 
 	@Test
+	public void generateChoose2() throws Exception {
+		//Logger.getLogger(TermConverter.class).setLevel(Level.DEBUG);		
+		generateFor(AsmTestGeneratorTest.FILE_BASE + "examples\\simple_example\\Scheduler.asm");
+	}
+
+	
+	@Test
 	public void generateRushHour() throws Exception {
 		Logger.getLogger(AsmetaSMV.class).setLevel(Level.DEBUG);
 		Logger.getLogger(ChooseRuleINVARFlattener.class).setLevel(Level.DEBUG);
@@ -56,7 +61,7 @@ public class AsmTestGeneratorTestChoose {
 	}
 
 	
-	private void generateFor(String ex) throws IOException, Exception {
+	private AsmTestSuite generateFor(String ex) throws IOException, Exception {
 		var f = new File(ex);
 		assert f.exists() : Paths.get(f.getCanonicalPath()).normalize() + " does not exists";
 		asmeta.AsmCollection asms = ASMParser.setUpReadAsm(f);
@@ -66,9 +71,14 @@ public class AsmTestGeneratorTestChoose {
 		smvConverter.translation();		
 		smvConverter.createNuSMVfile();
 		//
-		// generate the 
-		NuSMVASMSpecTestGenerator nuSMVtestGenerator = new NuSMVASMSpecTestGenerator(ex, true);
-		AsmTestSuite result = nuSMVtestGenerator
-				.generateAbstractTests(Collections.singleton(CriteriaEnum.RULE_GUARD.criteria), 1, ".*");
+		// generate the tests
+		// USING THE OLD GENERATOR
+		//NuSMVASMSpecTestGenerator nuSMVtestGenerator = new NuSMVASMSpecTestGenerator(ex, true);
+		//AsmTestSuite result = nuSMVtestGenerator
+		//		.generateAbstractTests(Collections.singleton(CriteriaEnum.RULE_GUARD.criteria), 1, ".*");
+		// USING THENEW GENERATOR
+		NuSMVAsmetaTestGenerator nuSMVtestGenerator = new NuSMVAsmetaTestGenerator(ex, true);
+		AsmTestSuite result = nuSMVtestGenerator.generateAbstractTests(5, ".*");
+		return result;
 	}
 }

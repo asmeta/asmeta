@@ -54,6 +54,7 @@ import tgtlib.specification.location.LogicalVariable;
 import tgtlib.specification.location.AsmVariable;
 
 class RuleConverter {
+	
 	/** The logger : use the same as the AsmetLoader */
 	private final static Logger logger = Logger.getLogger(AsmetaLLoader.class);
 

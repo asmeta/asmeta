@@ -39,7 +39,7 @@ class TestGenerationWithNonDetExperiments {
 	@Test
 	@Tag("TestToMavenSkip")
 	void testATGT() throws IOException {
-		runGeneration("ATGT", List.of(Map.entry("", true)), null, false);
+		runGeneration("ATGT", List.of(Map.entry("", true)), null, true);
 	}
 
 	@Test
