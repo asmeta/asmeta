@@ -15,8 +15,14 @@ import org.asmeta.vscode.server.AsmetaSymbols.Symbol;
  */
 public final class AsmetaValidator {
 
-    /** A problem found by the parser. Line and column are 1-based, as the parser reports them. */
-    public record Problem(int line, int column, String message) {}
+    /**
+     * A problem found by the parser. Line and column are 1-based, as the parser reports them.
+     * related is null unless the error is inside an imported module.
+     */
+    public record Problem(int line, int column, String message, Related related) {}
+
+    /** Where, inside an imported module, the error really is. Line and column are 1-based. */
+    public record Related(Path file, int line, int column) {}
 
     /** The result of a parse: its problems and, if there are none, the names it declares. */
     public record Result(List<Problem> problems, List<Symbol> symbols) {
@@ -31,6 +37,8 @@ public final class AsmetaValidator {
     private static final Pattern INTERNAL_OBJECT = Pattern.compile("[\\w.]+Impl@[0-9a-f]+(?:\\s*\\([^)]*\\))*");
     // JavaCC's token echo: Encountered " "endpar" "endpar"" -> the token text is the second quoted part.
     private static final Pattern ENCOUNTERED_TOKEN = Pattern.compile("Encountered \" ?\"?([^\"]*)\"? \"([^\"]*)\"\"");
+    // Import errors name the module file: "File X has errors when importing /path/Lib.asm:...".
+    private static final Pattern IMPORTED_FILE = Pattern.compile("has errors when importing (.+?\\.asm):");
     // Lexical errors give the character code: Encountered: '35' (35),
     private static final Pattern LEXICAL_CHAR = Pattern.compile("Encountered: '(\\d+)' \\(\\d+\\),?");
 
@@ -56,13 +64,20 @@ public final class AsmetaValidator {
     public static Problem toProblem(Throwable e) {
         String raw = Optional.ofNullable(e.getMessage()).orElse(e.getClass().getSimpleName());
         int[] position = position(raw);
-        return new Problem(position[0], position[1], clean(raw));
+        return new Problem(position[0], position[1], clean(raw), related(raw));
     }
 
-    /** JavaCC's own position is the accurate one; the appended one may point at the previous token. */
+    /**
+     * Where to underline the error in the parsed file. In a syntax error of the file itself, JavaCC's
+     * position is the accurate one; the appended one may point at the token before. But when the error
+     * is inside an imported module, JavaCC's position belongs to that module: in the parsed file the
+     * error is the import, which is the appended position.
+     */
     static int[] position(String raw) {
         Matcher javacc = JAVACC_POSITION.matcher(raw);
-        if (javacc.find()) return new int[] { Integer.parseInt(javacc.group(1)), Integer.parseInt(javacc.group(2)) };
+        if (!isImportError(raw) && javacc.find()) {
+            return new int[] { Integer.parseInt(javacc.group(1)), Integer.parseInt(javacc.group(2)) };
+        }
         Matcher appended = APPENDED_POSITION.matcher(raw);
         int[] last = null;
         while (appended.find()) last = new int[] { Integer.parseInt(appended.group(1)), Integer.parseInt(appended.group(2)) };
@@ -77,7 +92,8 @@ public final class AsmetaValidator {
         s = ENCOUNTERED_TOKEN.matcher(s).replaceAll(m -> Matcher.quoteReplacement("Unexpected \"" + m.group(2) + "\""));
         s = LEXICAL_CHAR.matcher(s).replaceAll(m -> Matcher.quoteReplacement(
                 "Unexpected character '" + (char) Integer.parseInt(m.group(1)) + "'"));
-        s = JAVACC_POSITION.matcher(s).replaceAll("");
+        // In an import error, JavaCC's position is in the imported module: keep it in the message.
+        if (!isImportError(raw)) s = JAVACC_POSITION.matcher(s).replaceAll("");
         s = s.replaceFirst("^Error:\\s*", "");
         s = s.replaceAll("\\s+", " ")             // the parser spreads messages over several lines
              .replaceAll("\\[[\\s,]*\\]", "")      // brackets left empty by removed objects
@@ -85,5 +101,19 @@ public final class AsmetaValidator {
              .replaceAll("\\s{2,}", " ")
              .trim();
         return s;
+    }
+
+    /** The module file and JavaCC's position inside it, when the error comes from an import. */
+    static Related related(String raw) {
+        if (!isImportError(raw)) return null;
+        Matcher file = IMPORTED_FILE.matcher(raw);
+        Matcher at = JAVACC_POSITION.matcher(raw);
+        if (!file.find() || !at.find()) return null;   // e.g. "import not found": no file, no position
+        return new Related(Path.of(file.group(1)), Integer.parseInt(at.group(1)), Integer.parseInt(at.group(2)));
+    }
+
+    /** The parser reports errors found in an imported module as "File X has errors when importing ...". */
+    private static boolean isImportError(String raw) {
+        return raw.contains("has errors when importing");
     }
 }

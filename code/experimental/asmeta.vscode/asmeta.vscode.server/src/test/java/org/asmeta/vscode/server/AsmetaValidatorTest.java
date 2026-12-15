@@ -55,4 +55,34 @@ class AsmetaValidatorTest {
             "Error: static function f contains (dynamic) [asmeta.x.AgentDomainImpl@5976e7 (name: Agent)] in its definition Line: 12 column: 3"));
         assertEquals("static function f contains (dynamic) in its definition", p.message());
     }
+
+    @Test
+    void errorInsideAnImportedModuleIsReportedOnTheImportLine() throws Exception {
+        // ImportsBroken.asm, line 3: "import sub/BrokenLib"; BrokenLib.asm has a stray endpar at line 9, column 3.
+        List<Problem> problems = AsmetaValidator.validate(model("ImportsBroken")).problems();
+        assertEquals(1, problems.size());
+        Problem p = problems.get(0);
+        assertEquals(3, p.line(), "line of the import, not of the error inside the module");
+        assertEquals(8, p.column());
+        assertTrue(p.message().contains("BrokenLib"), p.message());
+        assertTrue(p.message().contains("at line 9, column 3"), "the position inside the module stays in the message");
+
+        // The diagnostic also links to the error inside the module.
+        assertNotNull(p.related());
+        assertEquals("BrokenLib.asm", p.related().file().getFileName().toString());
+        assertEquals(9, p.related().line());
+        assertEquals(3, p.related().column());
+    }
+
+    @Test
+    void missingImportHasNoRelatedLocation() throws Exception {
+        // "import not found": there is no module file to link to.
+        Problem p = AsmetaValidator.validate(model("BadImport")).problems().get(0);
+        assertNull(p.related());
+    }
+
+    @Test
+    void errorInTheFileItselfHasNoRelatedLocation() throws Exception {
+        assertNull(AsmetaValidator.validate(model("Syntax")).problems().get(0).related());
+    }
 }

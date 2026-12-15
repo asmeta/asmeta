@@ -14,6 +14,7 @@ import java.util.concurrent.Executors;
 
 import org.asmeta.vscode.server.AsmetaSymbols.Symbol;
 import org.asmeta.vscode.server.AsmetaValidator.Problem;
+import org.asmeta.vscode.server.AsmetaValidator.Related;
 import org.eclipse.lsp4j.CompletionItem;
 import org.eclipse.lsp4j.CompletionItemKind;
 import org.eclipse.lsp4j.CompletionItemLabelDetails;
@@ -27,6 +28,7 @@ import org.eclipse.lsp4j.Location;
 import org.eclipse.lsp4j.LocationLink;
 import org.eclipse.lsp4j.MarkupContent;
 import org.eclipse.lsp4j.MarkupKind;
+import org.eclipse.lsp4j.DiagnosticRelatedInformation;
 import org.eclipse.lsp4j.DiagnosticSeverity;
 import org.eclipse.lsp4j.DidChangeTextDocumentParams;
 import org.eclipse.lsp4j.DidCloseTextDocumentParams;
@@ -220,6 +222,18 @@ public class AsmetaTextDocumentService implements TextDocumentService {
         d.setMessage(problem.message());
         d.setSeverity(DiagnosticSeverity.Error);
         d.setSource("asmeta");
+
+        // An error inside an imported module: link to where it really is, in that module.
+        Related related = problem.related();
+        if (related != null) {
+            Location where = new Location();
+            where.setUri(related.file().toUri().toString());
+            where.setRange(range(related.line() - 1, related.column() - 1, related.column()));
+            DiagnosticRelatedInformation info = new DiagnosticRelatedInformation();
+            info.setLocation(where);
+            info.setMessage("error inside the imported module");
+            d.setRelatedInformation(List.of(info));
+        }
         return d;
     }
 
