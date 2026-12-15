@@ -5,10 +5,15 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import org.asmeta.vscode.server.AsmetaValidator.Problem;
+import org.eclipse.lsp4j.CompletionItem;
+import org.eclipse.lsp4j.CompletionItemKind;
+import org.eclipse.lsp4j.CompletionList;
+import org.eclipse.lsp4j.CompletionParams;
 import org.eclipse.lsp4j.Diagnostic;
 import org.eclipse.lsp4j.DiagnosticSeverity;
 import org.eclipse.lsp4j.DidChangeTextDocumentParams;
@@ -18,6 +23,7 @@ import org.eclipse.lsp4j.DidSaveTextDocumentParams;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.PublishDiagnosticsParams;
 import org.eclipse.lsp4j.Range;
+import org.eclipse.lsp4j.jsonrpc.messages.Either;
 import org.eclipse.lsp4j.services.LanguageClient;
 import org.eclipse.lsp4j.services.TextDocumentService;
 
@@ -27,6 +33,11 @@ public class AsmetaTextDocumentService implements TextDocumentService {
     // One thread: requests are handled in order, never two parses at once.
     private final ExecutorService queue = Executors.newSingleThreadExecutor();
     private LanguageClient client;
+
+    // Built once: the keyword list only changes when the parser does.
+    private static final List<CompletionItem> KEYWORD_ITEMS = AsmetaKeywords.fromParser().stream()
+            .map(AsmetaTextDocumentService::keywordItem)
+            .toList();
 
     void connect(LanguageClient client) {
         this.client = client;
@@ -49,6 +60,19 @@ public class AsmetaTextDocumentService implements TextDocumentService {
     @Override
     public void didClose(DidCloseTextDocumentParams params) {
         publish(params.getTextDocument().getUri(), List.of());   // clear the closed file's errors
+    }
+
+    @Override
+    public CompletableFuture<Either<List<CompletionItem>, CompletionList>> completion(CompletionParams params) {
+        // VS Code filters the list by what has been typed, so the whole list is sent.
+        return CompletableFuture.completedFuture(Either.forLeft(KEYWORD_ITEMS));
+    }
+
+    private static CompletionItem keywordItem(String keyword) {
+        CompletionItem item = new CompletionItem();
+        item.setLabel(keyword);
+        item.setKind(CompletionItemKind.Keyword);
+        return item;
     }
 
     @Override

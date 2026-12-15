@@ -2,6 +2,7 @@ package org.asmeta.vscode.server;
 
 import java.util.concurrent.CompletableFuture;
 
+import org.eclipse.lsp4j.CompletionOptions;
 import org.eclipse.lsp4j.DidChangeConfigurationParams;
 import org.eclipse.lsp4j.DidChangeWatchedFilesParams;
 import org.eclipse.lsp4j.InitializeParams;
@@ -36,6 +37,7 @@ public class AsmetaLanguageServer implements LanguageServer, LanguageClientAware
 
         ServerCapabilities capabilities = new ServerCapabilities();
         capabilities.setTextDocumentSync(sync);
+        capabilities.setCompletionProvider(new CompletionOptions());   // suggestions while typing
 
         InitializeResult result = new InitializeResult();
         result.setCapabilities(capabilities);
