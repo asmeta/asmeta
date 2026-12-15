@@ -35,6 +35,8 @@ public final class AsmetaSymbols {
     private AsmetaSymbols() {}
 
     public static List<Symbol> from(AsmCollection model, Path mainFile) {
+        // An empty file (or one with only comments) parses to no module at all: nothing is declared.
+        if (!model.iterator().hasNext()) return List.of();
         List<Symbol> symbols = new ArrayList<>();
         String main = model.getMain().getName();
         Map<String, Path> files = moduleFiles(model, mainFile);

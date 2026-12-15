@@ -2,11 +2,13 @@ package org.asmeta.vscode.server;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
 import org.asmeta.vscode.server.AsmetaValidator.Problem;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -19,6 +21,13 @@ class AsmetaValidatorTest {
     @Test
     void validModelHasNoProblems() throws Exception {
         assertEquals(List.of(), AsmetaValidator.validate(model("Valid")).problems());
+    }
+
+    @Test
+    void emptyFileHasNoProblems(@TempDir Path dir) throws Exception {
+        // The parser accepts a file with no module; reading its names must not fail.
+        Path empty = Files.writeString(dir.resolve("Empty.asm"), "");
+        assertEquals(List.of(), AsmetaValidator.validate(empty).problems());
     }
 
     // One file per kind of error, with the position and a fragment of the expected message.
