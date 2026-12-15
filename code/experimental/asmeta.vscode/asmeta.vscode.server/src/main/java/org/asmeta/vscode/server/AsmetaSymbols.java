@@ -78,6 +78,8 @@ public final class AsmetaSymbols {
     /**
      * The file of each module in the model. Import paths ("../STDL/StandardLibrary") are relative
      * to the folder of the module that imports them, so they are resolved from the main file outwards.
+     * Like the parser: relative to the importing file's folder, or absolute. The parser's last
+     * fallback (relative to the JVM's working directory) is left out: it is meaningless for the server.
      */
     static Map<String, Path> moduleFiles(AsmCollection model, Path mainFile) {
         Map<String, Path> files = new HashMap<>();

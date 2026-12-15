@@ -22,6 +22,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
     try {
         await client.start();
     } catch (error) {
+        client = undefined;   // it never started: deactivate has nothing to stop
         window.showErrorMessage(
             `AsmetaL: could not start the language server (${error}). ` +
             'Install Java 21 or set "asmetal.java.home" to a JDK folder.');
