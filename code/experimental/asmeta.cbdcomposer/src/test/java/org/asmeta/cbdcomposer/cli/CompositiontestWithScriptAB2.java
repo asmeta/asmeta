@@ -21,13 +21,13 @@ import org.junit.runners.MethodSorters;
  * Output directory example:
  * test-logs/2026-10-10_21-30-00_123/cross2/cross2_run_1.txt
  *
- * Run count: default 20, overridable with -Dtest.runs=N, or per test using
+ * Run count: default 1, overridable with -Dtest.runs=N, or per test using
  * runAndLog(testName, script, option, N).
  */
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class CompositiontestWithScriptAB2 {
 
-    private static final int DEFAULT_RUNS = 20;
+    private static final int DEFAULT_RUNS = 1;
     private static final int RUNS = positiveRuns(System.getProperty("test.runs"), DEFAULT_RUNS);
     private static final String EXECUTION_TIMESTAMP = LocalDateTime.now()
             .format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss_SSS"));

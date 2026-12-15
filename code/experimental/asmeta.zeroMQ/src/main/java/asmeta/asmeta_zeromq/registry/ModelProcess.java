@@ -42,6 +42,7 @@ public class ModelProcess {
             }
 
 
+            modelConfig.setProperty("composition_config", configPath);
             // Instantiate and run
             ZeroMQWA model = new ZeroMQWA(modelConfig, modelName);
             model.run();
@@ -49,6 +50,7 @@ public class ModelProcess {
         } catch (Exception e) {
             System.err.println("[ModelProcess] FATAL error in model " + modelName + ": " + e.getMessage());
             e.printStackTrace();
+            System.exit(2);
         }
     }
 }
