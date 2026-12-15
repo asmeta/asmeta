@@ -41,12 +41,14 @@ import asmeta.transitionrules.basictransitionrules.Rule;
 // INVAR cond(varforchoose_$d_0)
 //
 public class ChooseRuleINVARFlattener extends RuleFlattener {
-	
+
+	// if there is ifnone, ignore - not sure how to translate the ifnone
+	// it does not preserve the semantics 
 	public static boolean ignoreIfNone = true;
 
+	// if true then add the invrant stating that the variable choose cannot be undef
 	static public boolean addInvariantforNotUndef = true;
 
-	
 	static Logger logger = Logger.getLogger(ChooseRuleINVARFlattener.class);
 
 	private int chooseCounter = 0;
