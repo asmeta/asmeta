@@ -84,10 +84,14 @@ public class AsmetaTextDocumentService implements TextDocumentService {
 
     @Override
     public void didClose(DidCloseTextDocumentParams params) {
-        Path file = path(params.getTextDocument().getUri());
+        String uri = params.getTextDocument().getUri();
+        Path file = path(uri);
         if (file != null) openTexts.remove(file);
-        symbols.remove(params.getTextDocument().getUri());
-        publish(params.getTextDocument().getUri(), List.of());   // clear the closed file's errors
+        // Through the queue, so it runs after any validation of this file still pending.
+        queue.submit(() -> {
+            symbols.remove(uri);
+            publish(uri, List.of());   // clear the closed file's errors
+        });
     }
 
     @Override
