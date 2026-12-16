@@ -7,7 +7,7 @@
 		<plugins>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.14.1</version>
+				<version>3.15.0</version>
 				<configuration>
 					<source>21</source>
 					<target>21</target>
@@ -35,6 +35,9 @@
 	<modules>
 		<module>asmetal2cpp.codegen</module>
 		<module>asmetal2cpp.cli</module>
+		<!--TODO: add the following modules when all tests pass -->
+		<!--<module>asmetal2cpp.boostunit</module>-->
+		<!--<module>asmetal2cpp.hardware</module>-->
 	</modules>
 	<parent>
 		<groupId>asmeta</groupId>

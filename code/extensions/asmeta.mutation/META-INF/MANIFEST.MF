@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Asmeta Mutation
+Bundle-SymbolicName: asmeta.mutation;singleton:=true
+Bundle-Version: 26.07
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Automatic-Module-Name: asmeta.mutation
+Export-Package: asmeta.mutation,
+ asmeta.mutation.operators
+Require-Bundle: org.eclipse.emf.ecore,
+ asmeta.emf,
+ asmeta.parser,
+ asmeta.simulator
