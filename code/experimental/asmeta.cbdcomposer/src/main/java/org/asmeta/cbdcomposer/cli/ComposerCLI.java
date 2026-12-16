@@ -5,7 +5,6 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.asmeta.cbdcomposer.CBDException;
 import org.asmeta.cbdcomposer.CompositionException;
 import org.asmeta.cbdcomposer.parser.Parser;
 import org.asmeta.cbdcomposer.compositions.Composition;
@@ -61,8 +60,7 @@ public class ComposerCLI {
 						System.out.println(compositions.toString());
 						continue;
 					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
+						throw new IllegalArgumentException("Invalid setup for " + alias + " in " + filePath, e);
 
 					}
 
@@ -91,8 +89,7 @@ public class ComposerCLI {
 					Composition comp = compositions.get(alias);
 
 					if (comp == null) {
-						System.err.println("Composition not found for alias: " + alias);
-						continue;
+						throw new IllegalArgumentException("Unknown alias " + alias + " in " + filePath);
 					}
 
 					try {
@@ -107,17 +104,13 @@ public class ComposerCLI {
 						}
 						System.out.println("AFTER EVAL" + comp.toString());
 					} catch (CompositionException e) {
-						System.err.println("Error in composition " + alias + ": " + e.getMessage());
-						System.out.println(comp.toString());
-						if (e instanceof CBDException)
-							System.err.println("Composition script interrupted due to contract violation.");
-						break;
+						throw new IllegalStateException("Composition " + alias + " failed in " + filePath, e);
 					}
 				}
 			}
 
 		} catch (IOException e) {
-			System.err.println("Error reading file: " + e.getMessage());
+			throw new UncheckedIOException("Cannot read composition script: " + filePath, e);
 		} finally {
 			System.out.printf(Locale.US, "[ASMETACOMP] Total steps execution time: %.4f ms%n", cumulativeStepNanos / 1_000_000.0);
 			System.out.printf(Locale.US, "[ASMETACOMP] Total CLI execution time (including setup): %.4f ms%n", (System.nanoTime() - totalStartNanos) / 1_000_000.0);

@@ -386,10 +386,11 @@ public class ZeroMQWA {
                         safeOutput = new HashMap<>(result.getOutvalues());
                     }
                     output.publish(step, safeOutput, step == env.count());
+                    long endEpochNs = eq2EpochNanos();
                     long duration = System.nanoTime() - start;
                     logger.info("[CHOREOGRAPHED] [{}] Step {}: {} ms", sectionPrefix, step, duration / 1e6);
                     logger.info("[EQ2_CHOR_STEP] model={} localStep={} startEpochNs={} endEpochNs={} durationNs={}",
-                            sectionPrefix, step, startEpoch, eq2EpochNanos(), duration);
+                            sectionPrefix, step, startEpoch, endEpochNs, duration);
                 }
             }
             if (step != env.count()) throw new IllegalStateException("Unexpected end after step " + step);
