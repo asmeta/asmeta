@@ -16,6 +16,8 @@ import java.util.concurrent.TimeUnit;
 import org.eclipse.lsp4j.CompletionItem;
 import org.eclipse.lsp4j.CompletionParams;
 import org.eclipse.lsp4j.DefinitionParams;
+import org.eclipse.lsp4j.Diagnostic;
+import org.eclipse.lsp4j.DiagnosticRelatedInformation;
 import org.eclipse.lsp4j.DidChangeTextDocumentParams;
 import org.eclipse.lsp4j.DidCloseTextDocumentParams;
 import org.eclipse.lsp4j.DidOpenTextDocumentParams;
@@ -27,6 +29,7 @@ import org.eclipse.lsp4j.MessageActionItem;
 import org.eclipse.lsp4j.MessageParams;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.PublishDiagnosticsParams;
+import org.eclipse.lsp4j.Range;
 import org.eclipse.lsp4j.ShowMessageRequestParams;
 import org.eclipse.lsp4j.TextDocumentContentChangeEvent;
 import org.eclipse.lsp4j.TextDocumentIdentifier;
@@ -36,6 +39,7 @@ import org.eclipse.lsp4j.services.LanguageClient;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class AsmetaTextDocumentServiceTest {
 
@@ -124,6 +128,39 @@ class AsmetaTextDocumentServiceTest {
         service.didSave(new DidSaveTextDocumentParams(id(valid)));
         Set<String> revalidated = Set.of(client.next().getUri(), client.next().getUri());
         assertEquals(Set.of(uri(valid), uri(syntax)), revalidated);
+    }
+
+    @Test
+    void diagnosticUnderlinesTheImportAndLinksToTheModule() throws Exception {
+        // ImportsBroken.asm, line 3: "import sub/BrokenLib"; BrokenLib.asm has a stray endpar at 9:3.
+        open(model("ImportsBroken"));
+        Diagnostic d = client.next().getDiagnostics().get(0);
+        assertEquals(new Range(new Position(2, 7), new Position(2, 20)), d.getRange());   // the whole "sub/BrokenLib"
+        DiagnosticRelatedInformation related = d.getRelatedInformation().get(0);
+        assertTrue(related.getLocation().getUri().endsWith("sub/BrokenLib.asm"), related.getLocation().getUri());
+        assertEquals(new Position(8, 2), related.getLocation().getRange().getStart());     // 9:3, counted from 0
+    }
+
+    @Test
+    void namesOfTheLastValidVersionStayWhileTheFileHasErrors(@TempDir Path dir) throws Exception {
+        // Line 4 (from 0): "\tmain rule r_main = n := 1", with n at character 20.
+        String valid = "asm Keep\nsignature:\n\tcontrolled n: Integer\ndefinitions:\n\tmain rule r_main = n := 1\n";
+        Path file = Files.writeString(dir.resolve("Keep.asm"), valid);
+        service.didOpen(new DidOpenTextDocumentParams(new TextDocumentItem(uri(file), "asmetal", 1, valid)));
+        assertEquals(List.of(), client.next().getDiagnostics());
+
+        // The user adds a syntax error and saves.
+        String broken = valid + "\tendpar\n";
+        Files.writeString(file, broken);
+        service.didChange(new DidChangeTextDocumentParams(new VersionedTextDocumentIdentifier(uri(file), 2),
+                List.of(new TextDocumentContentChangeEvent(broken))));
+        service.didSave(new DidSaveTextDocumentParams(id(file)));
+        assertEquals(1, client.next().getDiagnostics().size());
+
+        // Hover and completion still know n, from the version before the error.
+        assertTrue(hoverAt(file, 4, 20).contains("controlled n: Integer"));
+        List<CompletionItem> items = service.completion(new CompletionParams(id(file), new Position(4, 20))).get().getLeft();
+        assertTrue(items.stream().anyMatch(item -> item.getLabel().equals("n")));
     }
 
     private static Path model(String name) throws Exception {
