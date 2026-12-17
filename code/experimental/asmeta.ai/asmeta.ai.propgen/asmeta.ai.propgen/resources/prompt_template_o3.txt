@@ -1,0 +1,12 @@
+Consider the following ASMETA model:
+MODEL_PLACEHOLDER
+
+Consider the following property defined over the ASMETA model:
+TL_PROPERTY_PLACEHOLDER
+
+Explain the meaning of the given property with respect to the ASMETA model.
+
+Requirements:
+* Provide only a brief natural language explanation of what the property expresses.
+* Do not include any additional text, commentary, or formatting.
+* Do not explain whether the property holds or fails.
