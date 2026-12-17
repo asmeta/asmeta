@@ -173,8 +173,8 @@ const escape = (s) => s.replace(/[\\^$.*+?()[\]{}|\-\/]/g, '\\$&');
 
 function translate(body, privateDefs) {
   let p = 0;
-  const src = body.replace(/\/\/[^\n]*/g, '');
-  const ws = () => { while (/\s/.test(src[p] ?? '')) p++; };
+  const src = body.replace(/\/\/[^\n]*/g, ''); 
+  const ws = () => { while (/\s/.test(src[p] ?? '')) p++; }; //jumps whitespaces
   const readStr = () => {
     const start = p; p = skipString(src, p);
     return JSON.parse(src.slice(start, p));   // handles \n, \\ etc. as Java does
@@ -342,38 +342,60 @@ const start = '(?<![A-Za-z0-9_$])';
 const end = '(?![A-Za-z0-9_])';
 
 function buildPatterns(tokens, stateRegex, operatorWords) {
-  const patterns = [];
+  return [
+    ...stateSwitchPatterns(tokens, stateRegex),   // "asm Name" first: Name is not an enum constant
+    ...keywordPatterns(tokens),
+    ...operatorPatterns(tokens, operatorWords),   // ":=" before "=", longest symbols first
+    ...identifierPatterns(tokens),                // .jj order, a call before its plain rule
+  ];
+}
 
-  // Keyword + the token read in the state it switches to. These come first, so that
-  // "asm ATM3" is read as one unit and ATM3 is not taken for an enum constant.
-  const switchGroups = new Map();  // "state|scope" -> words
+// Keyword + the token read in the state it switches to, so that "asm ATM3" is read as
+// one unit and ATM3 is not taken for an enum constant. One rule per (state, scope) pair.
+function stateSwitchPatterns(tokens, stateRegex) {
+  // A Map cannot use a pair as a key, so the pair is joined into one string: "state|scope".
+  const groups = new Map();  // "state|scope" -> words
   for (const { word, state } of tokens.stateSwitches) {
     const key = `${state}|${tokens.keywordScope.get(word)}`;
-    if (!switchGroups.has(key)) switchGroups.set(key, []);
-    switchGroups.get(key).push(word);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(word);
   }
-  for (const [key, words] of switchGroups) {
+  const patterns = [];
+  for (const [key, words] of groups) {
     const [state, scope] = key.split('|');
     patterns.push({
       match: `${start}(${words.sort().join('|')})${end}\\s+(${stateRegex[state]})`,
       captures: { 1: { name: `${scope}.asmetal` }, 2: { name: `${STATE_SCOPES[state]}.asmetal` } },
     });
   }
+  return patterns;
+}
 
+// One rule per keyword scope.
+function keywordPatterns(tokens) {
+  const patterns = [];
   for (const [scope, words] of tokens.keywords) {
     patterns.push({ name: `${scope}.asmetal`, match: `${start}(?:${[...words].sort().join('|')})${end}` });
   }
-  patterns.push({ name: 'keyword.operator.expression.asmetal', match: `${start}(?:${[...operatorWords].sort().join('|')})${end}` });
+  return patterns;
+}
 
-  // Before the other operators, so "=" does not take the second half of ":=".
-  patterns.push({ name: 'keyword.operator.assignment.asmetal', match: escape(ASSIGNMENT) });
-  // Longest symbols first, so "<=" is not read as "<" followed by "=".
+// Named operators, then ":=" before the other operators, so "=" does not take the second
+// half of ":=". Symbols longest first, so "<=" is not read as "<" followed by "=".
+function operatorPatterns(tokens, operatorWords) {
   const sortedSymbols = [...tokens.symbols].sort((a, b) => b.length - a.length).map(escape);
-  patterns.push({ name: 'keyword.operator.asmetal', match: `(?:${sortedSymbols.join('|')})` });
+  return [
+    { name: 'keyword.operator.expression.asmetal', match: `${start}(?:${[...operatorWords].sort().join('|')})${end}` },
+    { name: 'keyword.operator.assignment.asmetal', match: escape(ASSIGNMENT) },
+    { name: 'keyword.operator.asmetal', match: `(?:${sortedSymbols.join('|')})` },
+  ];
+}
 
-  // Identifiers in .jj declaration order: on a length tie JavaCC picks the one
-  // declared first; "end" forces a whole word (the lexer takes the longest match).
-  // A call rule (name followed by "(") comes right before the plain rule of the same token.
+// Identifiers in .jj declaration order: on a length tie JavaCC picks the one declared
+// first; "end" forces a whole word (the lexer takes the longest match). A call rule
+// (name followed by "(") comes right before the plain rule of the same token.
+function identifierPatterns(tokens) {
+  const patterns = [];
   for (const id of tokens.identifiers) {
     if (CALL_SCOPES[id.name]) {
       patterns.push({ name: `${CALL_SCOPES[id.name]}.asmetal`, match: `${start}(?:${id.regex})${end}(?=\\s*\\()` });
