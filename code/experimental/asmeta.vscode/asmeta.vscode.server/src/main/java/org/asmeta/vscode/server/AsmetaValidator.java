@@ -111,6 +111,8 @@ public final class AsmetaValidator {
         // The other two echoes of JavaCC: the end of the file, and a token with no text.
         s = s.replace("Encountered \"<EOF>\"", "Unexpected end of file");
         s = s.replace("Encountered \"\"", "Unexpected token");
+        // A string or char literal still open at the end of the file.
+        s = s.replaceAll("Encountered: <EOF> after prefix \"(?:[^\"\\\\]|\\\\.)*\"", "Unexpected end of file inside a string or character literal");
         s = LEXICAL_CHAR.matcher(s).replaceAll(m -> Matcher.quoteReplacement(
                 "Unexpected character '" + (char) Integer.parseInt(m.group(1)) + "'"));
         // In an import error, JavaCC's position is in the imported module: keep it in the message.

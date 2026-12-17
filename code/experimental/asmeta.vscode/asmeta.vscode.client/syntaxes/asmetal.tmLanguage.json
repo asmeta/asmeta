@@ -39,7 +39,7 @@
         },
         {
           "name": "constant.numeric.complex.asmetal",
-          "match": "\\b\\d+(?:\\.\\d+)?[+-]i(?:\\d+(?:\\.\\d+)?)?\\b|\\bi\\d+(?:\\.\\d+)?\\b"
+          "match": "\\b\\d+(?:\\.\\d+)?[+-]?i(?:\\d+(?:\\.\\d+)?)?\\b|\\bi\\d+(?:\\.\\d+)?\\b"
         },
         {
           "name": "constant.numeric.real.asmetal",

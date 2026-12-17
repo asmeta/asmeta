@@ -2,6 +2,7 @@ package org.asmeta.vscode.server;
 
 import java.io.IOException;
 import java.net.URI;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -172,6 +173,10 @@ public class AsmetaTextDocumentService implements TextDocumentService {
         enqueue(() -> {
             Path file = path(uri);
             if (file == null) return;   // not a file on disk: nothing for the parser to read
+            if (!Files.exists(file)) {   // deleted while open: nothing to validate, and no stale errors
+                publish(uri, List.of());
+                return;
+            }
             AsmetaValidator.Result result = AsmetaValidator.validate(file);
             if (result.ok()) {
                 symbols.put(uri, result.symbols());

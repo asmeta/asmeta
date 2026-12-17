@@ -73,6 +73,14 @@ class AsmetaValidatorTest {
     }
 
     @Test
+    void unclosedStringIsReportedInWords() {
+        // A file ending with: function s = "abc
+        Problem p = AsmetaValidator.toProblem(new RuntimeException(
+            "Lexical error at line 6, column 0.  Encountered: <EOF> after prefix \"\\\"abc\\n\""));
+        assertEquals("Lexical error. Unexpected end of file inside a string or character literal", p.message());
+    }
+
+    @Test
     void errorInsideAnImportedModuleIsReportedOnTheImportLine() throws Exception {
         // ImportsBroken.asm, line 3: "import sub/BrokenLib"; BrokenLib.asm has a stray endpar at line 9, column 3.
         List<Problem> problems = AsmetaValidator.validate(model("ImportsBroken")).problems();

@@ -86,6 +86,10 @@ valid ones.
   stream at the end of the file, so this only shows when an imported module has a syntax error:
   the parse stops before the end and the file stays open until garbage collection. On Windows,
   such a file cannot be renamed or deleted meanwhile.
+- **A missing file hides its own error.** If the file given to `setUpReadAsm` does not exist (e.g.
+  deleted while open in the editor) and no parse has run yet, the `finally` closes the static
+  `asmParser`, which is still null: the `NullPointerException` replaces the file-not-found error.
+  Checking `asmParser != null` in the `finally` would keep the real one.
 - **Non-UTF-8 models** in `asm_examples` (26 files) may be worth converting.
 
 ## Open questions

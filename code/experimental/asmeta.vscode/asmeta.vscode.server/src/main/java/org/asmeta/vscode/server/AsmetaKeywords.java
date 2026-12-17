@@ -47,7 +47,8 @@ public final class AsmetaKeywords {
      */
     private static List<String> spellings(String name, int kind) {
         List<String> found = new ArrayList<>();
-        for (String candidate : Set.of(name, name.toLowerCase())) {
+        // distinct(): a name already in lower case gives the same candidate twice.
+        for (String candidate : List.of(name, name.toLowerCase()).stream().distinct().toList()) {
             if (reads(candidate, kind) && !reads(candidate + "_", kind)) found.add(candidate);
         }
         return found;
