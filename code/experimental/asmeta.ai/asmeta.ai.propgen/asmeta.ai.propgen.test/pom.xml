@@ -16,6 +16,12 @@
 		</dependency>
 		<dependency>
 			<groupId>asmeta</groupId>
+			<artifactId>asmeta.smv</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>asmeta</groupId>
 			<artifactId>asmeta.parser</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>

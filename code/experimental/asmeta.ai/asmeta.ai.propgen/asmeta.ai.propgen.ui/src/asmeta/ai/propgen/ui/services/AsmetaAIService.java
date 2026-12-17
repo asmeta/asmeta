@@ -40,8 +40,9 @@ public class AsmetaAIService {
 		LlmClient llmClient = llmClientFactory.create(settings);
 		String asmPath = asmFile.getAbsolutePath();
 		String input = selectedText == null ? "" : selectedText.trim();
+		// Delete comments from the asm before sending it to the LLM
 		AsmetaAIOperationRequest request = new AsmetaAIOperationRequest(asmPath, input, settings.getPropertyType(),
-				settings.getNumberOfProperties(), false, settings.getMaxRetries(), listener);
+				settings.getNumberOfProperties(), true, settings.getMaxRetries(), listener);
 		return createOperation(requestType, llmClient).execute(request);
 	}
 
