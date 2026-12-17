@@ -5,7 +5,7 @@ Language support for [AsmetaL](https://asmeta.github.io/), the language of the A
 ## Features
 
 - **Syntax highlighting.** Keywords, operators and identifier kinds (domains, enum constants, rules, invariants) are generated from the ASMETA reference grammar (`ASMParser.jj`), so they follow the language as it evolves.
-- **Error checking.** Files are checked by the official ASMETA parser; errors are underlined in the editor and listed in the Problems panel. An error inside an imported module is shown on the `import` line, with a link to where it is in that module.
+- **Error checking.** Files are checked by the official ASMETA parser; errors are underlined in the editor and listed in the Problems panel. An error inside an imported module is shown on the `import` line; for syntax errors, a link leads to where it is in that module.
 - **Completion.** Keywords, plus the domains, functions, rules and enum constants declared in the file and in the modules it imports.
 - **Hover.** The declaration of the name under the mouse, and the module it comes from.
 - **Go to definition.** Ctrl+click on a name opens its declaration, also inside imported modules such as the StandardLibrary.
