@@ -1,0 +1,73 @@
+{
+  "name": "asmeta-vscode",
+  "displayName": "AsmetaL",
+  "description": "AsmetaL language support for ASMETA",
+  "version": "0.0.1",
+  "publisher": "asmeta",
+  "license": "EPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asmeta/asmeta",
+    "directory": "code/experimental/asmeta.vscode/asmeta.vscode.client"
+  },
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "asmetal",
+        "aliases": [
+          "AsmetaL",
+          "asmetal"
+        ],
+        "extensions": [
+          ".asm"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "asmetal",
+        "scopeName": "source.asmetal",
+        "path": "./syntaxes/asmetal.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.asmetal.generated",
+        "path": "./syntaxes/asmetal.generated.json"
+      }
+    ],
+    "configuration": {
+      "title": "AsmetaL",
+      "properties": {
+        "asmetal.java.home": {
+          "type": "string",
+          "default": "",
+          "description": "Folder of the JDK used to run the AsmetaL language server (Java 21 or later). If empty, JAVA_HOME and then the java on the PATH are used."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run generate && npm run compile && npm run build-server && npm run copy-server",
+    "generate": "node scripts/generate-grammar.mjs",
+    "compile": "tsc -p .",
+    "build-server": "mvn -q -f ../asmeta.vscode.server/pom.xml package",
+    "copy-server": "node scripts/copy-server.mjs",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "~1.91.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "~5.9.3"
+  }
+}
