@@ -12,10 +12,10 @@ description is in [asmeta.vscode.client/README.md](asmeta.vscode.client/README.m
 ## How it works
 
 - **Highlighting** is a TextMate grammar. Its keywords, operators and identifier kinds are generated
-  from `ASMParser.jj` by `scripts/generate-grammar.mjs`, so they follow the grammar. A new keyword
-  section or identifier kind that the script cannot classify makes it fail instead of being
-  silently ignored. Literals (numbers, strings, chars) and comments are written by hand in
-  `syntaxes/asmetal.tmLanguage.json`.
+  from `ASMParser.jj` by `scripts/generate-grammar.mjs`, so they follow the grammar. Literals
+  (numbers, strings, chars) and comments are written by hand in `syntaxes/asmetal.tmLanguage.json`,
+  and the script lists those tokens: any other token it cannot classify makes it fail instead of
+  being silently ignored.
   The section comments of the TOKEN blocks (`//for rules`, `/* INFIX OPERATORS */`...) are read
   by the script to choose the color of each keyword: renaming or removing one makes it fail with
   a message saying which.

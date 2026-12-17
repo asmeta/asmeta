@@ -44,6 +44,9 @@ const OVERRIDES = {
 // Word tokens that are not keywords ("i" is the imaginary part of complex numbers).
 const IGNORED = new Set(['i']);
 
+// Tokens colored by the hand-written grammar (asmetal.tmLanguage.json), not by this script.
+const HAND_WRITTEN = new Set(['NUMBER', 'NATNUMBER', 'REAL_NUMBER', 'COMPLEX_NUMBER', 'CHAR_LITERAL', 'STRING_LITERAL']);
+
 // Section holding the symbolic operators.
 const OPERATOR_SECTION = 'infix operators';
 
@@ -264,6 +267,9 @@ function classify(decls, privateDefs, errors) {
     if (wordOnly.test(d.body)) addKeywords(d, tokens, errors);
     else if (d.section === OPERATOR_SECTION && symbolOnly.test(d.body)) tokens.symbols.add(JSON.parse(d.body.trim()));
     else if (d.name.startsWith('ID_')) addIdentifier(d, tokens, privateDefs, errors);
+    else if (!HAND_WRITTEN.has(d.name)) {
+      errors.push(`line ${d.line}: token ${d.name} is not a keyword, an operator or an identifier, and the hand-written grammar does not cover it`);
+    }
   }
   return tokens;
 }
