@@ -16,9 +16,18 @@ class AsmetaKeywordsTest {
     }
 
     @Test
+    void containsBothSpellingsOfTokensWithSeveral() {
+        // < CTLSPEC : "CTLSPEC" | "ctlspec" > is listed by the parser only as <CTLSPEC>.
+        assertTrue(keywords.containsAll(List.of("CTLSPEC", "ctlspec", "INVAR", "invar")));
+    }
+
+    @Test
     void leavesOutSymbolsPatternsAndTheImaginaryUnit() {
         assertFalse(keywords.contains(":="));          // symbol
         assertFalse(keywords.contains("<ID_DOMAIN>")); // pattern
+        assertFalse(keywords.contains("ID_ENUM"));     // a pattern whose name it also matches
+        assertFalse(keywords.contains("id_function")); // idem
+        assertFalse(keywords.contains("EOF"));
         assertFalse(keywords.contains("i"));           // part of complex numbers
     }
 }

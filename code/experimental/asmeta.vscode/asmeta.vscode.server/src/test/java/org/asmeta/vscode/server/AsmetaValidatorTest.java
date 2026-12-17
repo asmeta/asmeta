@@ -84,14 +84,11 @@ class AsmetaValidatorTest {
     }
 
     @Test
-    void errorDeepInAChainOfImportsLinksToTheModuleWhereItIs(@TempDir Path dir) throws Exception {
-        // Main imports lib/A, A imports B, and B has a stray endpar at line 6, column 2.
-        Path main = dir.resolve("Main.asm");
-        Files.createDirectories(dir.resolve("lib"));
-        Files.writeString(main, "asm Main\nimport lib/A\nsignature:\ndefinitions:\n\tmain rule r_main = skip\n");
-        Files.writeString(dir.resolve("lib/A.asm"), "module A\nimport B\nexport *\nsignature:\ndefinitions:\n");
-        Files.writeString(dir.resolve("lib/B.asm"), "module B\nexport *\nsignature:\ndefinitions:\n\trule r_x = skip\n\tendpar\n");
-
+    void errorDeepInAChainOfImportsLinksToTheModuleWhereItIs() throws Exception {
+        // chain/Main.asm imports lib/A, A imports B, and B has a stray endpar at line 6, column 2.
+        // Files in resources, not in a @TempDir: the parser leaves B.asm open after the error,
+        // and Windows cannot delete an open file.
+        Path main = model("chain/Main");
         Problem p = AsmetaValidator.validate(main).problems().get(0);
         assertEquals(2, p.line(), "the import of A in Main");
         assertTrue(p.message().startsWith("Error in imported module B.asm:"), p.message());
