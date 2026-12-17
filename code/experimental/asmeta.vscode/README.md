@@ -31,7 +31,7 @@ description is in [asmeta.vscode.client/README.md](asmeta.vscode.client/README.m
    - `mvn -N install` at the repository root (the `asmeta.all` parent POM, outside the `code/core` build);
    - `mvn -pl asmeta.parser/asmeta.parser -am -DskipTests install` in `code/core`.
 2. Run `npm install` in `asmeta.vscode.client`, then open that folder in VS Code and press F5.
-   The first run builds the server.
+   F5 builds the server when its sources changed.
 3. Server tests: `mvn test` in `asmeta.vscode.server`.
 
 ## Checked against asm_examples
