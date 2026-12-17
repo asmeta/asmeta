@@ -19,6 +19,7 @@ import asmeta.definitions.domains.Domain;
 import asmeta.definitions.domains.EnumTd;
 import asmeta.structure.Asm;
 import asmeta.structure.ImportClause;
+import asmeta.transitionrules.turbotransitionrules.TurboDeclaration;
 
 /**
  * The names declared in a parsed model and in the modules it imports, as plain data.
@@ -134,11 +135,13 @@ public final class AsmetaSymbols {
         return kind + " " + f.getName() + ": " + domain + f.getCodomain().getName();
     }
 
-    /** "rule r_move($a in Agent)". */
+    /** "rule r_move($a in Agent)", or "turbo rule ..." for a turbo rule. */
     static String ruleSignature(RuleDeclaration rule) {
         String params = rule.getVariable().stream()
                 .map(v -> v.getName() + " in " + v.getDomain().getName())
                 .collect(Collectors.joining(", "));
-        return "rule " + rule.getName() + (params.isEmpty() ? "" : "(" + params + ")");
+        // "rule r_x" and "macro rule r_x" are the same (a MacroDeclaration); a turbo rule is another kind.
+        String keyword = rule instanceof TurboDeclaration ? "turbo rule" : "rule";
+        return keyword + " " + rule.getName() + (params.isEmpty() ? "" : "(" + params + ")");
     }
 }

@@ -52,6 +52,16 @@ class AsmetaSymbolsTest {
     }
 
     @Test
+    void turboRulesAreShownAsTurbo(@TempDir Path dir) throws Exception {
+        // "rule r_x" and "macro rule r_x" are the same kind of rule; a turbo rule is another.
+        Path file = Files.writeString(dir.resolve("Turbo.asm"), "asm Turbo\nsignature:\n\tcontrolled n: Integer\n"
+                + "definitions:\n\tturbo rule r_reset = skip\n\tmain rule r_main = skip\n");
+        List<Symbol> symbols = AsmetaValidator.validate(file).symbols();
+        assertEquals("turbo rule r_reset", find(symbols, "r_reset").detail());
+        assertEquals("rule r_main", find(symbols, "r_main").detail());
+    }
+
+    @Test
     void namesFromTheStandardLibrary() throws Exception {
         List<Symbol> symbols = symbolsOf("Valid");
         Symbol and = find(symbols, "and");
