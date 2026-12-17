@@ -32,13 +32,13 @@ Language support for [AsmetaL](https://asmeta.github.io/), the language of the A
 
 | Setting | Description |
 | --- | --- |
-| `asmetal.java.home` | Folder of the JDK used to run the language server. If empty, `JAVA_HOME` and then the `java` on the `PATH` are used. |
+| `asmetal.java.home` | Folder of the JDK used to run the language server. If empty, `JAVA_HOME` and then the `java` on the `PATH` are used. After changing it, reload the window (**Developer: Reload Window**). |
 
 ## Development
 
 The extension has two parts: this folder (the VS Code client, TypeScript) and `../asmeta.vscode.server` (the language server, Java and Maven, which uses the ASMETA parser).
 
-- **Run:** open this folder in VS Code and press F5. On the first run the server is built with Maven; after changing the server, run `npm run build-server`.
+- **Run:** run `npm install` once, then open this folder in VS Code and press F5. On the first run the server is built with Maven; after changing the server, run `npm run build-server`.
 - **Test the server:** `mvn test` in `../asmeta.vscode.server`.
 - **Grammar:** `syntaxes/asmetal.generated.json` is generated from `ASMParser.jj` by `npm run generate`, which F5 and packaging run automatically. Commit it with any change to the `.jj`.
 - **Package:** `npm run package` builds the `.vsix`.

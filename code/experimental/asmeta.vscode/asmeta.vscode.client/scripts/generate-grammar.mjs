@@ -173,8 +173,8 @@ const escape = (s) => s.replace(/[\\^$.*+?()[\]{}|\-\/]/g, '\\$&');
 
 function translate(body, privateDefs) {
   let p = 0;
-  const src = body.replace(/\/\/[^\n]*/g, ''); 
-  const ws = () => { while (/\s/.test(src[p] ?? '')) p++; }; //jumps whitespaces
+  const src = body.replace(/\/\/[^\n]*/g, '');
+  const ws = () => { while (/\s/.test(src[p] ?? '')) p++; };   // skips whitespace
   const readStr = () => {
     const start = p; p = skipString(src, p);
     return JSON.parse(src.slice(start, p));   // handles \n, \\ etc. as Java does

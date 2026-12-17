@@ -69,7 +69,7 @@ public final class AsmetaDeclarations {
         List<Token> tokens = new ArrayList<>();
         try {
             JavaCharStream stream = new JavaCharStream(new StringReader(text));
-            stream.setTabSize(1);   // a tab is one column, as in VS Code
+            stream.setTabSize(1);   // a tab is one column, as in VS Code (also the parser's default; set to be explicit)
             ASMParserTokenManager lexer = new ASMParserTokenManager(stream);
             for (Token t = lexer.getNextToken(); t.kind != ASMParserConstants.EOF; t = lexer.getNextToken()) {
                 tokens.add(t);

@@ -17,6 +17,7 @@
 
   <dependencies>
     <!-- The reference parser, installed in the local repository with
+         mvn -N install  (at the repository root, for the parent POM), then
          mvn -pl asmeta.parser/asmeta.parser -am -DskipTests install  (from code/core) -->
     <dependency>
       <groupId>asmeta</groupId>

@@ -12,8 +12,10 @@ description is in [asmeta.vscode.client/README.md](asmeta.vscode.client/README.m
 ## How it works
 
 - **Highlighting** is a TextMate grammar. Its keywords, operators and identifier kinds are generated
-  from `ASMParser.jj` by `scripts/generate-grammar.mjs`, so they follow the grammar. A new token the
-  script cannot classify makes it fail instead of being silently ignored.
+  from `ASMParser.jj` by `scripts/generate-grammar.mjs`, so they follow the grammar. A new keyword
+  section or identifier kind that the script cannot classify makes it fail instead of being
+  silently ignored. Literals (numbers, strings, chars) and comments are written by hand in
+  `syntaxes/asmetal.tmLanguage.json`.
   The section comments of the TOKEN blocks (`//for rules`, `/* INFIX OPERATORS */`...) are read
   by the script to choose the color of each keyword: renaming or removing one makes it fail with
   a message saying which.
@@ -28,8 +30,15 @@ description is in [asmeta.vscode.client/README.md](asmeta.vscode.client/README.m
 1. Install the parser in the local Maven repository:
    - `mvn -N install` at the repository root (the `asmeta.all` parent POM, outside the `code/core` build);
    - `mvn -pl asmeta.parser/asmeta.parser -am -DskipTests install` in `code/core`.
-2. Open `asmeta.vscode.client` in VS Code and press F5. The first run builds the server.
+2. Run `npm install` in `asmeta.vscode.client`, then open that folder in VS Code and press F5.
+   The first run builds the server.
 3. Server tests: `mvn test` in `asmeta.vscode.server`.
+
+## Checked against asm_examples
+
+All 865 models in `asm_examples` were run through the server: it agrees with the parser on every
+file (738 valid, 127 with errors), and go to definition finds all 22,761 names declared in the
+valid ones.
 
 ## Design decisions
 
@@ -38,7 +47,8 @@ description is in [asmeta.vscode.client/README.md](asmeta.vscode.client/README.m
 2. **The server is standalone**, outside the root build, so it does not change how ASMETA is built.
 3. **Validation runs on open and save**, because the parser reads files from disk. Saving a file
    validates every open file again, so files that import it are updated too.
-4. **The editor's text is synced in full** on every edit (only for hover and definition). Models are
+4. **The editor's text is synced in full** on every edit (for hover, definition and the width of the
+   underline; validation still reads the saved file). Models are
    small (the largest in `asm_examples` is 63 KB); switching to incremental sync is a local change.
 5. **Files are read like the parser reads them**: UTF-8, with invalid bytes replaced rather than
    rejected. 26 of the 865 models in `asm_examples` are not valid UTF-8 (e.g. Latin-1 comments).
@@ -47,25 +57,26 @@ description is in [asmeta.vscode.client/README.md](asmeta.vscode.client/README.m
 
 ## Known limitations
 
-- One error at a time, and only after saving (see below).
+- One error at a time, checked on open and save only (see below).
 - Completion and hover use the names of the last version of a file that parsed without errors.
 - Imports are resolved relative to the importing file or as absolute paths; the parser's fallback
   relative to the JVM's working directory is not supported.
 - No rename, find references, formatting or semantic highlighting yet.
+- Hover and go to definition also answer on words inside comments and strings (`// set n` shows `n`).
 - Invariants and CTL/LTL properties (`inv_x`, `ctlSpec_x`...) are highlighted, but have no hover,
   completion or go to definition. Their names are only declared, never used elsewhere in a model.
 - `.asm` is also used by assembly-language extensions; users may need a `files.associations` setting.
 
 ## Parser behavior to discuss
 
-- **No error recovery.** `setUpReadAsm` stops at the first exception, so a file with three errors
-  shows them one by one. Would error recovery in `ASMParser.jj` be of interest?
+- **First error only.** `setUpReadAsm` stops at the first exception. This suits the batch tools
+  (a model with one error is as unusable as one with ten) and keeps the grammar simple; we
+  mention it only because an editor would benefit from showing several errors at once. Would
+  error recovery in `ASMParser.jj` be of interest, or is stopping at the first error intended?
 - **Appended position.** The `catch (ParseException)` in `setUpReadAsm` appends the position of the
   last consumed token (`asmParser.token`), which for syntax errors is the token *before* the error
   (a stray `endpar` at 10:3 is reported at 9:9). `currentToken.next` would give the right one.
   The extension prefers JavaCC's own position.
-- **`TokenMgrError`** (e.g. an invalid `#`) is not a `ParseException`, so it skips that `catch` and
-  carries no appended position.
 - **Import errors.** A missing module is reported as `has errors when importing null:import not found
   ...`, and nested imports produce one "has errors when importing" per level. The extension rewrites
   both into a short message.

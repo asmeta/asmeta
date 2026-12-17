@@ -66,6 +66,13 @@ class AsmetaValidatorTest {
     }
 
     @Test
+    void endOfFileIsReportedInWords() {
+        Problem p = AsmetaValidator.toProblem(new RuntimeException(
+            "Encountered \"<EOF>\" at line 20, column 3. Was expecting: \"endlet\" ..."));
+        assertEquals("Unexpected end of file. Was expecting: \"endlet\" ...", p.message());
+    }
+
+    @Test
     void errorInsideAnImportedModuleIsReportedOnTheImportLine() throws Exception {
         // ImportsBroken.asm, line 3: "import sub/BrokenLib"; BrokenLib.asm has a stray endpar at line 9, column 3.
         List<Problem> problems = AsmetaValidator.validate(model("ImportsBroken")).problems();
