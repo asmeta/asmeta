@@ -86,6 +86,8 @@ public class OrchestrationVisitor implements ISimulationVisitor {
         final int MAX_NOT_READY_RETRIES = 50; 
 
         while (!Thread.currentThread().isInterrupted()) {
+            if (System.nanoTime() - responseStartNanos > java.util.concurrent.TimeUnit.SECONDS.toNanos(30))
+                throw new IllegalStateException("Timed out waiting for " + modelName);
             if (mailbox.containsKey(expectedTopic)) {
                 String payload = mailbox.remove(expectedTopic);
 
@@ -157,17 +159,9 @@ public class OrchestrationVisitor implements ISimulationVisitor {
             node.getRightChild().accept(this, inputTopics)
         );
 
-        CompletableFuture.allOf(leftFuture, rightFuture).join();
-
-        List<String> combinedOutput = new ArrayList<>();
-        try {
-            combinedOutput.addAll(leftFuture.get());
-            combinedOutput.addAll(rightFuture.get());
-        } catch (Exception e) {
-            if (e.getCause() instanceof UnsafeExecutionException) {
-                throw (UnsafeExecutionException) e.getCause(); 
-            }
-        }
+        awaitBoth(leftFuture, rightFuture);
+        List<String> combinedOutput = new ArrayList<>(leftFuture.join());
+        combinedOutput.addAll(rightFuture.join());
         return combinedOutput;
     }
 
@@ -213,24 +207,24 @@ public class OrchestrationVisitor implements ISimulationVisitor {
         CompletableFuture<List<String>> rightFuture = CompletableFuture.supplyAsync(() ->
             node.getRightChild().accept(this, rightInput));
 
-        List<String> leftOutput;
-        List<String> rightOutput;
-        try {
-            leftOutput  = leftFuture.get();   
-            rightOutput = rightFuture.get();  
-        } catch (Exception e) {
-            if (e.getCause() instanceof UnsafeExecutionException) {
-                throw (UnsafeExecutionException) e.getCause();  
-            }
-            throw new RuntimeException(e);
-        }
+        awaitBoth(leftFuture, rightFuture);
+        List<String> leftOutput = leftFuture.join();
+        List<String> rightOutput = rightFuture.join();
 
-        
         lastLeftByFull.put(node, leftOutput);
         lastRightByFull.put(node, rightOutput);
 
         List<String> combined = new ArrayList<>(leftOutput);
         combined.addAll(rightOutput);
         return combined;
+    }
+
+    private static void awaitBoth(CompletableFuture<?> left, CompletableFuture<?> right) {
+        try {
+            CompletableFuture.allOf(left, right).join();
+        } catch (java.util.concurrent.CompletionException e) {
+            if (e.getCause() instanceof UnsafeExecutionException unsafe) throw unsafe;
+            throw e;
+        }
     }
 }

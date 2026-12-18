@@ -1,0 +1,103 @@
+package org.asmeta.cbdcomposer.cli;
+
+import java.io.*;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import org.asmeta.cbdcomposer.CompositionException;
+import org.asmeta.cbdcomposer.parser.Parser;
+import org.asmeta.cbdcomposer.compositions.Composition;
+
+public class ComposerCLI {
+//-Interpreta `setup <alias> as <composition>` anche se la composizione è complessa.
+//-Interpreta `run(<alias>, {param})` e chiama `eval(true,param)` sulla `Composition`.
+
+	private final String filePath;
+	private final boolean cbdOn;
+
+	public ComposerCLI(String path, boolean cbdOn) {
+		this.filePath = path;
+		this.cbdOn = cbdOn;
+	}
+
+	void runcomposition() {
+		long totalStartNanos = System.nanoTime();
+		long cumulativeStepNanos = 0L;
+
+		int runNum = 0;
+		Map<String, Composition> compositions = new HashMap<>(); // Associa alias a oggetto Composition
+		try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+			String line;
+			Pattern setupPattern = Pattern.compile("setup\\s+(\\w+)\\s+as\\s+(.+)");
+			Pattern runPattern = Pattern.compile("run\\((\\w+),\\s*\\{(.+)}\\)");
+
+			while ((line = reader.readLine()) != null) {
+				line = line.trim();
+
+				// Gestione SETUP
+				Matcher setupMatcher = setupPattern.matcher(line);
+				if (setupMatcher.matches()) {
+					String alias = setupMatcher.group(1);
+					String compositionExpr = setupMatcher.group(2).replaceAll("\\\\", "").trim();
+
+					try {
+						Parser parser = new Parser(compositionExpr, false, compositions);
+						compositions.put(alias, parser.toComposition());
+						System.out.println("[SETUP] " + alias + " = " + compositionExpr);
+						continue;
+					} catch (Exception e) {
+						throw new IllegalArgumentException("Invalid setup for " + alias + " in " + filePath, e);
+
+					}
+
+				}
+
+				// Gestione RUN
+				Matcher runMatcher = runPattern.matcher(line);
+				if (runMatcher.matches()) {
+					runNum++;
+					System.out.println("\nRUN STEP " + runNum);
+					String alias = runMatcher.group(1);
+					String parameters = runMatcher.group(2).trim();
+					// Prepare input: transform strings into a map(string,string)
+					Map<String, String> mon = new HashMap<>();
+					String[] pairs = parameters.split(";");
+					for (String pair : pairs) {
+						String[] keyValue = pair.split("=");
+						if (keyValue.length == 2) {
+							mon.put(keyValue[0], keyValue[1]);
+						}
+					}
+
+					System.out.println("Running composition: " + alias + " with input: " + mon);
+
+					Composition comp = compositions.get(alias);
+
+					if (comp == null) {
+						throw new IllegalArgumentException("Unknown alias " + alias + " in " + filePath);
+					}
+
+					try {
+						long stepStartNanos = System.nanoTime();
+						try {
+							comp.eval(cbdOn, mon); // true abilita il CdB checker;
+						} finally {
+							long stepElapsedNanos = System.nanoTime() - stepStartNanos;
+							cumulativeStepNanos += stepElapsedNanos;
+							System.out.printf(Locale.US, "[ASMETACOMP] Step %d: %.4f ms%n", runNum, stepElapsedNanos / 1_000_000.0);
+						}
+					} catch (CompositionException e) {
+						throw new IllegalStateException("Composition " + alias + " failed in " + filePath, e);
+					}
+				}
+			}
+
+		} catch (IOException e) {
+			throw new UncheckedIOException("Cannot read composition script: " + filePath, e);
+		} finally {
+			System.out.printf(Locale.US, "[ASMETACOMP] Total steps execution time: %.4f ms%n", cumulativeStepNanos / 1_000_000.0);
+			System.out.printf(Locale.US, "[ASMETACOMP] Total CLI execution time (including setup): %.4f ms%n", (System.nanoTime() - totalStartNanos) / 1_000_000.0);
+		}
+	}
+}

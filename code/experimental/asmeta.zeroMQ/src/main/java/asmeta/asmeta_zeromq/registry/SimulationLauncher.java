@@ -1,8 +1,5 @@
 package asmeta.asmeta_zeromq.registry;
 
-import asmeta.asmeta_zeromq.ZeroMQWA;
-import asmeta.asmeta_zeromq.common.environment;
-
 import java.io.*;
 import java.util.*;
 
@@ -62,57 +59,44 @@ public abstract class SimulationLauncher {
     }
 
 
-    public void run() throws Exception {
-        Properties systemConfig = loadUnifiedConfig(configPath);
-        List<ZeroMQWA> modelsToRun = setupComposition(systemConfig);
+    public abstract void run() throws Exception;
 
-        List<Thread> threads = new ArrayList<>();
-        for (ZeroMQWA zeroMqWrapper : modelsToRun) {
-            Thread modelThread = new Thread(() -> zeroMqWrapper.run());
-            threads.add(modelThread);
-            modelThread.start();
+    public static Properties readConfig(String path) {
+        try (InputStream input = SimulationLauncher.class.getClassLoader().getResourceAsStream(path)) {
+            if (input == null) throw new IOException("Missing classpath resource " + path);
+            Properties config = new Properties();
+            config.load(input);
+            return config;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
-
-        System.out.println(" wait 2 seconds to allow for registration and connections");
-        Thread.sleep(2000);
-
-        startEnvironment();
-        System.out.println("Simulation started successfully.");
-        for (Thread t : threads) t.join();
     }
 
-    protected void startEnvironment() {
-        //environment env = new environment(configPath);
-        Thread envThread = new Thread(() -> {
-            try {
-            	//env.runEnvironment();
-            	String args[]= {configPath};
-            	environment.main(args);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        });
-        envThread.start();
+    protected Process launch(String model, ExecutionMode mode) throws Exception {
+        File location = new File(SimulationLauncher.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        String cp = System.getProperty("java.class.path");
+        if (location.isFile()) cp += File.pathSeparator + new File(location.getParentFile(), "*");
+        return new ProcessBuilder(new File(System.getProperty("java.home"), "bin/java").getPath(),
+                "-cp", cp, ModelProcess.class.getName(), configPath, model, mode.name(), "NONE", "NONE")
+                .inheritIO().start();
     }
 
-    protected abstract List<ZeroMQWA> setupComposition(Properties systemConfig) throws Exception;
-
-    protected Properties loadUnifiedConfig(String configPath) throws IOException {
-        Properties globalConfig = new Properties();
-        try (InputStream configFileStream = getClass().getClassLoader().getResourceAsStream(configPath)) {
-            globalConfig.load(configFileStream);
-        }
-        return globalConfig;
+    protected static void stopRemaining(List<Process> processes) throws InterruptedException {
+        for (Process p : processes) if (p.isAlive()) p.destroyForcibly();
+        for (Process p : processes) if (!p.waitFor(5, java.util.concurrent.TimeUnit.SECONDS))
+            throw new IllegalStateException("Worker still alive: " + p.pid());
     }
 
     public static Properties extractSection(Properties globalConfig, String modelName) {
         Properties modelProperties = new Properties();
         String modelPrefix = modelName + ".";
+        for (String key : globalConfig.stringPropertyNames()) {
+            if (key.startsWith("common.")) modelProperties.put(key.substring(7), globalConfig.getProperty(key));
+        }
         for (String propertyKey : globalConfig.stringPropertyNames()) {
             if (propertyKey.startsWith(modelPrefix)) {
                 modelProperties.put(propertyKey.substring(modelPrefix.length()), globalConfig.getProperty(propertyKey));
-            } else if (propertyKey.startsWith("common.")) {
-                modelProperties.put(propertyKey.substring(7), globalConfig.getProperty(propertyKey));
+
             }
         }
         return modelProperties;

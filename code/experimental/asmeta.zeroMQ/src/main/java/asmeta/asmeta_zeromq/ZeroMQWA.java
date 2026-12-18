@@ -2,6 +2,9 @@ package asmeta.asmeta_zeromq;
 
 //import java.io.IOException;
 //import java.io.InputStream;
+import asmeta.asmeta_zeromq.registry.*;
+import asmeta.asmeta_zeromq.parser.CompositionParser;
+import asmeta.asmeta_zeromq.common.EnvironmentSteps;
 import java.lang.reflect.Type;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -344,124 +347,54 @@ public class ZeroMQWA {
     }
 ////////////////////////////////////////////////////////
     public void runAsChoreographed() {
-        if (this.asmId <= 0) {
-            logger.fatal("ASM ID was not initialized correctly. Aborting run loop.");
-            return;
-        }
-
+        Properties global = SimulationLauncher.readConfig(properties.getProperty("composition_config"));
+        ChoreographyPlan plan = ChoreographyPlan.from(new CompositionParser().parse(global.getProperty("setup.setup_comp")));
+        StepInbox inbox = new StepInbox(plan.dependencies().get(sectionPrefix));
+        EnvironmentSteps env = new EnvironmentSteps(SimulationLauncher.extractSection(global, "environment"));
+        initializeStartingValues();
+        currentMonitoredValues.putAll(INITIAL_OUTPUTS);
         try (ZContext context = new ZContext()) {
-            initializeZmqSockets(context);
-            initializeStartingValues();
-            publishBootstrap();
-
-            long choreographedStepNumber = 0;
-            while (!Thread.currentThread().isInterrupted()) {
-                boolean receivedData = false;
-
-                for (ZMQ.Socket sub : subscribers) {
-
-                	String topic;
-                	while ((topic = sub.recvStr(ZMQ.DONTWAIT)) != null) {
-                	    String payload = sub.recvStr();
-                	    logger.debug("[{}] Payload received on [{}]: {}", sectionPrefix, topic, payload);
-                	    updateMonitoredFromPayload(payload);
-                	    receivedData = true;
-                	}
-  
-                }
-
-                if (receivedData && hasAllRequiredInputs()) {
-                    long eq2StartEpochNs = eq2EpochNanos();
-                    long choreographedStepStartNanos = System.nanoTime();
-                	logger.debug("[{}] Conditions satisfied. Execute step.", sectionPrefix);
-                    
-                    Map<String, String> monitoredForStep = new HashMap<>();
-
-                    for (String baseKey : this.requiredMonitored) {
-                        for (Map.Entry<String, String> entry : currentMonitoredValues.entrySet()) {
-                            if (entry.getKey().equals(baseKey) || entry.getKey().startsWith(baseKey + "(")) {
-                                monitoredForStep.put(entry.getKey(), entry.getValue());
-                            }
-                        }
+            ZMQ.Socket input = context.createSocket(SocketType.PULL);
+            input.setReceiveTimeOut((int) Math.min(Integer.MAX_VALUE, 30000L + env.pauseMillis));
+            input.bind(ChoreographyChannel.address(global, sectionPrefix));
+            ChoreographyChannel output = new ChoreographyChannel(context, global, plan, sectionPrefix);
+            Map<String,String> safeOutput = new HashMap<>(INITIAL_OUTPUTS);
+            int step = 0;
+            while (!inbox.finished()) {
+                ChoreographyChannel.Frame frame = ChoreographyChannel.receive(input);
+                if (frame.end()) inbox.end(frame.source(), frame.step());
+                else inbox.receive(frame.source(), frame.step(), frame.data());
+                while (inbox.ready() && !inbox.finished()) {
+                    long startEpoch = eq2EpochNanos();
+                    long start = System.nanoTime();
+                    for (String payload : inbox.take()) updateMonitoredFromPayload(payload);
+                    step++;
+                    if (!hasAllRequiredInputs()) throw new IllegalStateException(sectionPrefix + " missing inputs at step " + step);
+                    Map<String,String> monitored = new HashMap<>();
+                    for (String key : requiredMonitored) {
+                        currentMonitoredValues.forEach((location, value) -> {
+                            if (location.equals(key) || location.startsWith(key + "(")) monitored.put(location, value);
+                        });
                     }
-
-                    java.io.PrintStream originalOut = System.out;
-                    System.setOut(new java.io.PrintStream(new java.io.OutputStream() {
-                        public void write(int b) { /*  */ }
-                    }));
-
-
-                    long asmStepStartNanos = System.nanoTime();
-
-
-                    RunOutput output;
-
-
-                    try {
-
-
-                        output = sim.runStep(this.asmId, monitoredForStep);
-
-
-                    } finally {
-
-
-                        logger.info("[{}] ASM step execution time: {} ms", this.sectionPrefix, (System.nanoTime() - asmStepStartNanos) / 1_000_000.0);
-
-
+                    long asmStart = System.nanoTime();
+                    RunOutput result = sim.runStep(asmId, monitored);
+                    logger.info("[{}] ASM step execution time: {} ms", sectionPrefix, (System.nanoTime() - asmStart) / 1e6);
+                    if (result.getEsit() != Esit.SAFE) {
+                        sim.rollback(asmId);
+                        logger.warn("[{}] UNSAFE at step {}. Publishing previous safe output.", sectionPrefix, step);
+                    } else {
+                        safeOutput = new HashMap<>(result.getOutvalues());
                     }
-
-                    System.setOut(originalOut);
-
-                    if (output.getEsit() == Esit.SAFE) {
-                        Map<String, String> currentOutvalues = output.getOutvalues();
-
-                        logStateTransition(currentOutvalues);
-
-                        Map<String, Object> response = new HashMap<>(currentOutvalues);
-                        response.put("asm_status", "SAFE");
-                        String jsonOut = gson.toJson(response);
-                        
-                        if (publisher != null && myPubTopic != null) {
-                            publisher.sendMore(this.myPubTopic);
-                            publisher.send(jsonOut);
-                            logger.debug("[{}] Step SAFE. published on [{}]", sectionPrefix, this.myPubTopic);
-                        }
-
-                        previousOutvalues = new HashMap<>(currentOutvalues);
-                    }
-
-                    	else {
-
-                        logger.error("[{}] Step UNSAFE.  Local Rollback.", sectionPrefix);
-                        handleUnsafeState(monitoredForStep);
-                        sim.rollback(this.asmId);
-                    }
-                    
-                    for (String envFunc : this.ASM_ENVIRONMENT_FUNCTIONS) {
-                        currentMonitoredValues.keySet().removeIf(
-                            k -> k.equals(envFunc) || k.startsWith(envFunc + "("));
-                    }
-                   // currentMonitoredValues.clear();
-                    choreographedStepNumber++;
-                    // EQ2: record after output publication / local rollback and input cleanup.
-                    long eq2DurationNs = System.nanoTime() - choreographedStepStartNanos;
-                    long eq2EndEpochNs = eq2EpochNanos();
+                    output.publish(step, safeOutput, step == env.count());
+                    long endEpochNs = eq2EpochNanos();
+                    long duration = System.nanoTime() - start;
+                    logger.info("[CHOREOGRAPHED] [{}] Step {}: {} ms", sectionPrefix, step, duration / 1e6);
                     logger.info("[EQ2_CHOR_STEP] model={} localStep={} startEpochNs={} endEpochNs={} durationNs={}",
-                            this.sectionPrefix, choreographedStepNumber, eq2StartEpochNs,
-                            eq2EndEpochNs, eq2DurationNs);
-                    // Keep existing timing log unchanged for previous analysis scripts.
-                    logger.info("[CHOREOGRAPHED] [{}] Step {}: {} ms", this.sectionPrefix,
-                            choreographedStepNumber, eq2DurationNs / 1_000_000.0);
-                } else if (!receivedData) {
-                    Thread.sleep(10); 
+                            sectionPrefix, step, startEpoch, endEpochNs, duration);
                 }
             }
-        } catch (InterruptedException e) {
-            logger.warn("[{}]  Interrupted choreographic cycle.", sectionPrefix);
-            Thread.currentThread().interrupt();
-        } catch (Exception e) {
-            logger.fatal("[{}] Fatal error: {}", sectionPrefix, e.getMessage(), e);
+            if (step != env.count()) throw new IllegalStateException("Unexpected end after step " + step);
+            output.end(step);
         }
     }
 
@@ -479,38 +412,6 @@ public class ZeroMQWA {
         }
     }
     
-    /*Bootstrap publish: publishes the initial state (s0) to the OUT topics.
-     * Required to break circular deadlocks involving <|> and <||> in choreographed mode.
-     * Without this step, mutually dependent models would remain blocked 
-     * while waiting for each other’s out functions.
-     */
-    private void publishBootstrap() {
-        try {
-            Thread.sleep(1500);
-            
-            if (INITIAL_OUTPUTS == null || INITIAL_OUTPUTS.isEmpty()) {
-                return;
-            }
-            
-            if (publisher == null || myPubTopic == null) {
-                return;
-            }
-            
-            Map<String, Object> bootstrapPayload = new HashMap<>(INITIAL_OUTPUTS);
-            bootstrapPayload.put("asm_status", "SAFE");
-            
-            String jsonOut = gson.toJson(bootstrapPayload);
-            publisher.sendMore(this.myPubTopic);
-            publisher.send(jsonOut);
-            
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        } catch (Exception e) {
-            logger.error("[{}] Error during bootstrap publish: {}",  sectionPrefix, e.getMessage(), e);
-        }
-    }
-    
-
      //Backward-compatible: if ‘[’ and ‘]’ are omitted, it produces the same output as `String.split(separator)`.
      
     private static List<String> splitRespectingBrackets(String input, char separator) {
@@ -579,6 +480,7 @@ public class ZeroMQWA {
             subSocket.connect(orchPubAddr);
             subSocket.subscribe(("CMD_" + this.sectionPrefix).getBytes(ZMQ.CHARSET));
             subSocket.subscribe("CMD:ROLLBACK_ALL".getBytes(ZMQ.CHARSET));
+            subSocket.subscribe("CMD:STOP".getBytes(ZMQ.CHARSET));
             subSocket.subscribe("CMD:READY".getBytes(ZMQ.CHARSET)); 
 
             pubSocket.connect(orchSubAddr);
@@ -593,31 +495,19 @@ public class ZeroMQWA {
             }
 
    
-            boolean orchestratorReady = false;
-            while (!orchestratorReady && !Thread.currentThread().isInterrupted()) {
-                String readyTopic = subSocket.recvStr();
-                String readyPayload = subSocket.recvStr();
-                if ("CMD:READY".equals(readyTopic)) {
-                    orchestratorReady = true;
-                }
-
-            }
-            Map<String, Object> bootstrapMsg = new HashMap<>();
-            if (this.INITIAL_OUTPUTS != null && !this.INITIAL_OUTPUTS.isEmpty()) {
-              //  Map<String, Object> bootstrapMsg = new HashMap<>(this.INITIAL_OUTPUTS);
-                bootstrapMsg.put("asm_status", "BOOTSTRAP");
-                pubSocket.sendMore("BOOTSTRAP_" + this.sectionPrefix);
-                pubSocket.send(gson.toJson(bootstrapMsg));
-              
-            }
-
-
             while (!Thread.currentThread().isInterrupted()) {
- 
                 String topic = subSocket.recvStr();
                 String payload = subSocket.recvStr();
-
-   
+                if ("CMD:STOP".equals(topic)) return;
+                if ("CMD:READY".equals(topic)) {
+                    if (!INITIAL_OUTPUTS.isEmpty()) {
+                        pubSocket.sendMore("BOOTSTRAP_" + sectionPrefix);
+                        pubSocket.send(gson.toJson(INITIAL_OUTPUTS));
+                    }
+                    pubSocket.sendMore("READY_" + sectionPrefix);
+                    pubSocket.send("READY");
+                    continue;
+                }
                 if ("CMD:ROLLBACK_ALL".equals(topic)) {
                 	if (this.lastStepWasSafe) 
                     logger.warn("[{}] ROLLBACK on the Orchestrator's command", this.sectionPrefix);
@@ -727,7 +617,7 @@ public class ZeroMQWA {
                             if (topic != null) { payload = sub.recvStr(); break; }
                         }
                         if (topic == null || payload == null) {
-                            try { Thread.sleep(50); } catch (InterruptedException e) {}
+                            Thread.sleep(50);
                             continue;
                         }
 
