@@ -1,0 +1,1357 @@
+[
+  {
+    "spec": "F1.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ( g(handle = DOWN) implies f( (gear = EXTENDED) and (door = CLOSED) ) )",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(handle = UP) implies f((gear = RETRACTED) and (door = CLOSED)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ((handle = UP and g(handle = UP)) implies f(gear = RETRACTED and door = CLOSED))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ( ((handle = UP) and g(handle = UP)) implies f((gear = RETRACTED) and (door = CLOSED)) )",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (implies (g(handle = DOWN)) (g(not (or (gear = RETRACTING) (gear = RETRACTED)))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC ( g( (handle = DOWN) ) implies g( not ( (gear = RETRACTING) or (gear = RETRACTED) ) ) )",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (implies(g(handle = UP), g(and(door = CLOSED, and(gear = EXTENDED, phase = IDLE)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (implies (g(handle = UP)) (g(not (gear = EXTENDED))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP)) implies g(not(((phase = OPEN_DOOR) or (phase = MOVE_GEAR) or (phase = CLOSE_DOOR)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(((extendEV) or (retractEV)) implies (door = OPEN))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((openEV or closeEV) implies (gear = EXTENDED or gear = RETRACTED))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g((openEV or closeEV) implies (gear = EXTENDED or gear = RETRACTED))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g(((openEV) or (closeEV)) implies ((gear = EXTENDED) or (gear = RETRACTED)))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(not ((openEV) and (closeEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(not (extendEV and retractEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(((openEV) or (closeEV) or (extendEV) or (retractEV)) implies (generalEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (f((gear = RETRACTED) and (door = CLOSED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (f((gear = RETRACTED) and (door = CLOSED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ((f(g(handle = DOWN))) implies (f(g((gear = RETRACTED) and (door = CLOSED)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(handle = UP) implies f(and(gear = RETRACTED, door = CLOSED)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP)) implies (f((gear = RETRACTED) and (door = CLOSED))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g(((handle = UP) implies f(((gear = RETRACTED) and (door = CLOSED)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g((handle = DOWN))) implies (not ((f((gear = RETRACTING))) or (f((gear = RETRACTED))))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not (f(handle = DOWN)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (g(not (f(phase = START)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g(handle = UP)) implies (g(not (f(openEV and x(f(closeEV))))))",
+        "result": "fail"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(implies (or (and (and (and (= phase MOVE_GEAR) (= handle DOWN)) (or (= gear RETRACTED) (or (= gear EXTENDING) (= gear RETRACTING)))) (and (and (and (= phase MOVE_GEAR) (= handle UP)) (not onGround)) (or (= gear EXTENDED) (or (= gear RETRACTING) (= gear EXTENDING))))) (= door OPEN)))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((implies (or(extendEV, retractEV)) (door = OPEN))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g(((extendEV or retractEV) implies openEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(((f(openEV)) implies ((gear = EXTENDED) or (gear = RETRACTED)))) and (g(((f(closeEV)) implies ((gear = EXTENDED) or (gear = RETRACTED))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g(((openEV or closeEV) implies ((gear = EXTENDED) or (gear = RETRACTED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g( (openEV or closeEV) implies (gear = EXTENDED or gear = RETRACTED) )",
+        "result": "fail"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g (not (openEV and closeEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(not (extendEV and retractEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(((openEV implies generalEV) and (closeEV implies generalEV)) and ((extendEV implies generalEV) and (retractEV implies generalEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((and(handle = DOWN,g(handle = DOWN))) implies (f(and(gear = EXTENDED,door = CLOSED)))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = UP and g(handle = UP)) implies f((gear = RETRACTED and door = CLOSED))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((and(handle = UP,g(handle = UP))) implies (f(and(gear = RETRACTED,door = CLOSED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP and g(handle = UP)) implies (f((gear = RETRACTED) and (door = CLOSED)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not(f((gear = RETRACTING) or (gear = RETRACTED))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not(f(((gear = RETRACTING) or (gear = RETRACTED)))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not(f((gear = RETRACTING) or (gear = RETRACTED))))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f((gear = EXTENDING) or (gear = EXTENDED))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(phase = START))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f((gear = EXTENDING) or (gear = EXTENDED))))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((or(extendEV,retractEV)) implies (door = OPEN)))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies (or((gear = EXTENDED),(gear = RETRACTED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies (or((gear = EXTENDED),(gear = RETRACTED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies (or((gear = EXTENDED),(gear = RETRACTED)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(not(and(openEV,closeEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(not(and(extendEV,retractEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F1.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((or((or(openEV,closeEV),or(extendEV,retractEV))),generalEV)))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g(implies((or(openEV,or(closeEV,or(extendEV,retractEV)))),generalEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((f((handle = DOWN) and g(handle = DOWN))) implies (f((gear = EXTENDED) and (door = CLOSED))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((handle = UP) and (g(handle = UP))) implies (f((gear = RETRACTED) and (door = CLOSED)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ( ( (handle = UP) and g((handle = UP)) ) implies f((gear = RETRACTED) and (door = CLOSED)) )",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (implies(g(handle = UP), f(and(gear = RETRACTED, door = CLOSED))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((handle = DOWN) implies (not (gear = RETRACTING or gear = RETRACTED)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ( (g(handle = DOWN)) implies (g(not (gear = RETRACTED or gear = RETRACTING))) )",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (implies (g(handle = UP)) (g(phase = IDLE)))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (g(gear = EXTENDED)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g(handle = UP) implies g(not (phase = OPEN_DOOR or phase = MOVE_GEAR or phase = CLOSE_DOOR or phase = STOP_GEAR or phase = START or phase = STOP_GENERAL)))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(((extendEV) or (retractEV)) implies ((doorOpenSensor(SENSORONE)) and (doorOpenSensor(SENSORTWO)) and (doorOpenSensor(SENSORTHREE))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((openEV or closeEV) implies (gear = EXTENDED or gear = RETRACTED))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g(((openEV or closeEV) implies (gear = EXTENDED or gear = RETRACTED)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g(implies(or(openEV,closeEV),or(gear = EXTENDED,gear = RETRACTED)))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(not (openEV and closeEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(not(and(extendEV,retractEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(((openEV or closeEV or extendEV or retractEV) implies generalEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(handle = DOWN)) implies (f((gear = RETRACTED) and (door = CLOSED)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g((handle = DOWN) implies f((handle = DOWN) u (gear = RETRACTED and door = CLOSED)))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (f((gear = RETRACTED) and (door = CLOSED)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies ((f(gear = RETRACTED)) and (f(door = CLOSED))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (f((gear = RETRACTED) and (door = CLOSED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (f((gear = RETRACTED) and (door = CLOSED))))",
+        "result": "fail"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not (f(retractEV)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (implies(g(handle = DOWN), g(not(gear = RETRACTING or gear = RETRACTED))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (not (f(gear = EXTENDING))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(((extendEV) or (retractEV)) implies (door = OPEN)))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((openEV or closeEV) implies (gear = EXTENDED or gear = RETRACTED))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g((openEV or closeEV) implies (forall $s in SensorChannel with (gearExtendedSensor($s) or gearRetractedSensor($s))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((or(openEV, closeEV)) implies (or((= gear EXTENDED), (= gear RETRACTED)))))",
+        "result": "invalid_ltl"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(not (openEV and closeEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(not (extendEV and retractEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(((((openEV) or (closeEV)) or (extendEV)) or (retractEV)) implies (generalEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((and(handle = DOWN,g(handle = DOWN))) implies (f((and(gear = EXTENDED,door = CLOSED))))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((and((handle = UP), (g((handle = UP))))) implies (f((and((gear = RETRACTED), (door = CLOSED)))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((and((handle = UP),(g((handle = UP))))) implies (f((and((gear = RETRACTED),(door = CLOSED)))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g(((and((handle = UP), (g((handle = UP))))) implies (f((and((gear = RETRACTED), (door = CLOSED))))))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not(retractEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f(((phase = OPEN_DOOR) or (phase = MOVE_GEAR) or (phase = STOP_GEAR) or (phase = CLOSE_DOOR)))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(phase = OPEN_DOOR))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not((phase = START) or (phase = OPEN_DOOR) or (phase = MOVE_GEAR) or (phase = STOP_GEAR) or (phase = CLOSE_DOOR) or (phase = STOP_GENERAL)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((or(extendEV,retractEV)) implies ((forall $s in SensorChannel with (doorOpenSensor($s) and not(doorClosedSensor($s)))))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies (or((forall $s in SensorChannel with gearExtendedSensor($s)),(forall $s in SensorChannel with gearRetractedSensor($s))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies (or((forall $s in SensorChannel with gearExtendedSensor($s)),(forall $s in SensorChannel with gearRetractedSensor($s))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies (or((forall $s in SensorChannel with gearExtendedSensor($s)),(forall $s in SensorChannel with gearRetractedSensor($s))))))",
+        "result": "invalid_ltl"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(not((openEV) and (closeEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(not(and(extendEV,retractEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F2.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((or((or(openEV,closeEV),extendEV),retractEV)) implies (generalEV)))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((or((or(openEV,closeEV),extendEV),retractEV)) implies (generalEV)))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g(((openEV or closeEV) or (extendEV or retractEV)) implies generalEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(((handle = DOWN) and g(handle = DOWN)) implies f(((forall $x in LandingSet with gear($x) = EXTENDED) and (forall $x in LandingSet with door($x) = CLOSED)))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g(handle = DOWN) implies f(((forall $x in LandingSet with gear($x) = RETRACTED) and (forall $y in LandingSet with door($y) = CLOSED))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g((handle = DOWN and g(handle = DOWN)) implies f(((forall $x in LandingSet with gear($x) = EXTENDED) and (forall $x in LandingSet with door($x) = CLOSED))))",
+        "result": "invalid_ltl"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g( (handle = UP) ) implies f( ( (forall $x in LandingSet with gear($x) = RETRACTED) ) and ( (forall $x in LandingSet with door($x) = CLOSED) ) )",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC ( f((handle = UP) and g(handle = UP)) implies f((gear(FRONT)=RETRACTED and gear(LEFT)=RETRACTED and gear(RIGHT)=RETRACTED) and (door(FRONT)=CLOSED and door(LEFT)=CLOSED and door(RIGHT)=CLOSED)) )",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ( g( handle = UP ) implies f( ( (forall $x in LandingSet with gear($x) = RETRACTED) ) and ( (forall $y in LandingSet with door($y) = CLOSED) ) ) )",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ( (g(handle = DOWN)) implies (g( not ( (gear(FRONT) = RETRACTING) or (gear(FRONT) = RETRACTED) ) )) )",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((handle = UP) implies (not (phase = MOVE_GEAR)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g((handle = UP) implies g((forall $x in LandingSet with not (gear($x) = EXTENDED))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g (handle = UP) implies g (not ((phase = OPEN_DOOR) or (phase = MOVE_GEAR) or (phase = CLOSE_DOOR))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((extendEV or retractEV) implies ((forall $x in LandingSet with door($x) = OPEN)))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((openEV or closeEV) implies ((forall $x in LandingSet with gear($x) = RETRACTED) or (forall $x in LandingSet with gear($x) = EXTENDED)))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC g(((openEV or closeEV) implies (((forall $x in LandingSet with gear($x) = RETRACTED)) or ((forall $x in LandingSet with gear($x) = EXTENDED))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC g(((openEV or closeEV) implies (((forall $x in LandingSet with gear($x) = RETRACTED)) or ((forall $x in LandingSet with gear($x) = EXTENDED))))))",
+        "result": "invalid_ltl"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(not(and(openEV,closeEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(not(extendEV and retractEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((openEV or closeEV or extendEV or retractEV) implies generalEV)",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g(handle = DOWN)) implies (f((forall $x in LandingSet with ((gear($x) = EXTENDED) and (door($x) = CLOSED))))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(handle = UP) implies f((forall $x in LandingSet with ((gear($x) = RETRACTED) and (door($x) = CLOSED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g(handle = UP) implies (f((forall $x in LandingSet with (gear($x) = RETRACTED) and (door($x) = CLOSED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (f((forall $x in LandingSet with (gear($x) = RETRACTED and door($x) = CLOSED)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g(handle = DOWN) implies (g(forall $x in LandingSet with (gear($x) != RETRACTED and gear($x) != RETRACTING)))) and (g(handle = DOWN) implies (g(not (retractEV)))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g(handle = DOWN) implies (not (f((exists $x in LandingSet with (gear($x) = RETRACTING or gear($x) = RETRACTED))))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (g(not (f(gear(FRONT) = RETRACTED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g(implies((g(handle = UP)), (g(not (f(gear(FRONT) = EXTENDING))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (g(not (f(gear(FRONT) = EXTENDED)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(implies (or extendEV retractEV) (forall $x in LandingSet with (door($x) = OPEN))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC g(((extendEV) or (retractEV)) implies ((forall $x in LandingSet with (door($x) = OPEN))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g (((phase = OPEN_DOOR) or (phase = CLOSE_DOOR)) implies (forall $x in LandingSet with ((gear($x) = EXTENDED) or (gear($x) = RETRACTED)))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g (not (openEV and closeEV)))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(not (extendEV and retractEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g(((openEV or closeEV or extendEV or retractEV) implies generalEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((and((handle = DOWN),(g((handle = DOWN))))) implies (f((and((forall $x in LandingSet with (gear($x) = EXTENDED)),(forall $x in LandingSet with (door($x) = CLOSED))))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((and((handle = DOWN),g((handle = DOWN)))) implies (f((and((forall $x in LandingSet with (gear($x) = EXTENDED)),(forall $x in LandingSet with (door($x) = CLOSED))))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((and((handle = DOWN), (g((handle = DOWN))))) implies (f((and((forall $x in LandingSet with (gear($x) = EXTENDED)), (forall $x in LandingSet with (door($x) = CLOSED))))))))",
+        "result": "invalid_ltl"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((and((handle = UP),g((handle = UP)))) implies (f((and((gear(FRONT) = RETRACTED),(gear(LEFT) = RETRACTED),(gear(RIGHT) = RETRACTED),(door(FRONT) = CLOSED),(door(LEFT) = CLOSED),(door(RIGHT) = CLOSED)))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((and((handle = UP),(g((handle = UP))))) implies (f((and((forall $x in LandingSet with (gear($x) = RETRACTED)),(forall $x in LandingSet with (door($x) = CLOSED))))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((and((handle = UP), (g((handle = UP))))) implies (f((and((forall $x in LandingSet with (gear($x) = RETRACTED)), (forall $x in LandingSet with (door($x) = CLOSED))))))))",
+        "result": "invalid_ltl"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not(retractEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f(((phase = OPEN_DOOR) or (phase = MOVE_GEAR) or (phase = STOP_GEAR) or (phase = CLOSE_DOOR)))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f(((phase = OPEN_DOOR) or (phase = MOVE_GEAR) or (phase = STOP_GEAR) or (phase = CLOSE_DOOR) or (phase = STOP_GENERAL)))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f(((phase = OPEN_DOOR) or (phase = MOVE_GEAR) or (phase = STOP_GEAR) or (phase = CLOSE_DOOR)))))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R31",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((or(extendEV,retractEV)) implies ((door(FRONT) = OPEN) and (door(LEFT) = OPEN) and (door(RIGHT) = OPEN))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R32",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies (and(((gear(FRONT) = EXTENDED) or (gear(FRONT) = RETRACTED)),and(((gear(LEFT) = EXTENDED) or (gear(LEFT) = RETRACTED)),((gear(RIGHT) = EXTENDED) or (gear(RIGHT) = RETRACTED)))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies ((forall $x in LandingSet with (or((gear($x) = EXTENDED),(gear($x) = RETRACTED)))) and ((forall $x in LandingSet with (gear($x) = EXTENDED)) or (forall $x in LandingSet with (gear($x) = RETRACTED))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((or(openEV,closeEV)) implies ((and((gear(FRONT) = EXTENDED),(and((gear(LEFT) = EXTENDED),(gear(RIGHT) = EXTENDED)))) or and((gear(FRONT) = RETRACTED),(and((gear(LEFT) = RETRACTED),(gear(RIGHT) = RETRACTED))))))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R41",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(not((openEV) and (closeEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R42",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(not((extendEV) and (retractEV))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "F3.asm",
+    "requirement": "R51",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(((openEV or closeEV) or (extendEV or retractEV)) implies generalEV))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (implies(and(handle = DOWN, g(handle = DOWN)), f(and(gear = RETRACTED, door = CLOSED))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies f((gear = RETRACTED) and (door = CLOSED))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN)) implies f(((gear = RETRACTED) and (door = CLOSED))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((handle = UP) and g(handle = UP)) implies f((gear = RETRACTED) and (door = CLOSED))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (implies (g (handle = DOWN)) (g (not (or (gear = RETRACTING) (gear = RETRACTED)))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies g((not(gear = RETRACTING)) and (not(gear = RETRACTED)))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g(handle = DOWN) implies g(not (gear = RETRACTING or gear = RETRACTED)))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies g(not (gear = EXTENDING))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g(((handle = UP) implies (not (gear = EXTENDING or gear = EXTENDED))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC g((handle = UP) implies g(not(door = OPENING) and not(gear = RETRACTING)))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-oss:120b"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g(handle = DOWN)) implies (f((door = CLOSED) and (gear = EXTENDED))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC g((handle = UP) implies f((gear = RETRACTED) and (door = CLOSED)))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g( (g(handle = UP)) implies (f(gear = RETRACTED) and f(door = CLOSED)) ))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g(handle = DOWN)) implies (not (f((gear = RETRACTING) and (f(gear = RETRACTED))))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (not (f((door = OPENING) and (x((door = OPEN) and (x((door = CLOSING) and (x(door = CLOSED)))))))))",
+        "result": "invalid_ltl"
+      },
+      {
+        "ltl": "LTLSPEC (g(handle = UP) implies (not (f(door = OPEN))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC ((g(handle = UP)) implies (not (f(handle = DOWN))))",
+        "result": "pass"
+      }
+    ],
+    "model": "qwen4:latest"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R11bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((and((handle = DOWN),g((handle = DOWN)))) implies (f(and((gear = EXTENDED),(door = CLOSED))))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R12bis",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g(((handle = UP) and (g((handle = UP)))) implies (f(((gear = RETRACTED) and (door = CLOSED))))))",
+        "result": "pass"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R21",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not(gear = RETRACTING))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not(gear = RETRACTING))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = DOWN) implies (not((gear = RETRACTING) or (gear = RETRACTED)))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  },
+  {
+    "spec": "GM.asm",
+    "requirement": "R22",
+    "attempts": [
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f(((door = OPEN) and ((gear = EXTENDING) or (gear = EXTENDED))))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f(((gear = EXTENDING) or (gear = EXTENDED)))))))",
+        "result": "fail"
+      },
+      {
+        "ltl": "LTLSPEC (g((handle = UP) implies (not(f(((gear = EXTENDING) or (door = OPENING)))))))",
+        "result": "fail"
+      }
+    ],
+    "model": "gpt-5.4"
+  }
+]
