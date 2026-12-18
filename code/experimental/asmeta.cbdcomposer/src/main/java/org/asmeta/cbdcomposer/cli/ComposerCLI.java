@@ -8,30 +8,24 @@ import java.util.regex.Pattern;
 import org.asmeta.cbdcomposer.CompositionException;
 import org.asmeta.cbdcomposer.parser.Parser;
 import org.asmeta.cbdcomposer.compositions.Composition;
-import org.asmeta.simulator.UpdateSet;
 
 public class ComposerCLI {
 //-Interpreta `setup <alias> as <composition>` anche se la composizione è complessa.
 //-Interpreta `run(<alias>, {param})` e chiama `eval(true,param)` sulla `Composition`.
 
-	static int runNum=0;
-	static String filePath ="";
-	boolean cbdOn = false;
-	
-	
-	public ComposerCLI(String path,boolean cbdOn) {
-		filePath=path;
-		this.cbdOn=cbdOn;
+	private final String filePath;
+	private final boolean cbdOn;
+
+	public ComposerCLI(String path, boolean cbdOn) {
+		this.filePath = path;
+		this.cbdOn = cbdOn;
 	}
-	
-	
+
 	void runcomposition() {
 		long totalStartNanos = System.nanoTime();
 		long cumulativeStepNanos = 0L;
 
-		Map<String, String> aliases = new HashMap<>(); // Associa alias all'espressione stringa corrispondente
-		// Crea una leaf ogni volta che trova la specifica e la richiama quando viene
-		// utilizzata
+		int runNum = 0;
 		Map<String, Composition> compositions = new HashMap<>(); // Associa alias a oggetto Composition
 		try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
 			String line;
@@ -47,17 +41,10 @@ public class ComposerCLI {
 					String alias = setupMatcher.group(1);
 					String compositionExpr = setupMatcher.group(2).replaceAll("\\\\", "").trim();
 
-					aliases.put(alias, compositionExpr);
-					String replacedExpr = replaceAliasWithValues(compositionExpr, aliases);
-					System.out.println("Parsing setup for alias: " + alias + " -> " + compositionExpr);
-					System.out.println("Parsing setup for alias: " + alias + " -> " + replacedExpr);
-					Parser parser = null;
 					try {
-						parser = new Parser(compositionExpr, false, compositions);
-						Composition comp = parser.toComposition();
-						System.out.println("Composition setup for alias: " + alias + " -> " + comp.toString());
-						compositions.put(alias, comp);
-						System.out.println(compositions.toString());
+						Parser parser = new Parser(compositionExpr, false, compositions);
+						compositions.put(alias, parser.toComposition());
+						System.out.println("[SETUP] " + alias + " = " + compositionExpr);
 						continue;
 					} catch (Exception e) {
 						throw new IllegalArgumentException("Invalid setup for " + alias + " in " + filePath, e);
@@ -83,8 +70,7 @@ public class ComposerCLI {
 						}
 					}
 
-					System.out.print("Running composition: " + alias);
-					System.out.println(" with input: " + mon);
+					System.out.println("Running composition: " + alias + " with input: " + mon);
 
 					Composition comp = compositions.get(alias);
 
@@ -93,7 +79,6 @@ public class ComposerCLI {
 					}
 
 					try {
-						System.out.println("BEFORE EVAL" + comp.toString());
 						long stepStartNanos = System.nanoTime();
 						try {
 							comp.eval(cbdOn, mon); // true abilita il CdB checker;
@@ -102,7 +87,6 @@ public class ComposerCLI {
 							cumulativeStepNanos += stepElapsedNanos;
 							System.out.printf(Locale.US, "[ASMETACOMP] Step %d: %.4f ms%n", runNum, stepElapsedNanos / 1_000_000.0);
 						}
-						System.out.println("AFTER EVAL" + comp.toString());
 					} catch (CompositionException e) {
 						throw new IllegalStateException("Composition " + alias + " failed in " + filePath, e);
 					}
@@ -115,24 +99,5 @@ public class ComposerCLI {
 			System.out.printf(Locale.US, "[ASMETACOMP] Total steps execution time: %.4f ms%n", cumulativeStepNanos / 1_000_000.0);
 			System.out.printf(Locale.US, "[ASMETACOMP] Total CLI execution time (including setup): %.4f ms%n", (System.nanoTime() - totalStartNanos) / 1_000_000.0);
 		}
-	}
-
-	private static String replaceAliasWithValues(String compositionExpr, Map<String, String> alias) {
-
-		// Pattern per identificare parole (chiavi) nella stringa
-		Pattern pattern = Pattern.compile("\\b\\w+\\b");
-		Matcher matcher = pattern.matcher(compositionExpr);
-
-		StringBuffer result = new StringBuffer();
-
-		while (matcher.find()) {
-			String key = matcher.group();
-			String value = alias.getOrDefault(key, key); // Se la chiave non esiste, lascia invariato
-			matcher.appendReplacement(result, Matcher.quoteReplacement(value));
-		}
-		matcher.appendTail(result);
-
-		return result.toString();
-
 	}
 }
