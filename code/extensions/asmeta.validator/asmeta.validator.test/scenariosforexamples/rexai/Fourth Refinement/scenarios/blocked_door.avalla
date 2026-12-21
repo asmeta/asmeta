@@ -1,0 +1,26 @@
+scenario blocked_door
+load ../model/LandingSetMonitoring.asm
+set doorBlocked(FRONT) := false;
+set doorBlocked(LEFT) := true;
+set doorBlocked(RIGHT) := false;
+set gearBlocked(FRONT) := false;
+set gearBlocked(LEFT) := false;
+set gearBlocked(RIGHT) := false;
+set handle := UP;
+set onGround(FRONT) := false;
+set onGround(LEFT) := false;
+set onGround(RIGHT) := false;
+step
+step
+step
+step
+step
+step
+step
+step
+step
+check not anomaly and openAge = 7;
+step
+check anomaly and door(LEFT) = CLOSED;
+step
+check anomaly;

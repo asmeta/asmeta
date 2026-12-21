@@ -1,0 +1,46 @@
+scenario reversal
+load ../model/LandingSetSensors.asm
+set handle := UP;
+set onGround := false;
+check door = CLOSED and gear = EXTENDED;
+check doorClosedSensor(SENSORONE) and gearExtendedSensor(SENSORTWO) and not doorOpenSensor(SENSORTHREE);
+step
+check generalEV and not openEV;
+step
+check openEV;
+step
+check door = OPENING;
+step
+check door = OPEN;
+step
+check retractEV;
+step
+check gear = RETRACTING;
+step
+check gear = RETRACTED and not retractEV;
+step
+step
+check closeEV;
+step
+step
+check door = CLOSED;
+step
+step
+check not generalEV;
+set handle := DOWN;
+step
+step
+step
+step
+step
+step
+step
+step
+step
+step
+check door = CLOSING and closeEV;
+set handle := UP;
+step
+check openEV and not closeEV;
+step
+check door = OPENING;

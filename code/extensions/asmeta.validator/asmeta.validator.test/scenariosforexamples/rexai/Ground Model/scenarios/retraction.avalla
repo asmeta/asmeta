@@ -1,0 +1,22 @@
+scenario retraction
+load ../model/LandingSet.asm
+check door = CLOSED;
+check gear = EXTENDED;
+set handle := UP;
+step
+check door = OPENING;
+check gear = EXTENDED;
+step
+check door = OPEN;
+step
+check gear = RETRACTING;
+check door = OPEN;
+step
+check gear = RETRACTED;
+step
+check door = CLOSING;
+step
+check door = CLOSED;
+check gear = RETRACTED;
+step
+check door = CLOSED;

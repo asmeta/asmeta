@@ -1,0 +1,26 @@
+scenario counter_order_gear
+load ../model/LandingSet.asm
+// A counter-order while the gear is moving, then another in door motion.
+set handle := UP;
+step
+step
+step
+check door = OPEN;
+check gear = RETRACTING;
+set handle := DOWN;
+step
+check gear = EXTENDING;
+check door = OPEN;
+step
+check gear = EXTENDED;
+step
+check door = CLOSING;
+set handle := UP;
+step
+check door = OPENING;
+set handle := DOWN;
+step
+check door = CLOSING;
+step
+check door = CLOSED;
+check gear = EXTENDED;

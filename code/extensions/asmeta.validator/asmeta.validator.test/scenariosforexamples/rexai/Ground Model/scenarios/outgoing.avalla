@@ -1,0 +1,30 @@
+scenario outgoing
+load ../model/LandingSet.asm
+// Reach the stated starting condition without changing controlled state.
+set handle := UP;
+step
+step
+step
+step
+step
+step
+check door = CLOSED;
+check gear = RETRACTED;
+set handle := DOWN;
+step
+check door = OPENING;
+check gear = RETRACTED;
+step
+check door = OPEN;
+step
+check door = OPEN;
+check gear = EXTENDING;
+step
+check gear = EXTENDED;
+step
+check door = CLOSING;
+step
+check door = CLOSED;
+check gear = EXTENDED;
+step
+check door = CLOSED;

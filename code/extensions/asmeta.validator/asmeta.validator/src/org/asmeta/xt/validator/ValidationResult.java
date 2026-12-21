@@ -1,6 +1,7 @@
 package org.asmeta.xt.validator;
 
 import java.util.Map;
+import java.util.Set;
 
 /**
  * This class represents the result of the validation process. It contains
@@ -33,6 +34,16 @@ public class ValidationResult {
 	
 	public Map<String, RuleCovData> getRuleData() {
 		return ruleData;
+	}
+
+	/** Returns the total rule count for a macro with recorded coverage. */
+	public int getTotalRules(String macroName) {
+		return ruleData.get(macroName).tot;
+	}
+
+	/** Returns the covered rule indices for a macro with recorded coverage. */
+	public Set<Integer> getCoveredRules(String macroName) {
+		return Set.copyOf(ruleData.get(macroName).covered);
 	}
 
 	public void setRuleData(Map<String, RuleCovData> ruleData) {

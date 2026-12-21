@@ -1,0 +1,47 @@
+scenario sequence
+load ../model/LandingSetThree.asm
+set handle := UP;
+set onGround(FRONT) := false;
+set onGround(LEFT) := false;
+set onGround(RIGHT) := false;
+check phase = IDLE and gear(FRONT) = EXTENDED;
+step
+check phase = START and generalEV;
+step
+check phase = OPEN_DOOR and openEV;
+step
+check door(FRONT) = OPENING and door(LEFT) = OPENING and door(RIGHT) = OPENING;
+step
+check door(FRONT) = OPEN and door(LEFT) = OPEN and door(RIGHT) = OPEN;
+step
+check phase = MOVE_GEAR and retractEV;
+step
+check gear(FRONT) = RETRACTING and gear(LEFT) = RETRACTING and gear(RIGHT) = RETRACTING;
+step
+check gear(FRONT) = RETRACTED and gear(LEFT) = RETRACTED and gear(RIGHT) = RETRACTED;
+step
+step
+check phase = CLOSE_DOOR and closeEV;
+step
+step
+check door(FRONT) = CLOSED and door(LEFT) = CLOSED and door(RIGHT) = CLOSED;
+step
+step
+check phase = IDLE and not generalEV;
+set handle := DOWN;
+step
+step
+step
+step
+step
+check phase = MOVE_GEAR and extendEV;
+step
+step
+check gear(FRONT) = EXTENDED and gear(LEFT) = EXTENDED and gear(RIGHT) = EXTENDED;
+step
+step
+step
+step
+step
+step
+check phase = IDLE and door(FRONT) = CLOSED;

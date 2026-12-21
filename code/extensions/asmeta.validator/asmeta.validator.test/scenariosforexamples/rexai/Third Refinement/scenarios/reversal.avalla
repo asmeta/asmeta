@@ -1,0 +1,25 @@
+scenario reversal
+load ../model/LandingSetThree.asm
+set handle := UP;
+set onGround(FRONT) := false;
+set onGround(LEFT) := false;
+set onGround(RIGHT) := false;
+step
+step
+step
+step
+step
+step
+step
+step
+step
+check phase = CLOSE_DOOR and closeEV;
+step
+check door(FRONT) = CLOSING;
+set handle := DOWN;
+step
+check phase = OPEN_DOOR and openEV and not closeEV;
+step
+check door(FRONT) = OPENING;
+step
+check door(FRONT) = OPEN and door(LEFT) = OPEN and door(RIGHT) = OPEN;

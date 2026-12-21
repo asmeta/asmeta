@@ -1,0 +1,17 @@
+scenario ground
+load ../model/LandingSetThree.asm
+set handle := UP;
+set onGround(FRONT) := false;
+set onGround(LEFT) := true;
+set onGround(RIGHT) := false;
+step
+step
+step
+step
+step
+check phase = STOP_GEAR and not retractEV;
+step
+step
+step
+check gear(FRONT) = EXTENDED and gear(LEFT) = EXTENDED and gear(RIGHT) = EXTENDED;
+check door(FRONT) = CLOSED and door(LEFT) = CLOSED and door(RIGHT) = CLOSED;

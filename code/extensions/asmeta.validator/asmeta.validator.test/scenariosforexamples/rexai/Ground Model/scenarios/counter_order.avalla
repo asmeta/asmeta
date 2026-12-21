@@ -1,0 +1,35 @@
+scenario counter_order
+load ../model/LandingSet.asm
+// Establish the retracted, doors-closed starting state.
+set handle := UP;
+step
+step
+step
+step
+step
+step
+check gear = RETRACTED;
+check door = CLOSED;
+// Outgoing, interrupted during door closure as described in section 4.1.
+set handle := DOWN;
+step
+step
+step
+step
+step
+check gear = EXTENDED;
+check door = CLOSING;
+set handle := UP;
+step
+check door = OPENING;
+check gear = EXTENDED;
+step
+check door = OPEN;
+step
+check gear = RETRACTING;
+step
+check gear = RETRACTED;
+step
+check door = CLOSING;
+step
+check door = CLOSED;
