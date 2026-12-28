@@ -36,6 +36,7 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.xtext.util.LineAndColumn;
 
 import com.google.inject.Injector;
 
@@ -254,7 +255,10 @@ public class StatementToStringBuffer extends org.asmeta.avallaxt.avalla.util.Ava
 		indent();
 		append("seq");
 		indent();
-		append("result := print(\"CHECK FAILED: " + cond.replace("\"", "\\\"") + " at step " + (count - 1) + "\")");
+		var node = org.eclipse.xtext.nodemodel.util.NodeModelUtils.getNode(checkCmd);
+		LineAndColumn lineAndColumn = org.eclipse.xtext.nodemodel.util.NodeModelUtils.getLineAndColumn(node, node.getOffset());
+		String line = " [line:"+ lineAndColumn.getLine()+"]";
+		append("result := print(\"CHECK FAILED: " + cond.replace("\"", "\\\"") + " at step " + (count - 1) + line + "\")");
 		// -2 so plus 1 is still < 0
 		append("step__ := -2");
 		unIndent();
