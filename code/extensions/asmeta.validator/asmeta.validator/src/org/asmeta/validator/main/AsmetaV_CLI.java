@@ -73,7 +73,7 @@ public class AsmetaV_CLI extends AsmetaCLI {
 			CoverageRequest covReq = coverage ? 
 					(mutation ? AsmetaV.computeMutationScore : AsmetaV.computeCoverage) :
 						AsmetaV.doNotcomputeCoverage;
-			List<String> failingScenerios = AsmetaV.execValidation(scriptPath, covReq );
+			List<String> failingScenerios = AsmetaV.execValidation(scriptPath, covReq).failedScenarios;
 			if (failingScenerios.isEmpty()) {
 				return RunCLIResult.SUCCESS;
 			} else {

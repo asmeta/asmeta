@@ -19,7 +19,7 @@ public class TestValidatorMutation extends TestValidator {
 	private void testWMutation(String scenarioPath) throws Exception {
 		log.debug("executing " + scenarioPath);
 		// it should be runnable
-		List<String> result = AsmetaV.execValidation(scenarioPath, AsmetaV.computeMutationScore);
+		List<String> result = AsmetaV.execValidation(scenarioPath, AsmetaV.computeMutationScore).failedScenarios;
 		assertTrue(result.isEmpty(), "failed " + result);
 	}
 

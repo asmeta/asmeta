@@ -173,8 +173,11 @@ public class AsmTestGeneratorBySimulation extends AsmTestGenerator {
 			if (shuffle) {
 				observer = new ChosenVarsObserver();
 				simulator.addObserver(observer);
-			}
-			String testName = "test" + Math.addExact(test, testNumberOffset);
+			}			
+			int testNumberExact = Math.addExact(test, testNumberOffset);
+			int testNumberWidth = Integer.toString(Math.addExact(numberofTests, testNumberOffset)).length();
+			String formattedTestNumber = String.format("%0" + testNumberWidth + "d", testNumberExact);
+			String testName = "test" + formattedTestNumber;
 			AsmTestSequence testsequence = new AsmTestSequence(new AsmTestCondition(testName, null));
 			State state;
 			int currentStep = 0;

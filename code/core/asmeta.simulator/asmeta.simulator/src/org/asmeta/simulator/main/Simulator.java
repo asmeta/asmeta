@@ -64,6 +64,7 @@ import org.asmeta.simulator.value.AgentValue;
 import org.asmeta.simulator.value.BooleanValue;
 import org.asmeta.simulator.value.ReserveValue;
 import org.asmeta.simulator.value.SetValue;
+import org.asmeta.simulator.value.UndefValue;
 import org.asmeta.simulator.value.Value;
 import org.asmeta.simulator.wrapper.RuleFactory;
 
@@ -545,7 +546,7 @@ public class Simulator {
 	 * 
 	 * @param eval       A term evaluator
 	 * @param invariants a list of invariants to check
-	 * @return
+	 * @return the invariant if it is not true
 	 */
 	protected Invariant checkInvariants(TermEvaluator eval, List<Invariant> invariants) {
 		Term invariantBody;
@@ -555,12 +556,18 @@ public class Simulator {
 			invariantName = invariant.getName();
 			logger.debug("<Invariant"
 					+ ((invariantName == null || invariantName.equals("")) ? "" : (" name=" + invariantName)) + ">");
-			BooleanValue result = (BooleanValue) eval.visit(invariantBody);
-			logger.debug("<Value>" + result + "</Value>");
+			Value value = eval.visit(invariantBody);
+			logger.debug("<Value>" + value + "</Value>");
 			logger.debug("</Invariant>");
-			if (!result.getValue()) {
+			if (value instanceof BooleanValue result) {
+				// is the invariant FALSE?
+				if (!result.getValue()) 
+					return invariant;
+			} else {
+				// it is not true
+				assert value instanceof UndefValue;
 				return invariant;
-			}
+			} 
 		}
 		return null;
 	}

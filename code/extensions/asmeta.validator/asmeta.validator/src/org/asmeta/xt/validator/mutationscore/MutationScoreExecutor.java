@@ -21,7 +21,7 @@ import org.apache.log4j.Logger;
 import org.asmeta.parser.ASMParser;
 import org.asmeta.xt.validator.AsmetaFromAvallaBuilder;
 import org.asmeta.xt.validator.AsmetaV;
-import org.asmeta.xt.validator.ValidationResult;
+import org.asmeta.xt.validator.CoverageResults;
 
 import asmeta.AsmCollection;
 import asmeta.mutation.operators.AsmetaMutationOperator;
@@ -175,7 +175,7 @@ public class MutationScoreExecutor {
 				Map<String, Boolean> allCoveredRules = new HashMap<>();
 				asmetaBuilder.setAsmeta(mutant);
 				asmetaBuilder.save();
-				ValidationResult result = AsmetaV.executeAsmetaFromAvalla(AsmetaV.doNotcomputeCoverage, allCoveredRules,
+				CoverageResults result = AsmetaV.executeAsmetaFromAvalla(AsmetaV.doNotcomputeCoverage, allCoveredRules,
 						asmetaBuilder.getTempAsmPath(), false);
 				if (suppressLog) {
 					restoreLog("org.asmeta.simulator.main.Simulator", levelMap);

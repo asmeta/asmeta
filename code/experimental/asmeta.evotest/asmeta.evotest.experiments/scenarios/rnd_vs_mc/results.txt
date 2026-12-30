@@ -1,0 +1,6 @@
+execution_id,asm_name,rule_signature,tot_branches,covered_true_branches,covered_false_branches,tot_rules,covered_rules,tot_update_rules,covered_update_rules,tot_forall_rules,covered_zero_iter_forall_rule,covered_one_iter_forall_rule,covered_multiple_iter_forall_rule,failing_scenarios
+simplechoose_f5 (mc),simplechoose_f5,r_Main(),2,2,1,9,9,6,6,0,0,0,0,none
+simplechoose_f5 (rnd),simplechoose_f5,r_Main(),2,2,1,9,9,6,6,0,0,0,0,none
+execution_id,asm_name,rule_signature,tot_branches,covered_true_branches,covered_false_branches,tot_rules,covered_rules,tot_update_rules,covered_update_rules,tot_forall_rules,covered_zero_iter_forall_rule,covered_one_iter_forall_rule,covered_multiple_iter_forall_rule,failing_scenarios
+simplechoose_f5 (mc),simplechoose_f5,r_Main(),2,2,1,9,9,6,6,0,0,0,0,none
+simplechoose_f5 (rnd),simplechoose_f5,r_Main(),2,1,1,9,3,6,1,0,0,0,0,none

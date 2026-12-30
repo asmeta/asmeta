@@ -103,7 +103,7 @@ class ScenarioRndGeneratorTest {
 										new File(asmPath).toString());
 								exporter.saveToStream();
 								// call the validator
-								List<String> results = AsmetaV.execValidation(scenarioName,	AsmetaV.doNotcomputeCoverage, shuffle);
+								List<String> results = AsmetaV.execValidation(scenarioName,	AsmetaV.doNotcomputeCoverage, shuffle).failedScenarios;
 								assert results != null;
 								writer.write("\t" + results.toString());
 								if (results.isEmpty()) {

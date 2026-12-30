@@ -89,6 +89,7 @@ public class ConverterCounterExample {
 //					functions.stream().forEach(x -> System.out.println(System.identityHashCode(x.getType())));
 					if (function != null) {
 						FunctionTerm ft = ConverterCounterExample.extractFunctionTerm(var, spec);
+						assert ft.getFunction() == function.getIdExpression();
 						// TODO let asmtest sequence accept also function
 						asmTestSequence.addAssignment(ft, val, function.getVarKind());
 						continue;

@@ -1,0 +1,9 @@
+# model list
+
+# some examples taken from the asmeta.atgt.test project
+../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechooseInt.asm
+# questa non funziona
+#../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechoose_f3.asm
+# variante anche questa non va
+# ../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechoose_f4.asm
+../../../extensions/asmeta.atgt/asmeta.atgt.test/examples/simplechoose_f5.asm

@@ -243,7 +243,7 @@ public class IterativeRandomGeneratorRunner {
 				String name = f.getName();
 				if (f.isFile() && name.endsWith(AsmetaV.SCENARIO_EXTENSION) && !name.contains("iter_")) {
 					try {
-						List<String> failing = AsmetaV.execValidation(f.toString(), AsmetaV.doNotcomputeCoverage, false);
+						List<String> failing = AsmetaV.execValidation(f.toString(), AsmetaV.doNotcomputeCoverage, false).failedScenarios;
 						if (failing.size() > 0) {
 							LOG.error(name + ": validation failed.");
 							f.delete();

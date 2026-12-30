@@ -48,7 +48,7 @@ public class ATGTRandomExperiments {
 				toAvalla exporter = new toAvalla(new File(scenarioName), test, new File(asmPath).toString());
 				exporter.saveToStream();
 				// call the validator
-				List<String> results = AsmetaV.execValidation(scenarioName,	AsmetaV.computeCoverage, shuffleVal);
+				List<String> results = AsmetaV.execValidation(scenarioName,	AsmetaV.computeCoverage, shuffleVal).failedScenarios;
 				System.err.println("results: " + results);
 				RuleEvalWCov.reset();
 				

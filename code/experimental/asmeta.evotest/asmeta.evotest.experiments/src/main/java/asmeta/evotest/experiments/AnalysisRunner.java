@@ -19,6 +19,7 @@ import org.asmeta.simulator.main.Simulator;
 import org.asmeta.xt.validator.AsmetaV;
 import org.asmeta.xt.validator.RuleEvalWCov;
 import org.asmeta.xt.validator.SimulatorWCov;
+import org.asmeta.xt.validator.ValidationResults;
 import org.asmeta.xt.validator.mutationscore.MutationScoreExecutor;
 
 import asmeta.AsmCollection;
@@ -187,7 +188,8 @@ public class AnalysisRunner {
 							// Validate and rename only the .avalla files generated during this iteration
 							if (f.isFile() && name.endsWith(AsmetaV.SCENARIO_EXTENSION)) {
 								try {
-									List<String> failingScenarios = AsmetaV.execValidation(f.toString(), AsmetaV.doNotcomputeCoverage, false);
+									ValidationResults execValidation = AsmetaV.execValidation(f.toString(), AsmetaV.doNotcomputeCoverage, false);
+									List<String> failingScenarios = execValidation.failedScenarios;
 									if (failingScenarios.size() > 0) {
 										LOG.info("removing " + name + ": validation failed.");
 										failing++;

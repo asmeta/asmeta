@@ -8,8 +8,9 @@ import java.util.Map;
  * data.
  *
  */
-public class ValidationResult {
+public class CoverageResults {
 	private boolean checkSucceeded;
+	
 	Map<String, BranchCovData> branchData;
 	Map<String, RuleCovData> ruleData;
 	Map<String, UpdateCovData> updateData;

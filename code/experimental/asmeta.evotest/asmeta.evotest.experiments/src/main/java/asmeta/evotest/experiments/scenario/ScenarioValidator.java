@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 
 import org.apache.log4j.Logger;
 import org.asmeta.xt.validator.AsmetaV;
+import org.asmeta.xt.validator.ValidationResults;
 
 import asmeta.evotest.experiments.utils.CsvManager;
 import asmeta.evotest.experiments.utils.ExperimentalTime;
@@ -85,7 +86,7 @@ public class ScenarioValidator {
 		File csvFile = new File(csvPath);
 		if (!csvFile.exists()) {
 			csvFile.createNewFile();
-			String[] headers = AsmetaV.HEADERS;
+			String[] headers = ValidationResults.HEADERS;
 			String headersString = String.join(",", headers);
 			FileOutputStream fos = new FileOutputStream(csvPath, false);
 			PrintStream ps = new PrintStream(fos);

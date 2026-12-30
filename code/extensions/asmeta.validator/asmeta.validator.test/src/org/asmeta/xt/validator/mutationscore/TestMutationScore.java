@@ -13,7 +13,7 @@ class TestMutationScore extends TestValidator {
 	@Test
 	void testValidationWithMutationScore() throws Exception {
 		String scenario = "scenariosforexamples/advancedClock/advancedClock1.avalla";
-		List<String> result = AsmetaV.execValidation(scenario, AsmetaV.computeMutationScore);
+		List<String> result = AsmetaV.execValidation(scenario, AsmetaV.computeMutationScore).failedScenarios;
 		assertTrue(result.isEmpty(), "failed " + result);
 	}
 }

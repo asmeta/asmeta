@@ -21,6 +21,7 @@ import org.apache.logging.log4j.core.config.Configurator;
 import org.asmeta.atgt.rndgenerator.AsmTestGeneratorBySimulation;
 import org.asmeta.nusmv.main.AsmetaSMV;
 import org.asmeta.xt.validator.AsmetaV;
+import org.asmeta.xt.validator.ValidationResults;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -235,8 +236,9 @@ class TestGenerationWithNonDetExperiments {
 													.append(" - ").append(line.substring(5)).append('\n'));
 								}
 							}
-							if (AsmetaV.execValidation(scenario.toString(), AsmetaV.doNotcomputeCoverage,
-									shuffleValidation).isEmpty()) {
+							ValidationResults execValidation = AsmetaV.execValidation(scenario.toString(), AsmetaV.doNotcomputeCoverage,
+									shuffleValidation);
+							if (execValidation.failedScenarios.isEmpty()) {
 								passed++;
 							} else {
 								problems.append("  Validation failed: ").append(scenario.getFileName()).append('\n');

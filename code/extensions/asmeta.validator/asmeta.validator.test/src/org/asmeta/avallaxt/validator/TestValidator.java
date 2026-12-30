@@ -13,6 +13,7 @@ import org.asmeta.parser.ASMParser;
 import org.asmeta.parser.AsmetaParserUtility;
 import org.asmeta.xt.validator.AsmetaFromAvallaBuilder;
 import org.asmeta.xt.validator.AsmetaV;
+import org.asmeta.xt.validator.AsmetaV.CoverageRequest;
 import org.junit.jupiter.api.BeforeAll;
 
 import asmeta.AsmCollection;
@@ -79,7 +80,8 @@ public class TestValidator {
 		if (runValidator) {
 			log.debug("executing " + scenarioPath);
 			// it should be runnable
-			List<String> result = AsmetaV.execValidation(scenarioPath, computeCoverage ? AsmetaV.computeCoverage : AsmetaV.doNotcomputeCoverage);
+			CoverageRequest coverage = computeCoverage ? AsmetaV.computeCoverage : AsmetaV.doNotcomputeCoverage;
+			List<String> result = AsmetaV.execValidation(scenarioPath, coverage).failedScenarios;
 			if (expectedSuccess) assertTrue(result.isEmpty(), "failed " + result);
 			else assertFalse(result.isEmpty(), scenarioPath + " must fail but it is not"); 
 		} else {
