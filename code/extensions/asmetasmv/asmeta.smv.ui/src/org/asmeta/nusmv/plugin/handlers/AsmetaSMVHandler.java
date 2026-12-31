@@ -44,6 +44,7 @@ abstract class AsmetaSMVHandler extends AsmetaActionHandler {
 		}
 		//
 		AsmetaSMVOptions.FLATTEN = !store.getBoolean(AsmetaSMVPreferencePage.P_DONOTF);
+		AsmetaSMVOptions.FLATTEN_CHOOSE_TOINV = !store.getBoolean(AsmetaSMVPreferencePage.P_DONOTF);
 		asmetaSMV.translation();
 		asmetaSMV.createNuSMVfile();
 		exec(asmetaSMV);
