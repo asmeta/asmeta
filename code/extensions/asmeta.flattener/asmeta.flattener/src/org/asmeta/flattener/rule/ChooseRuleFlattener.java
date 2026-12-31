@@ -77,17 +77,8 @@ public class ChooseRuleFlattener extends RuleFlattener {
 
 		FunctionTerm chooseone = stdlFunction.stdlFunc("chooseone", setCtTerm);
 		
-		Function functionForChoose;
-		// check the 
-		// collect all the terms in the def Body
-		List<EObject> notStatic = new ArrayList<>();
-		DynamicInTermFinder ns = new DynamicInTermFinder(notStatic);
-		ns.visit(chooseone);
-		// static or derived function to be added in the signature		
-		if (notStatic.isEmpty()) // no dynamic functions
-			functionForChoose = DefinitionsPackage.eINSTANCE.getDefinitionsFactory().createStaticFunction();
-		else
-			functionForChoose = DefinitionsPackage.eINSTANCE.getDefinitionsFactory().createDerivedFunction();
+		Function functionForChoose = createFunctionForTerm(chooseone);
+		
 		//StaticFunction staticFun = 
 		functionForChoose.setArity(0);
 		functionForChoose.setCodomain(varDomain);
@@ -127,6 +118,24 @@ public class ChooseRuleFlattener extends RuleFlattener {
 			newCondRule.setElseRule(newIfNoneRule);
 		}
 		return newCondRule;
+	}
+
+
+	// create a function derived or static depending on the term 
+	// if the term is static it will create e static, if it sis cynamic it will create a derived
+	static Function createFunctionForTerm(Term term) {
+		Function functionForChoose;
+		// check the 
+		// collect all the terms in the def Body
+		List<EObject> notStatic = new ArrayList<>();
+		DynamicInTermFinder ns = new DynamicInTermFinder(notStatic);
+		ns.visit(term);
+		// static or derived function to be added in the signature		
+		if (notStatic.isEmpty()) // no dynamic functions
+			functionForChoose = DefinitionsPackage.eINSTANCE.getDefinitionsFactory().createStaticFunction();
+		else
+			functionForChoose = DefinitionsPackage.eINSTANCE.getDefinitionsFactory().createDerivedFunction();
+		return functionForChoose;
 	}
 
 	@Override

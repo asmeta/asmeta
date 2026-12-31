@@ -18,6 +18,7 @@ import java.util.Stack;
 import org.asmeta.nusmv.util.AsmNotSupportedException;
 import org.asmeta.nusmv.util.AsmetaSMVOptions;
 import org.asmeta.nusmv.util.Util;
+import org.asmeta.parser.util.AsmetaTermPrinter;
 import org.asmeta.parser.util.Defs;
 
 import asmeta.definitions.Function;
@@ -295,7 +296,7 @@ public class TermVisitorToSMV extends org.asmeta.parser.util.ReflectiveVisitor<S
 			return Util.and(ands);
 		}
 		else {
-			throw new AsmNotSupportedException("Only boolean let terms are supported.");
+			throw new AsmNotSupportedException("Only boolean let terms are supported.\n" + AsmetaTermPrinter.getAsmetaTermPrinter(false).visit(letTerm) + "\n domain: " + letTerm.getDomain());
 		}
 	}
 

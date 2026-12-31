@@ -31,7 +31,6 @@ public class AsmetaSMVChoose extends AsmetaSMVtestTranslateBase {
 	public void testBarberShop() {
 		// with the guard true the invariant is not generated
 		ChooseRuleINVARFlattener.addInvariantforNotUndef = true;
-		ChooseRuleINVARFlattener.ignoreIfNone = true;
 		assertTrue(testOneSpec(ASMETA_EXAMPLES + "examples\\sleepingBarber\\sleepingBarber.asm"));
 	}
 

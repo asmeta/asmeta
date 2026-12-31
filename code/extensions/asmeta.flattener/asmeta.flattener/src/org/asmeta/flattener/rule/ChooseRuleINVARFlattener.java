@@ -9,23 +9,41 @@ import java.util.stream.Stream;
 
 import org.apache.log4j.Logger;
 import org.asmeta.flattener.statistics.Statistics;
+import org.asmeta.parser.AsmetaParserUtility;
+import org.asmeta.parser.ParseException;
+import org.asmeta.simulator.util.StandardLibrary;
 import org.asmeta.simulator.util.StdlFunction;
+import org.asmeta.simulator.wrapper.RuleFactory;
 import org.asmeta.simulator.wrapper.TermFactory;
 import org.eclipse.emf.common.util.EList;
 
 import asmeta.definitions.DefinitionsFactory;
 import asmeta.definitions.DefinitionsPackage;
+import asmeta.definitions.DerivedFunction;
+import asmeta.definitions.Function;
+import asmeta.definitions.FunctionFinder;
 import asmeta.definitions.InvarConstraint;
 import asmeta.definitions.MonitoredFunction;
 import asmeta.definitions.RuleDeclaration;
+import asmeta.definitions.domains.BasicTd;
+import asmeta.definitions.domains.BooleanDomain;
+import asmeta.definitions.domains.DomainsFactory;
 import asmeta.structure.Asm;
+import asmeta.structure.FunctionDefinition;
 import asmeta.structure.Signature;
+import asmeta.structure.StructureFactory;
 import asmeta.terms.TermsFactory;
+import asmeta.terms.basicterms.FunctionTerm;
 import asmeta.terms.basicterms.LocationTerm;
 import asmeta.terms.basicterms.Term;
+import asmeta.terms.basicterms.TupleTerm;
 import asmeta.terms.basicterms.UndefTerm;
 import asmeta.terms.basicterms.VariableTerm;
 import asmeta.terms.basicterms.impl.BasictermsFactoryImpl;
+import asmeta.terms.furtherterms.ExistsTerm;
+import asmeta.terms.furtherterms.ForallTerm;
+import asmeta.terms.furtherterms.FurthertermsFactory;
+import asmeta.transitionrules.TransitionRulesFactory;
 import asmeta.transitionrules.basictransitionrules.ChooseRule;
 import asmeta.transitionrules.basictransitionrules.ConditionalRule;
 import asmeta.transitionrules.basictransitionrules.Rule;
@@ -39,13 +57,14 @@ import asmeta.transitionrules.basictransitionrules.Rule;
 //  R[$d/varforchoose_$d_0] 
 // and add the invariant
 // INVAR cond(varforchoose_$d_0)
-//
+//must take into account also the case ifnone (even if there is no ifnone)
+//  derived noneforchoose_$d_0 : D
+//  derived noneforchoose_$d_0 = forall $d in D with not cond
+// 
+
 public class ChooseRuleINVARFlattener extends RuleFlattener {
 
-	// if there is ifnone, ignore - not sure how to translate the ifnone
-	// it does not preserve the semantics
-	public static boolean ignoreIfNone = true;
-
+	
 	// if true then add the invrant stating that the variable choose cannot be undef
 	static public boolean addInvariantforNotUndef = true;
 
@@ -87,7 +106,7 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 			MonitoredFunction chosenVar = DefinitionsPackage.eINSTANCE.getDefinitionsFactory()
 					.createMonitoredFunction();
 			// varName = "var_" + var.getName() + "_" + chooseCounter;
-			String name = var.getName().replaceAll("\\$", "_X_");
+			String name = var.getName().replaceAll("\\$", "_X");
 			String chosenVarName = "varforchoose_" + name + "_" + chooseCounter++;
 			chosenVar.setName(chosenVarName);
 			// it is a variable, use the codomain
@@ -122,19 +141,66 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 				logger.debug("guard is false, skip rule is added");
 				newRule = ruleFact.createSkipRule();
 			} else {
-				logger.debug("guard is false, if non present, it is executed");
+				logger.debug("guard is false, ifnone present, it is executed");
 				newRule = visit(chooseRule.getIfnone());
 			}
 		} else {
 			newRule = visit(chooseRule.getDoRule());
-			// traslation of the guard
+			// translation of the guard
 			if (chooseRule.getGuard() != BasictermsFactoryImpl.eINSTANCE.createBooleanTerm(true)) {
-					// ADD INVARIANTS if condition is not true
-					InvarConstraint invar = DefinitionsFactory.eINSTANCE.createInvarConstraint();
-					Term newGuard = trv.visit(chooseRule.getGuard());
-					invar.setBody(newGuard);
-					asm.getBodySection().getInvariantConstraint().add(invar);
-					logger.debug("INV " + newGuard + " is added");
+				// add the a derived variable for ifnone
+				String chooseSomeFoundName = "some_choose_found_" + (chooseCounter -1);
+				// if the guard is dynamic, create a derived, otherwsie must be static
+				Function chooseExists = ChooseRuleFlattener.createFunctionForTerm(chooseRule.getGuard());
+				chooseExists.setName(chooseSomeFoundName);
+				chooseExists.setDomain(null);
+				BooleanDomain booleanDomain = (BooleanDomain) AsmetaParserUtility.getBasicDomain(DomainsFactory.eINSTANCE,"Boolean");
+				chooseExists.setCodomain(booleanDomain);
+				chooseExists.setArity(0);
+				Signature signature = asm.getHeaderSection().getSignature();
+				signature.getFunction().add(chooseExists);
+				logger.debug("variable " + chooseSomeFoundName + " added as derived variable");				
+				// now add the definition
+				// forall $x in D not guard($x)
+				ExistsTerm existsChoose = FurthertermsFactory.eINSTANCE.createExistsTerm();
+				existsChoose.getVariable().addAll(chooseRule.getVariable());
+				existsChoose.getRanges().addAll(chooseRule.getRanges());
+				existsChoose.setGuard(chooseRule.getGuard());
+				FunctionDefinition def = StructureFactory.eINSTANCE.createFunctionDefinition();
+				def.setDefinedFunction(chooseExists);
+				def.setBody(existsChoose);
+				asm.getBodySection().getFunctionDefinition().add(def);							
+				// ADD INVARIANTS if condition is not true
+				Term newGuard = trv.visit(chooseRule.getGuard());
+				TermsFactory termsPack = TermsFactory.eINSTANCE;
+				DefinitionsFactory defPack = DefinitionsFactory.eINSTANCE;
+				// implies
+				FunctionTerm existsAsTerm = TermsFactory.eINSTANCE.getBasicTerms().createFunctionTerm();
+				existsAsTerm.setFunction(chooseExists);
+				existsAsTerm.setDomain(booleanDomain);
+				// chooseexists implies guard[vars]
+				TupleTerm tupleT = AsmetaParserUtility.createPair(existsAsTerm, newGuard, termsPack, defPack, signature);
+				Function implies = FunctionFinder.getFunctionByName("implies", asm);
+				FunctionTerm invariantTerm = TermsFactory.eINSTANCE.getBasicTerms().createFunctionTerm();
+				invariantTerm.setFunction(implies);
+				invariantTerm.setArguments(tupleT);
+				invariantTerm.setDomain(booleanDomain);
+				InvarConstraint invar = DefinitionsFactory.eINSTANCE.createInvarConstraint();
+				invar.setBody(invariantTerm);
+				asm.getBodySection().getInvariantConstraint().add(invar);
+				logger.debug("INV " + newGuard + " is added");
+				//translation of the ifnone
+				if (chooseRule.getIfnone() == null) {
+					logger.debug("ifnone is not present - fine");
+				} else {					
+					logger.debug("ifnone is present");
+					Rule ifNone = visit(chooseRule.getIfnone());
+					ConditionalRule cond = TransitionRulesFactory.eINSTANCE.getBasicTransitionRules().createConditionalRule();
+					cond.setGuard(existsAsTerm);
+					cond.setThenRule(newRule);
+					cond.setElseRule(ifNone);
+					newRule = cond;
+				}
 			} else{
 				logger.debug("guard true - no need to have invariants INVAR for the variable related to the guard");
 			}
@@ -152,21 +218,6 @@ public class ChooseRuleINVARFlattener extends RuleFlattener {
 				}
 			} else {
 				logger.debug("no INV for not undef is added");
-			}
-
-			//translation of the ifnon
-			if (ignoreIfNone || chooseRule.getIfnone() == null) {
-				if (ignoreIfNone) {
-					logger.debug("ifnone is ignored, the ifnone rule is not translated");
-				} else {
-					logger.debug("ifnone is not present");
-				}
-			} else {
-				logger.debug("ifnone is not ignored and it is present, the ifnone rule is added");
-				// TODO
-				// Rule newIfNoneRule = visit(chooseRule.getIfnone());
-				// newCondRule.setElseRule(newIfNoneRule);
-				throw new UnsupportedOperationException("ifnone is not supported yet");
 			}
 		}
 		trv.removeMap(map);
